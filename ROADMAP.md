@@ -94,7 +94,7 @@
 
 - **Docker Hub Repositories (Before Step 7):** Operator manually creates `sinfallas/qa-11x-hub-api` and `sinfallas/qa-11x-hub-web` on Docker Hub before running `qa-11x-hub` local `make publish-docker` (`QA-GIT-GATE-01`).
 - **GitLab Mirror for CI Components (Before/With Step 5):** Because GitLab does not allow `include: component:` directly from GitHub, maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
-- **IDE Multi-Root Workspace:** Attach `/home/sinfallas/Dropbox/git/tecno-consultores/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
+- **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
 - **Deferred Optional Enhancements (Post-Wave 2/3, Opt-In):**
   - `tecno-consultores/.github` organization profile (`profile/README.md`) pointing to `qa-11x-website` and `qa-11x-ecosystem`.
   - Optional `qa-11x-hub-ingest` client-only `.deb` (`Architecture: all`) wrapping `scripts/hub-ingest.sh` + `hub_ingest_client.py` (while the Hub server distributes via Docker Hub).

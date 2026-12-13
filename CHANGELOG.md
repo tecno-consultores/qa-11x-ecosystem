@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+- Replaced hardcoded local host paths in `AGENTS.md`, `ROADMAP.md`, and `ROADMAP.es.md` with `<workspace-root>/qa-11x-ecosystem` to enforce `SECURITY.md` (`SEC-06`) host-path hygiene.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

@@ -11,6 +11,9 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Corregido
+- Reemplazadas las rutas absolutas locales en `AGENTS.md`, `ROADMAP.md` y `ROADMAP.es.md` por `<workspace-root>/qa-11x-ecosystem` para cumplir la higiene de rutas de host definida en `SECURITY.es.md` (`SEC-06`).
+
 ## [0.1.0] - 2026-12-13
 
 ### Añadido

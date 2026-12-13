@@ -94,7 +94,7 @@
 
 - **Repositorios en Docker Hub (Antes del Paso 7):** El operador crea manualmente `sinfallas/qa-11x-hub-api` y `sinfallas/qa-11x-hub-web` en Docker Hub antes de ejecutar `make publish-docker` localmente en `qa-11x-hub` (`QA-GIT-GATE-01`).
 - **Espejo en GitLab para CI Components (Antes/Con el Paso 5):** Dado que GitLab no permite `include: component:` directo desde GitHub, mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
-- **Workspace Multi-Root en el IDE:** Añadir `/home/sinfallas/Dropbox/git/tecno-consultores/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.
+- **Workspace Multi-Root en el IDE:** Añadir `<workspace-root>/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.
 - **Mejoras Opcionales Pospuestas (Post-Ola 2/3, Opt-In):**
   - Perfil de organización `tecno-consultores/.github` (`profile/README.md`) apuntando a `qa-11x-website` y `qa-11x-ecosystem`.
   - Paquete `.deb` opcional solo para el cliente `qa-11x-hub-ingest` (`Architecture: all`) envolviendo `scripts/hub-ingest.sh` + `hub_ingest_client.py` (mientras el servidor Hub se distribuye por Docker Hub).
