@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (C) 2026 Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores) -->
+
+# Changelog — `qa-11x-ecosystem` (Global Suite Ledger)
+
+> 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](CHANGELOG.es.md)
+
+This file tracks **ecosystem-wide milestones, wave completions, cross-repo contract freezes, and governance changes** across the `10` repositories of the QA-11X suite. Detailed per-repository changes remain in each repository's own `CHANGELOG.{md,es.md}`.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this repository adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-13
+
+### Added
+- **Global Control Plane Bootstrap (`AGENTS.md`, `.qa-11x.json`, `README.{md,es.md}`, `ROADMAP.{md,es.md}`, `CONTRACTS.{md,es.md}`, `SECURITY.{md,es.md}`, `TESTING.{md,es.md}`, `docs/specs/ecosystem/README.{md,es.md}`):**
+  - Established `tecno-consultores/qa-11x-ecosystem` as the dedicated `tier: "enterprise"` Control Plane separating global coordination from the core engine (`qa-testing-blueprints`), end-user unified portal (`qa-11x-website`), and E2E testbed (`qa-11x-lab`).
+  - Documented the baseline ecosystem inventory (`qa-11x` `v3.20.1`, `qa-11x-website` `v1.1.0`, `qa-11x-lab`, and the `6` `v0.1.0` satellites: `qa-11x-fleet-sync`, `qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-bench`).
+  - Codified the acyclic 12-step execution plan (`Wave 1 → Wave 2 → Wave 3`), the `11`-contract Shared Contracts Registry (`R1–R6`), Just-In-Time EARS specification policy, enterprise bilingual parity (`10/10` repos), and local distribution channels (`npmjs` + MCP Registry, Docker Hub multi-arch, Git CI templates, and `Architecture: all` `.deb` packages under `QA-GIT-GATE-01`).

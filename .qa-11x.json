@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 3,
+  "tier": "enterprise",
+  "tierConfirmedByUser": true,
+  "lang": "auto",
+  "stacks": [
+    "bash-scripts"
+  ],
+  "governanceDocs": {
+    "CHANGELOG.md": "enabled",
+    "TESTING.md": "enabled",
+    "SECURITY.md": "enabled",
+    "ROADMAP.md": "enabled"
+  },
+  "ruleZeroEphemeralDocker": true,
+  "roadmapPolicy": "living"
+}
