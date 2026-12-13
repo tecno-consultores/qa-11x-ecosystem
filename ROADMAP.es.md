@@ -68,7 +68,7 @@
 **Prioridad:** P1 | **Pasos:** `10–12` | **Depende De:** Hito 2 (compuerta de salida Ola 2).  
 **Criterios de Salida Verificables:** `qa-11x-website` opera como portal oficial unificado de usuario final para toda la suite QA-11X (`/`, guía de instalación por perfil, `/ecosystem/`, `/benchmarks/` offline validando `index_sha256`); `qa-11x-lab` supera `E2E-01` (`< 90s`) y `E2E-02` con Huella Cero en los `9` repos funcionales (`:ro`); `qa-testing-blueprints` (`Hito 44`) y los `6` satélites congelan contratos `v1.0.0` con `certify_11x_gate` limpio (`QA-TEST-SYNC-01`).
 
-- [ ] **Paso 10 — `qa-11x-website` (`Hito 3`, deps: Pasos 4, 9):** Redactar spec EARS `APPROVED`; ascender `qa-11x-website` a **Portal Oficial Unificado de Usuario Final de toda la Suite QA-11X** (guía de instalación por perfil cubriendo `npmjs`, MCP Registry, Docker Hub, plantillas CI en Git y `.deb`), entregar rutas SSG bilingües `/ecosystem/` (`10` repos) y `/benchmarks/` (`sync-leaderboard.mjs` offline validando `dist/leaderboard.json` `"1.0.0"` + `index_sha256`, `0` fetch runtime, `0 v-html`, `0 <form>`).
+- [ ] **Paso 10 — `qa-11x-website` (`Hito 3`, deps: Pasos 4, 9):** Realizar primero un **Análisis de Arquitectura de Información y Reestructuración UX Anti-Saturación** (aplicando `refactoring-ui` / divulgación progresiva para integrar `10` repos, documentación por proyecto, guías de instalación por perfil y benchmarks sin saturar visualmente el sitio), redactar spec EARS `APPROVED`, ascender `qa-11x-website` a **Portal Oficial Unificado de Usuario Final de toda la Suite QA-11X** (con publicación obligatoria EN + ES de la documentación de cada proyecto) y entregar rutas SSG bilingües `/ecosystem/` (`10` repos) y `/benchmarks/` (`sync-leaderboard.mjs` offline validando `dist/leaderboard.json` `"1.0.0"` + `index_sha256`, `0` fetch runtime, `0 v-html`, `0 <form>`).
 - [ ] **Paso 11 — `qa-11x-lab` (`Hito 2–3 / v0.3.0–v1.0.0`, deps: Pasos 3, 5–10):** Redactar spec EARS `APPROVED`; incorporar escenario inmutable `scenarios/23-ecosystem-e2e-golden` (`:ro`, sin mutar `07-*`) y `./harness/run-lab.sh ecosystem` ejecutando `E2E-01` (`golden-chain-offline`, `< 90s`, `0` `docker.sock`) + `E2E-02` (`adversarial-chain-fail-closed`, protegiendo `R1–R6` + Huella Cero en todos los repos) + `--with-live-hub` opt-in.
 - [ ] **Paso 12 — `qa-testing-blueprints` (`Hito 44`) + `6` Satélites (`v1.0.0`, deps: Pasos 1, 2, 11):** Redactar spec EARS `APPROVED`; añadir `qa-11x doctor --fleet-lock <path>` opt-in (`0` tools MCP nuevas), registrar `sinfallas/qa-11x-hub-{api,web}` en `qa-11x-fleet-sync`, congelar contratos `v1.0.0` en los `6` satélites y certificar localmente toda la suite de `10` repositorios bajo `QA-GIT-GATE-01`.
 
@@ -86,6 +86,20 @@
 
 - La matriz completa de contratos compartidos (`11` contratos, dueños, consumidores, versiones, estado de congelación y regresiones `R1–R6`) se mantiene en [CONTRACTS.es.md](CONTRACTS.es.md).
 - **Política de Evolución:** Solo campos opcionales aditivos dentro de `v0.x`/`v1.x`; cero cambios de tipo escalar (`int` vs `str`) en campos `schema_version` existentes; los productores superan su compuerta de salida antes de que los consumidores adopten nuevos contratos.
+- **Regla de Publicación de Documentación en el Sitio Web (EN + ES):** Cada vez que se cree o actualice documentación de usuario o arquitectura de cualquier repositorio de la suite QA-11X, debe publicarse también en `qa-11x-website` respetando el inglés (`/` canónico) y el español (`/es/` espejo), bajo la Arquitectura de Información anti-saturación definida antes del Paso 10.
+
+---
+
+## 📌 Prerrequisitos Manuales del Operador y Mejoras Opcionales Pospuestas
+
+- **Repositorios en Docker Hub (Antes del Paso 7):** El operador crea manualmente `sinfallas/qa-11x-hub-api` y `sinfallas/qa-11x-hub-web` en Docker Hub antes de ejecutar `make publish-docker` localmente en `qa-11x-hub` (`QA-GIT-GATE-01`).
+- **Espejo en GitLab para CI Components (Antes/Con el Paso 5):** Dado que GitLab no permite `include: component:` directo desde GitHub, mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
+- **Workspace Multi-Root en el IDE:** Añadir `/home/sinfallas/Dropbox/git/tecno-consultores/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.
+- **Mejoras Opcionales Pospuestas (Post-Ola 2/3, Opt-In):**
+  - Perfil de organización `tecno-consultores/.github` (`profile/README.md`) apuntando a `qa-11x-website` y `qa-11x-ecosystem`.
+  - Paquete `.deb` opcional solo para el cliente `qa-11x-hub-ingest` (`Architecture: all`) envolviendo `scripts/hub-ingest.sh` + `hub_ingest_client.py` (mientras el servidor Hub se distribuye por Docker Hub).
+  - Repositorio APT firmado con GPG (`apt.tecnoconsultores.net`) una vez que los paquetes `.deb` de `qa-11x-compliance-bundle` y `qa-11x-fleet-sync` operen localmente con `SHA256SUMS`.
+  - Script opcional de solo lectura `scripts/ecosystem-status.py` (Docker offline) que lea los `9` `ROADMAP.md` hermanos para reportar avance por ola y detectar deriva frente a `qa-11x-ecosystem/ROADMAP.md`.
 
 ---
 

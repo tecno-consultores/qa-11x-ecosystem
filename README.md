@@ -47,7 +47,8 @@
 
 - **Local Sovereignty (`QA-GIT-GATE-01`):** Zero automated `git push`, zero deploy/publish CI workflows; all releases (`npmjs`, MCP Registry, Docker Hub, `.deb`) are executed locally under explicit operator approval.
 - **Rule Zero & Zero `docker.sock`:** Every build, linter, test, and package runs inside pinned `@sha256:` non-root ephemeral Docker containers serialized `1` container at a time (`QA_MAX_CONCURRENT_CONTAINERS=1`, `--network none` offline).
-- **Enterprise Bilingual Parity:** All `10` repositories enforce `tier: "enterprise"`, canonical English docs (`*.md`) + 1:1 Spanish mirrors (`*.es.md`), Pattern A Living Roadmaps, Just-In-Time EARS specs, and embedded offline labs.
+- **Enterprise Bilingual Parity & Website Sync:** All `10` repositories enforce `tier: "enterprise"`, canonical English docs (`*.md`) + 1:1 Spanish mirrors (`*.es.md`), Pattern A Living Roadmaps, Just-In-Time EARS specs, embedded offline labs, and synchronized EN (`/` canonical) + ES (`/es/` mirror) publication of project documentation onto `qa-11x-website`.
+- **Workspace Integration:** Keep `qa-11x-ecosystem` added to the IDE multi-root workspace so new AI sessions load `AGENTS.md` automatically.
 
 ---
 
