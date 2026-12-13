@@ -15,4 +15,4 @@
 
 | Spec ID | File | Scope (Repos) | Wave | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| *(None active yet — author `wave1-shared-contracts.spec.md` when starting Step 1)* | — | — | Wave 1 | ⏳ Pending |
+| `SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS` | [`wave1-shared-contracts.spec.md`](wave1-shared-contracts.spec.md) | All `10` repos (`R1–R6`, Rule Zero, QA-11X pyramid, labs & docs) | Wave 1 | ✅ APPROVED |

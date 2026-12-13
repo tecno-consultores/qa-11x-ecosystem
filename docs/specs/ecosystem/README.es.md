@@ -15,4 +15,4 @@
 
 | ID de Spec | Archivo | Alcance (Repos) | Ola | Estado |
 | :--- | :--- | :--- | :---: | :---: |
-| *(Ninguna activa aún — redactar `wave1-shared-contracts.spec.md` al iniciar el Paso 1)* | — | — | Ola 1 | ⏳ Pendiente |
+| `SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS` | [`wave1-shared-contracts.spec.md`](wave1-shared-contracts.spec.md) | Los `10` repos (`R1–R6`, Rule Zero, pirámide QA-11X, labs y docs) | Ola 1 | ✅ APPROVED |

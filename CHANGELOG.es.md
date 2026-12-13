@@ -11,6 +11,9 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Añadido
+- Aprobada la especificación EARS cross-repo [`docs/specs/ecosystem/wave1-shared-contracts.spec.md`](docs/specs/ecosystem/wave1-shared-contracts.spec.md) (`SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS`, `REQ-001..REQ-012`, `Status: APPROVED`) fijando todas las fronteras `A <-> B` (`R1–R6`), aislamiento Rule Zero, umbrales de pruebas/cobertura/mutación QA-11X, laboratorios embebidos/E2E, paridad documental bilingüe y soberanía `QA-GIT-GATE-01`.
+
 ### Corregido
 - Reemplazadas las rutas absolutas locales en `AGENTS.md`, `ROADMAP.md` y `ROADMAP.es.md` por `<workspace-root>/qa-11x-ecosystem` para cumplir la higiene de rutas de host definida en `SECURITY.es.md` (`SEC-06`).
 

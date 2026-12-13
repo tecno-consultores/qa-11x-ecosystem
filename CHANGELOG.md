@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- Approved cross-repo EARS specification [`docs/specs/ecosystem/wave1-shared-contracts.spec.md`](docs/specs/ecosystem/wave1-shared-contracts.spec.md) (`SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS`, `REQ-001..REQ-012`, `Status: APPROVED`) fixing all `A <-> B` contracts (`R1–R6`), Rule Zero isolation, QA-11X test/coverage/mutation thresholds, embedded/E2E labs, bilingual docs parity, and `QA-GIT-GATE-01` sovereignty.
+
 ### Fixed
 - Replaced hardcoded local host paths in `AGENTS.md`, `ROADMAP.md`, and `ROADMAP.es.md` with `<workspace-root>/qa-11x-ecosystem` to enforce `SECURITY.md` (`SEC-06`) host-path hygiene.
 
