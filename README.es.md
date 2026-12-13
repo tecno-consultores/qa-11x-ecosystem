@@ -40,6 +40,7 @@
 - **[`docs/specs/ecosystem/README.es.md`](docs/specs/ecosystem/README.es.md):** Índice y política de autoría para especificaciones EARS (`REQ-NNN`) cross-repo.
 - **[`AGENTS.md`](AGENTS.md):** Protocolo operativo obligatorio para agentes IA que trabajan en el workspace multi-repo.
 - **[`TESTING.es.md`](TESTING.es.md)** y **[`SECURITY.es.md`](SECURITY.es.md):** Validación offline en Docker y garantías de seguridad y soberanía local (`QA-GIT-GATE-01`, `SEC-06`).
+- **[`CONTRIBUTING.es.md`](CONTRIBUTING.es.md)** y **[`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md):** Guía de contribución (humana e IA) y normas de comunidad del Plano de Control.
 
 ---
 

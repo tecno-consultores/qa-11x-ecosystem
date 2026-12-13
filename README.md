@@ -40,6 +40,7 @@
 - **[`docs/specs/ecosystem/README.md`](docs/specs/ecosystem/README.md):** Index and authoring policy for cross-repo EARS (`REQ-NNN`) specifications.
 - **[`AGENTS.md`](AGENTS.md):** Mandatory operating protocol for AI agents working across the multi-root workspace.
 - **[`TESTING.md`](TESTING.md)** & **[`SECURITY.md`](SECURITY.md):** Offline Docker governance validation and local-sovereignty security guarantees (`QA-GIT-GATE-01`, `SEC-06`).
+- **[`CONTRIBUTING.md`](CONTRIBUTING.md)** & **[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md):** Human & AI contribution guidelines and community standards for the Control Plane.
 
 ---
 

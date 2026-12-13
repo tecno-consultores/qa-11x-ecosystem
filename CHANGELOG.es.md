@@ -12,6 +12,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 ## [Unreleased]
 
 ### Añadido
+- Añadidos los documentos bilingües de comunidad y contribución [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) y [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) / [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md) adaptados al Plano de Control `DOCS_ONLY`.
 - Aprobada la especificación EARS cross-repo [`docs/specs/ecosystem/wave1-shared-contracts.spec.md`](docs/specs/ecosystem/wave1-shared-contracts.spec.md) (`SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS`, `REQ-001..REQ-012`, `Status: APPROVED`) fijando todas las fronteras `A <-> B` (`R1–R6`), aislamiento Rule Zero, umbrales de pruebas/cobertura/mutación QA-11X, laboratorios embebidos/E2E, paridad documental bilingüe y soberanía `QA-GIT-GATE-01`.
 
 ### Corregido
