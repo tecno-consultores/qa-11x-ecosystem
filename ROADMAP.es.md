@@ -67,7 +67,6 @@
 
 - **Seguimientos Online Iniciados por el Operador de Ola 1 (`QA-GIT-GATE-01`):**
   - `qa-11x-fleet-sync` (`Hito 1`, `90%`): ejecutar la primera rotación viva multi-repo (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) en repositorios hermanos cuando corresponda.
-  - `qa-11x-website` (`Hito 2`, `80%`): ejecutar el cutover local en Docker hacia Cloudflare Pages (`./scripts/deploy.sh`, dominio `qa-11x.tecnoconsultores.net`, redirect `301` `/qa-11x/*` y paridad `websiteUrl` tras HTTP `200`).
 - **Repositorios en Docker Hub (Antes del Paso 7):** El operador crea manualmente `sinfallas/qa-11x-hub-api` y `sinfallas/qa-11x-hub-web` en Docker Hub antes de ejecutar `make publish-docker` localmente en `qa-11x-hub` (`QA-GIT-GATE-01`).
 - **Espejo en GitLab para CI Components (Antes/Con el Paso 5):** Dado que GitLab no permite `include: component:` directo desde GitHub, mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
 - **Workspace Multi-Root en el IDE:** Añadir `<workspace-root>/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.

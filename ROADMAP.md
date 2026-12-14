@@ -67,7 +67,6 @@
 
 - **Wave 1 Operator-Initiated Online Follow-Ups (`QA-GIT-GATE-01`):**
   - `qa-11x-fleet-sync` (`Milestone 1`, `90%`): execute the first live online multi-repo rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos once ready.
-  - `qa-11x-website` (`Milestone 2`, `80%`): execute local Docker Cloudflare Pages cutover (`./scripts/deploy.sh`, custom domain `qa-11x.tecnoconsultores.net`, `301` redirect `/qa-11x/*`, and upstream `websiteUrl` parity after HTTP `200`).
 - **Docker Hub Repositories (Before Step 7):** Operator manually creates `sinfallas/qa-11x-hub-api` and `sinfallas/qa-11x-hub-web` on Docker Hub before running `qa-11x-hub` local `make publish-docker` (`QA-GIT-GATE-01`).
 - **GitLab Mirror for CI Components (Before/With Step 5):** Because GitLab does not allow `include: component:` directly from GitHub, maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
