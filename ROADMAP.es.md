@@ -6,14 +6,14 @@
 > 🌐 **Idioma:** [🇺🇸 English (Canonical)](ROADMAP.md) · **Español (Espejo 1:1)**
 
 **Alcance:** Cola global de coordinación de 12 pasos para los `10` repositorios de la suite QA-11X  
-**Ola Activa:** `Ola 2` (`Hito 2`, `4/12` pasos completados — `Ola 1` graduada)  
-**Siguiente Paso en Cola:** **Pasos 5–9** (`qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-bench`)  
+**Ola Activa:** `Ola 3` (`Hito 3`, `9/12` pasos completados — `Ola 1` y `Ola 2` graduadas)  
+**Siguiente Paso en Cola:** **Paso 10** (`qa-11x-website` `Hito 3`: reestructuración IA anti-saturación + portal unificado de suite)  
 **Registro de Contratos:** [CONTRACTS.es.md](CONTRACTS.es.md) · **Historial de Suite:** [CHANGELOG.es.md](CHANGELOG.es.md) · **Specs Cross-Repo:** [docs/specs/ecosystem/README.es.md](docs/specs/ecosystem/README.es.md)
 
 > **POLÍTICA DE HOJA DE RUTA VIVA (Patrón A — Estándar QA-11X):**
 > 1. Este archivo registra **únicamente olas activas (`🚧 En Progreso`) y planificadas (`⏳ Pendiente`) del ecosistema**. Los checklists granulares de implementación permanecen dentro del `ROADMAP.{md,es.md}` propio de cada repositorio.
 > 2. Al alcanzar `100%` en una ola, resume el lanzamiento de suite en [CHANGELOG.es.md](CHANGELOG.es.md) (y `CHANGELOG.md`) y gradúala fuera de `ROADMAP.{md,es.md}`.
-> 3. **Historial Entregado (línea base `v0.1.0` + `Ola 1` / `Hito 1` Pasos 1–4):** Preservado permanentemente en [CHANGELOG.es.md](CHANGELOG.es.md) y en el `CHANGELOG.es.md` de cada repositorio hermano.
+> 3. **Historial Entregado (línea base `v0.1.0` + `Ola 1` Pasos 1–4 + `Ola 2` Pasos 5–9):** Preservado permanentemente en [CHANGELOG.es.md](CHANGELOG.es.md) y en el `CHANGELOG.es.md` de cada repositorio hermano.
 
 ---
 
@@ -21,10 +21,10 @@
 
 | Dimensión | Estado Vigente |
 | :--- | :--- |
-| **Ola Activa** | `Ola 2` (`Hito 2`) — Paridad de satélites (`R1–R6`), labs embebidos (`< 60s`), flujos locales de publicación y empaquetado `.deb` |
-| **Avance Global** | `4 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 0/5` · `Ola 3: 0/3`) |
-| **Siguiente Paso Recomendado** | **Pasos 5, 8 y 9** (`qa-11x-ci-adapters`, `qa-11x-ui`, `qa-11x-bench` — desbloqueados de inmediato por los contratos de Ola 1; también la porción `v0.2.0` del `Paso 7` Hub) |
-| **Paralelizable Ahora Mismo** | **Pasos 5, 8 y 9** (y porción `v0.2.0` del `Paso 7`) sin bloqueadores mutuos; el `Paso 6` (`compliance-bundle`) depende de `ci_gate_result.json` del Paso 5 (`QA_MAX_CONCURRENT_CONTAINERS=1`) |
+| **Ola Activa** | `Ola 3` (`Hito 3`) — Portal Unificado de Suite (`qa-11x-website`), E2E encadenado 9 repos (`E2E-01`/`E2E-02` en `qa-11x-lab`) y congelación `v1.0.0` |
+| **Avance Global** | `9 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 5/5 ✅` · `Ola 3: 0/3`) |
+| **Siguiente Paso Recomendado** | **Paso 10** (`qa-11x-website` `Hito 3` — Análisis IA y Reestructuración UX Anti-Saturación -> portal unificado, `/ecosystem/` y `/benchmarks/`) |
+| **Paralelizable Ahora Mismo** | **Paso 10** va primero (el Paso 11 `E2E-01` Etapa 8 consume `qa-11x-website` `sync-leaderboard.mjs`, y el Paso 12 certifica `v1.0.0` tras el Paso 11) |
 
 ---
 
@@ -32,21 +32,7 @@
 
 | Hito | Nombre de la Ola | Prioridad y Dependencias Cross-Repo | Estado | Progreso |
 | :--- | :--- | :--- | :---: | :---: |
-| **Hito 2** | Ola 2 — Paridad de Satélites (`R1–R6`), Labs Embebidos (`< 60s`), Flujos de Publicación y Empaquetado `.deb` | P0 · Compuerta de salida Ola 1 superada (`4/4` certificados offline) | ⏳ Pendiente | 0% |
-| **Hito 3** | Ola 3 — Portal Unificado de Suite, E2E Encadenado 9 Repos (`E2E-01`/`E2E-02`) y Congelación `v1.0.0` | P1 · Depende de Hito 2 (compuerta de salida Ola 2) | ⏳ Pendiente | 0% |
-
----
-
-## ⏳ Hito 2: Ola 2 — Paridad de Satélites (`R1–R6`), Labs Embebidos (`< 60s`), Flujos de Publicación y Empaquetado `.deb`
-
-**Prioridad:** P0 | **Pasos:** `5–9` | **Depende De:** Hito 1 (compuerta de salida Ola 1). | **Desbloquea:** Ola 3 (`Pasos 10–12`).  
-**Criterios de Salida Verificables:** Las `6` regresiones de `v0.1.0` (`R1–R6`) cerradas con pruebas permanentes; los `6` satélites pasan `make qa-lab` en `< 60s` offline (`--network none`, Huella Cero); los `10` repos en `tier: "enterprise"` con `0` enlaces obsoletos `sinfallas/qa-11x-*` y specs EARS `APPROVED`; flujos locales de publicación listos para `qa-11x-ui` (`npmjs` + MCP Registry), `qa-11x-hub` (Docker Hub multi-arch), `qa-11x-compliance-bundle` (`.deb`) y `qa-11x-fleet-sync` (`.deb` en `v0.3.0`); `qa-11x-bench` emite `dist/leaderboard.json` `"1.0.0"` verificado (`$0` offline).
-
-- [ ] **Paso 5 — `qa-11x-ci-adapters` (`Hito 1–2 / v0.2.0–v0.3.0`, deps: Pasos 1, 2):** Redactar spec EARS `APPROVED`; resolver distribución del runner con `0` imágenes OCI nuevas, publicar SARIF de Azure en `CodeAnalysisLogs`, exigir `@sha256:` en runtime, emitir `ci_gate_result.json` `"1.0.0"` vía JSON Python, alinear perfil SARIF (`R6`), añadir reglas `zizmor`, subir a `tier: "enterprise"` (`SECURITY.es.md`, corregir `4` enlaces obsoletos, añadir guía de consumo por proveedor y mirror GitLab), y entregar `tests/lab/` (`make qa-lab < 60s`).
-- [ ] **Paso 6 — `qa-11x-compliance-bundle` (`Hito 1–2 / v0.2.0–v0.3.0`, deps: Pasos 1, 2, 5):** Redactar spec EARS `APPROVED`; soportar `sbom.cyclonedx.json` (`R5`), OSCAL `1.1.3` `back-matter`, perfil SARIF (`R6`), `verify` `.tar.gz`/multi-JSONL, `ci_gate_result.json` + VEX + SLSA v1.1 VSA, subir a `tier: "enterprise"` (corregir `10` enlaces obsoletos, ajustar alcance en README, añadir nota destacada de uso independiente), añadir `readlink -f` + `make build-deb` local (`.deb` `Architecture: all` + `SHA256SUMS`), y entregar `tests/lab/` (`< 60s`, `0` código fuente).
-- [ ] **Paso 7 — `qa-11x-hub` (`Hito 1–2 / v0.2.0–v0.3.0`, deps: Pasos 1, 2; + 5, 6 para `v0.3.0`):** Redactar spec EARS `APPROVED`; corregir `manifest_sha256: str | null` (`R1`), migrar `fleet_lock.py` a `fleet-sync` `"1.0"` (`R2`), corregir SARIF `rejected`/`float()` (`R6`), quitar tope de 100 repos en KPIs, Nginx `3m`, rate-limit KeyDB, deduplicación + ingesta `bundle-manifest.json`, corregir `2` enlaces obsoletos + `"ROADMAP.md": "enabled"`, añadir flujo local multi-arch a Docker Hub (`sinfallas/qa-11x-hub-{api,web}`, `docker-compose.prod.yml` pineado `@sha256:`), y entregar `tests/lab/` (`< 60s`) + `make qa-lab-live`.
-- [ ] **Paso 8 — `qa-11x-ui` (`Hito 1–2 / v0.2.0–v0.3.0`, deps: Paso 1; + 5 para `v0.3.0`):** Redactar spec EARS `APPROVED`; corregir `forensicsReader.ts` `{report}` + `.agents/.cache/forensics/` (`R3`), `_meta.ui.csp` estricto, verificación `attestation_sha256`, `app_list_workspaces`, perfil SARIF (`R6`), SVG paginado N-hop + `boundaries.json` (`< 2 MiB`), subir a `tier: "enterprise"` (corregir `6` enlaces obsoletos + URL en `plugin.json`), preparar publicación local `npmjs` (`@sinfallas/qa-11x-ui`) + MCP Registry (`server.json`, `scripts/publicar-mcp.sh`), y entregar `tests/lab/` (`< 60s` MCP stdio `:ro`) + `make qa-lab-e2e`.
-- [ ] **Paso 9 — `qa-11x-bench` (`Hito 1–2 / v0.2.0–v0.3.0`, deps: Paso 3):** Redactar spec EARS `APPROVED`; ingerir `results.json` `"1.2.0"` 64-hex de `qa-11x-lab` + `claude | codex | custom` (`R4`), `pass^k` insesgado `C(c,k)/C(n,k)`, IC bootstrap para `mutation_killed`/`duration_ms`, reemplazar `ipc: host` por `shm_size: "1gb"`, subir a `tier: "enterprise"` (corregir `2` enlaces obsoletos), y entregar `tests/lab/` (`< 60s`, `$0` offline) + `make qa-lab-e2e` emitiendo `dist/leaderboard.json` `"1.0.0"` verificado.
+| **Hito 3** | Ola 3 — Portal Unificado de Suite, E2E Encadenado 9 Repos (`E2E-01`/`E2E-02`) y Congelación `v1.0.0` | P1 · Compuertas de salida Ola 1 y Ola 2 superadas (`9/9` repos `tier: "enterprise"`, `6/6` labs embebidos, `R1–R6` cerradas) | ⏳ Pendiente | 0% |
 
 ---
 

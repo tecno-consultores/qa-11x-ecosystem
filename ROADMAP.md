@@ -6,14 +6,14 @@
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
 **Scope:** Global 12-step coordination queue across all `10` repositories of the QA-11X suite  
-**Active Wave:** `Wave 2` (`Milestone 2`, `4/12` steps completed — `Wave 1` graduated)  
-**Next Step in Queue:** **Steps 5–9** (`qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-bench`)  
+**Active Wave:** `Wave 3` (`Milestone 3`, `9/12` steps completed — `Wave 1` & `Wave 2` graduated)  
+**Next Step in Queue:** **Step 10** (`qa-11x-website` `Milestone 3`: anti-saturation IA restructuring + unified suite portal)  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
 
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
 > 1. This file tracks **only active (`🚧 In Progress`) and planned (`⏳ Pending`) ecosystem waves**. Granular implementation tasks remain inside each repository's own `ROADMAP.{md,es.md}`.
 > 2. Once a wave reaches `100%`, summarize the suite-level release in [CHANGELOG.md](CHANGELOG.md) (and `CHANGELOG.es.md`) and graduate it out of `ROADMAP.{md,es.md}`.
-> 3. **Delivered History (`v0.1.0` baseline + `Wave 1` / `Milestone 1` Steps 1–4):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
+> 3. **Delivered History (`v0.1.0` baseline + `Wave 1` Steps 1–4 + `Wave 2` Steps 5–9):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
 
 ---
 
@@ -21,10 +21,10 @@
 
 | Dimension | Current State |
 | :--- | :--- |
-| **Active Wave** | `Wave 2` (`Milestone 2`) — Satellite parity (`R1–R6`), embedded labs (`< 60s`), local publishing pipelines & `.deb` packaging |
-| **Overall Progress** | `4 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 0/5` · `Wave 3: 0/3`) |
-| **Next Recommended Step** | **Steps 5, 8, 9** (`qa-11x-ci-adapters`, `qa-11x-ui`, `qa-11x-bench` — unlocked immediately by Wave 1 contracts; `Step 7` Hub `v0.2.0` also unblocked) |
-| **Parallelizable Right Now** | **Steps 5, 8, 9** (and `Step 7` `v0.2.0` slice) have zero mutual blockers; `Step 6` (`compliance-bundle`) depends on Step 5 `ci_gate_result.json` (`QA_MAX_CONCURRENT_CONTAINERS=1`) |
+| **Active Wave** | `Wave 3` (`Milestone 3`) — Unified Suite Portal (`qa-11x-website`), 9-repo chained E2E (`E2E-01`/`E2E-02` in `qa-11x-lab`) & suite `v1.0.0` freeze |
+| **Overall Progress** | `9 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 0/3`) |
+| **Next Recommended Step** | **Step 10** (`qa-11x-website` `Milestone 3` — IA & Anti-Saturation UX Restructuring Analysis -> unified suite portal, `/ecosystem/` & `/benchmarks/`) |
+| **Parallelizable Right Now** | **Step 10** runs first (Step 11 `E2E-01` Step 8 consumes `qa-11x-website` `sync-leaderboard.mjs`, and Step 12 certifies `v1.0.0` after Step 11) |
 
 ---
 
@@ -32,21 +32,7 @@
 
 | Milestone | Wave Name | Priority & Cross-Repo Dependencies | Status | Progress |
 | :--- | :--- | :--- | :---: | :---: |
-| **Milestone 2** | Wave 2 — Satellite Parity (`R1–R6`), Embedded Labs (`< 60s`), Publishing Pipelines & `.deb` Packaging | P0 · Wave 1 exit gate satisfied (`4/4` offline certified) | ⏳ Pending | 0% |
-| **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Depends on Milestone 2 (Wave 2 exit gate) | ⏳ Pending | 0% |
-
----
-
-## ⏳ Milestone 2: Wave 2 — Satellite Parity (`R1–R6`), Embedded Labs (`< 60s`), Publishing Pipelines & `.deb` Packaging
-
-**Priority:** P0 | **Steps:** `5–9` | **Depends On:** Milestone 1 (Wave 1 exit gate). | **Unlocks:** Wave 3 (`Steps 10–12`).  
-**Verifiable Exit Criteria:** All `6` `v0.1.0` regressions (`R1–R6`) closed with permanent tests; all `6` satellites pass `make qa-lab` in `< 60s` offline (`--network none`, Zero-Footprint); all `10` repos at `tier: "enterprise"` with `0` stale `sinfallas/qa-11x-*` links and `APPROVED` EARS specs; local publishing pipelines ready for `qa-11x-ui` (`npmjs` + MCP Registry), `qa-11x-hub` (Docker Hub multi-arch), `qa-11x-compliance-bundle` (`.deb`), and `qa-11x-fleet-sync` (`.deb` in `v0.3.0`); `qa-11x-bench` emits verified `dist/leaderboard.json` `"1.0.0"` (`$0` offline).
-
-- [ ] **Step 5 — `qa-11x-ci-adapters` (`Milestone 1–2 / v0.2.0–v0.3.0`, deps: Steps 1, 2):** Author `APPROVED` EARS spec; solve runner distribution with `0` new OCI images, publish Azure SARIF to `CodeAnalysisLogs`, enforce `@sha256:` at runtime, emit `ci_gate_result.json` `"1.0.0"` via Python JSON, align SARIF profile (`R6`), add `zizmor` rules, upgrade to `tier: "enterprise"` (`SECURITY.es.md`, fix `4` stale links, add per-provider consumption & GitLab-mirror docs), and ship `tests/lab/` (`make qa-lab < 60s`).
-- [ ] **Step 6 — `qa-11x-compliance-bundle` (`Milestone 1–2 / v0.2.0–v0.3.0`, deps: Steps 1, 2, 5):** Author `APPROVED` EARS spec; support `sbom.cyclonedx.json` (`R5`), OSCAL `1.1.3` `back-matter`, SARIF profile (`R6`), `.tar.gz`/multi-JSONL `verify`, `ci_gate_result.json` + VEX + SLSA v1.1 VSA, upgrade to `tier: "enterprise"` (fix `10` stale links, align README scope, add standalone-usage callout), add `readlink -f` + local `make build-deb` (`Architecture: all` `.deb` + `SHA256SUMS`), and ship `tests/lab/` (`< 60s`, `0` source code).
-- [ ] **Step 7 — `qa-11x-hub` (`Milestone 1–2 / v0.2.0–v0.3.0`, deps: Steps 1, 2; + 5, 6 for `v0.3.0`):** Author `APPROVED` EARS spec; fix `manifest_sha256: str | null` (`R1`), migrate `fleet_lock.py` to `fleet-sync` `"1.0"` (`R2`), fix SARIF `rejected`/`float()` (`R6`), remove 100-repo KPI cap, Nginx `3m`, KeyDB rate-limit, deduplication + `bundle-manifest.json` ingestion, fix `2` stale links + `"ROADMAP.md": "enabled"`, add local multi-arch Docker Hub publish workflow (`sinfallas/qa-11x-hub-{api,web}`, `docker-compose.prod.yml` pinned `@sha256:`), and ship `tests/lab/` (`< 60s`) + `make qa-lab-live`.
-- [ ] **Step 8 — `qa-11x-ui` (`Milestone 1–2 / v0.2.0–v0.3.0`, deps: Step 1; + 5 for `v0.3.0`):** Author `APPROVED` EARS spec; fix `forensicsReader.ts` `{report}` + `.agents/.cache/forensics/` (`R3`), strict `_meta.ui.csp`, `attestation_sha256` verification, `app_list_workspaces`, SARIF profile (`R6`), N-hop paginated SVG + `boundaries.json` (`< 2 MiB`), upgrade to `tier: "enterprise"` (fix `6` stale links + `plugin.json` URL), prepare local `npmjs` (`@sinfallas/qa-11x-ui`) + MCP Registry (`server.json`, `scripts/publicar-mcp.sh`), and ship `tests/lab/` (`< 60s` MCP stdio `:ro`) + `make qa-lab-e2e`.
-- [ ] **Step 9 — `qa-11x-bench` (`Milestone 1–2 / v0.2.0–v0.3.0`, deps: Step 3):** Author `APPROVED` EARS spec; ingest `qa-11x-lab` `results.json` `"1.2.0"` 64-hex + `claude | codex | custom` (`R4`), unbiased `pass^k` `C(c,k)/C(n,k)`, bootstrap CIs for `mutation_killed`/`duration_ms`, replace `ipc: host` with `shm_size: "1gb"`, upgrade to `tier: "enterprise"` (fix `2` stale links), and ship `tests/lab/` (`< 60s`, `$0` offline) + `make qa-lab-e2e` producing verified `dist/leaderboard.json` `"1.0.0"`.
+| **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Wave 1 & Wave 2 exit gates satisfied (`9/9` repos `tier: "enterprise"`, `6/6` embedded labs, `R1–R6` closed) | ⏳ Pending | 0% |
 
 ---
 

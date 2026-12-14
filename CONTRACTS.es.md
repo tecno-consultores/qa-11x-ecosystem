@@ -16,17 +16,17 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 
 | Contrato / Artefacto | Dueño (Owner) | Consumidores | Versión Objetivo | Regresión Cubierta | Estado |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| `.qa-11x.json` | `qa-testing-blueprints` | Los `9` repos hermanos | `3` (int) | Enum `enabled\|declined\|legacy_preserved`, `tier: "enterprise"` | ✅ Congelado (Paso 1 `5916963`) |
+| `.qa-11x.json` | `qa-testing-blueprints` | Los `9` repos hermanos | `3` (int) | Enum `enabled\|declined\|legacy_preserved`, `tier: "enterprise"` | ✅ Congelado (`10/10` repos enterprise) |
 | `manifest.json` | `qa-testing-blueprints` | `website`, `lab`, `fleet-sync`, `ci-adapters` | `"1.0.0"` | `mcp_tools_catalog_sha256` + `5` `.agents/schemas/*.schema.json` (`310` artefactos) | ✅ Congelado (Paso 1 `5916963`) |
-| `pr_verdict_attestation.json` | `qa-testing-blueprints` | `hub`, `compliance-bundle`, `ui`, `ci-adapters` | `1` (int) | `R1` (`manifest_sha256: string \| null`) | 🟠 Productor Congelado (Paso 1 ✅; Pendiente Paso 7) |
-| `*.sarif` (`.agents/{artifacts,.cache/sarif}`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | `"2.1.0"` | `R6` (4 niveles, ignorar `rejected`, `SEC-06`, `partialFingerprints`) | 🟠 Productor Congelado (Paso 1 ✅; Pendiente Pasos 5–8) |
+| `pr_verdict_attestation.json` | `qa-testing-blueprints` | `hub`, `compliance-bundle`, `ui`, `ci-adapters` | `1` (int) | `R1` (`manifest_sha256: string \| null`) | ✅ Congelado (Pasos 1, 5–8 verificados) |
+| `*.sarif` (`.agents/{artifacts,.cache/sarif}`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | `"2.1.0"` | `R6` (4 niveles, ignorar `rejected`, `SEC-06`, `partialFingerprints`) | ✅ Congelado (Pasos 1, 5–8 verificados) |
 | `session_checkpoint.json` / `certify_state.json` / `graph.json` | `qa-testing-blueprints` | `ui`, `ci-adapters` | `"1.0"` / `2` / n/a | Estabilidad aditiva solo-lectura | ✅ Congelado |
-| `diagnose-session` (`case.json` / `--json`) | `qa-testing-blueprints` | `ui` | `"1.0.0"` | `R3` (`.agents/.cache/forensics/` + sobre `{report}`) | 🟠 Productor Congelado (Paso 1 ✅; Pendiente Paso 8) |
-| EARS `*.spec.md`, CALM, SBOM | `qa-testing-blueprints` | `compliance-bundle` | EARS / CALM / CDX | `R5` (`sbom.cyclonedx.json` + `*.cdx.json`, `calm.json` + `*.calm.json`) | 🟠 Pendiente Ola 2 (Paso 6) |
-| `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + alineación de esquema `hub`) | 🟠 Productor Congelado (Paso 2 ✅ `4016951`; Pendiente Paso 7) |
-| `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python (cero `printf` crudo) | 🟠 Pendiente Ola 2 (Paso 5) |
-| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente | 🟠 Pendiente Ola 2 (Paso 6) |
-| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom`) | 🟠 Productor Congelado (Paso 3 ✅ `96806b7`; Pendiente Paso 9) |
+| `diagnose-session` (`case.json` / `--json`) | `qa-testing-blueprints` | `ui` | `"1.0.0"` | `R3` (`.agents/.cache/forensics/` + sobre `{report}`) | ✅ Congelado (Pasos 1, 8 `6d8840d`) |
+| EARS `*.spec.md`, CALM, SBOM | `qa-testing-blueprints` | `compliance-bundle` | EARS / CALM / CDX | `R5` (`sbom.cyclonedx.json` + `*.cdx.json`, `calm.json` + `*.calm.json`) | ✅ Congelado (Paso 6 `a8bf714`) |
+| `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + alineación de esquema `hub`) | ✅ Congelado (Pasos 2, 5–7 verificados) |
+| `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python (cero `printf` crudo) | ✅ Congelado (Pasos 5–8 cross-repo verificados) |
+| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente | ✅ Congelado (Pasos 6–7 cross-repo verificados) |
+| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom`) | 🟠 Lab y Bench Congelados (Pasos 3, 9 ✅; Pendiente Paso 10 website) |
 
 ---
 
