@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- Completed 10/10 suite coverage of bilingual community governance files (`CONTRIBUTING.{md,es.md}` and `CODE_OF_CONDUCT.{md,es.md}`) across the remaining 8 repositories (`qa-11x-bench`, `qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-lab`, `qa-11x-website`).
 - Added bilingual community governance files [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) / [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md) tailored to the `DOCS_ONLY` Control Plane.
 - Approved cross-repo EARS specification [`docs/specs/ecosystem/wave1-shared-contracts.spec.md`](docs/specs/ecosystem/wave1-shared-contracts.spec.md) (`SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS`, `REQ-001..REQ-012`, `Status: APPROVED`) fixing all `A <-> B` contracts (`R1–R6`), Rule Zero isolation, QA-11X test/coverage/mutation thresholds, embedded/E2E labs, bilingual docs parity, and `QA-GIT-GATE-01` sovereignty.
 
