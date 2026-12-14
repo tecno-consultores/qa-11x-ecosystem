@@ -7,7 +7,7 @@
 - **Status:** APPROVED
 - **Origin:** FORWARD
 - **Scope:** `qa-testing-blueprints/.agents/schemas/`, `qa-testing-blueprints/.agents/scripts/generate_pr_verdict.py`, `qa-testing-blueprints/mcp-server/src/cli/diagnose-session.ts`, `qa-testing-blueprints/mcp-server/src/utils/sarifFormatter.ts`, `qa-11x-fleet-sync/src/fleet_sync/`, `qa-11x-lab/harness/run-lab.sh`, `qa-11x-lab/benchmarks/agentic/`, `qa-11x-website/scripts/`, `qa-11x-ci-adapters/core/`, `qa-11x-compliance-bundle/src/compliance_bundle/`, `qa-11x-hub/backend/src/qa_hub/domain/`, `qa-11x-ui/src/server/readers/`, `qa-11x-bench/src/`, `qa-11x-ecosystem/`
-- **Updated:** 2026-12-13
+- **Updated:** 2026-12-14
 
 > **Purpose:** Single cross-repository source of truth fixing all `A <-> B` artifact boundaries, `v0.1.0` regression guards (`R1–R6`), Rule Zero container isolation, QA-11X test/coverage/mutation thresholds, embedded & E2E laboratory contracts, bilingual documentation parity, and local-sovereignty guarantees (`QA-GIT-GATE-01`) so any AI agent editing one repository has deterministic visibility into all counterparties before Wave 1 implementation starts.
 
@@ -47,7 +47,7 @@
 
 | Artifact | Owner | Version Discriminator | Canonical Path(s) | Mandatory Boundary Fields & Type Invariants |
 | :--- | :--- | :---: | :--- | :--- |
-| `.qa-11x.json` | `qa-testing-blueprints` | `schemaVersion: 3` (`int`) | `.qa-11x.json` | `tier` (`starter\|standard\|enterprise`), `tierConfirmedByUser` (`bool`), `lang` (`auto\|es\|en`), `stacks` (`string[]`), `governanceDocs` (`Record<string, "enabled"\|"declined"\|"legacy_preserved">`), `ruleZeroEphemeralDocker: true`, optional `roadmapPolicy` (`living\|milestone`), `specsDir`, `requireFeatureSpecs`, `requireRedGreenEvidence`, `vibePrototypeDetected`. |
+| `.qa-11x.json` | `qa-testing-blueprints` | `schemaVersion: 3` (`int`) | `.qa-11x.json` | `tier` (`starter\|standard\|enterprise`), `tierConfirmedByUser` (`bool`), `lang` (`auto\|es\|en`), `stacks` (`string[]`), `governanceDocs` (`Record<string, "enabled"\|"declined"\|"legacy_preserved">`), `ruleZeroEphemeralDocker: true`, optional `roadmapPolicy` (`living\|cumulative`), `specsDir`, `requireFeatureSpecs`, `requireRedGreenEvidence`, `vibePrototypeDetected`. |
 | `.qa-evidence.json` | `qa-testing-blueprints` | `version: 1` (`int`) | `.agents/.qa-evidence.json` | `stages` (`Record<stage, {fingerprint: string, recorded_at: string}>`), optional `red_verified` (`Record<stage, {fingerprint, recorded_at, failed_count, head_sha?}>`). |
 | `pr_verdict_attestation.json` | `qa-testing-blueprints` | `schema_version: 1` (`int`) | `.agents/artifacts/pr_verdict_attestation.json` | `generated_at_utc`, `git_head_sha`, `git_tree_sha`, `worktree_clean`, **`manifest_sha256: string \| null`** (`R1`), `verdict`, `risk_level`, `changed_files`, `ast_dependents`, `qa_evidence_stages`, `release_gate`, `diff_coverage`, `breaker_health`, `blocking_reasons`, `attestation_sha256` (64-hex canonical SHA-256), optional `hmac_sha256`. |
 | `case.json` / `--json` | `qa-testing-blueprints` | `schema_version: "1.0.0"` (`str`) | `.agents/.cache/forensics/case.json` | `case.json`: `{schema_version: "1.0.0", redact: "skeleton"\|"evidence"\|"full", report: SessionDiagnosisReport}` (`0600`); `--json`: `{schema_version: "1.0.0", mode: "analyze", redact, report, exported_files}` (`R3`). |
@@ -81,15 +81,15 @@ All `4` SARIF consumers (`qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-1
 
 | REQ-ID | Priority | Status | Implementation | Verification Test | Notes |
 | :--- | :---: | :---: | :--- | :--- | :--- |
-| REQ-001 | MUST | PENDING | `TBD` | `TBD` | Wave 1 · Step 1 (`qa-testing-blueprints` M43: `5` `.agents/schemas/*.schema.json` + `manifest.json` + `20` tools cap) |
-| REQ-002 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 1–9 (All `10` repos: `.qa-11x.json` v3 `tier: "enterprise"` + `tecno-consultores/*` links) |
-| REQ-003 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 1, 7 (`R1`: `pr_verdict_attestation.json` `manifest_sha256: string \| null` + canonical SHA-256/HMAC) |
-| REQ-004 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 2, 7 (`R2`: `qa-11x-fleet-sync` `rotate --apply -> export-lock` + XDG/SSRF + `qa-11x-hub` `"1.0"`) |
-| REQ-005 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 1, 8 (`R3`: `diagnose-session` `schema_version: "1.0.0"` + `qa-11x-ui` `forensicsReader.ts` `:ro`) |
-| REQ-006 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 1, 5–8 (`R6`: `partialFingerprints` + 4-level SARIF precedence + ignore `rejected` + `SEC-06`) |
-| REQ-007 | MUST | PENDING | `TBD` | `TBD` | Wave 1–3 · Steps 3, 9, 10 (`R4`: `qa-11x-lab` `results.json` `"1.2.0"` -> `qa-11x-bench` -> `qa-11x-website` offline) |
+| REQ-001 | MUST | PASS | `qa-testing-blueprints@5916963` (`.agents/schemas/*.schema.json`, `manifest.json` 310 artifacts) | `qa-testing-blueprints/tests/test_cross_repo_schemas.unit.py` + `make sync-governance lint-docs` | Wave 1 Step 1 CERTIFIED (`20/20` tools & `_budgets.py` intact) |
+| REQ-002 | MUST | PARTIAL | Wave 1 (`5916963`, `4016951`, `96806b7`, `bf9f957`) `tier: "enterprise"` + CALM + `tecno-consultores/*` | Per-repo `verify_spec_conformance.py`, `validate_calm_architecture`, `certify` | Wave 1 `4/4` DONE (+ `ecosystem` + `hub` = `6/10`); remaining `4` repos in Wave 2 |
+| REQ-003 | MUST | PARTIAL | Producer: `qa-testing-blueprints@5916963` (`pr-verdict-attestation.v1.schema.json`) | `qa-testing-blueprints/tests/test_cross_repo_schemas.unit.py` | Wave 1 producer DONE (`R1` `manifest_sha256: string \| null`); pending Wave 2 Step 7 (`hub`) |
+| REQ-004 | MUST | PARTIAL | Producer: `qa-11x-fleet-sync@4016951` (`cert_cache.py`, `rotator.py`, `oci_transport.py`, `scripts/fleet-sync.sh`) | `qa-11x-fleet-sync/tests/` (`92/92`, `99.42%`, `mutmut 82.04%`, `tests/lab/verify_lab.py`) | Wave 1 producer DONE (`R2` + SSRF + XDG); pending Wave 2 Step 7 (`hub`) |
+| REQ-005 | MUST | PARTIAL | Producer: `qa-testing-blueprints@5916963` (`diagnose-session.ts`, `session-diagnosis.v1.schema.json`) | `qa-testing-blueprints/mcp-server/tests/diagnose-session.unit.ts` | Wave 1 producer DONE (`R3` `schema_version: "1.0.0"`); pending Wave 2 Step 8 (`ui`) |
+| REQ-006 | MUST | PARTIAL | Producer: `qa-testing-blueprints@5916963` (`sarifFormatter.ts`, `sarif-profile.v1.schema.json`) | `qa-testing-blueprints/mcp-server/tests/companion-sarif-toolset.unit.ts` | Wave 1 producer DONE (`R6` `partialFingerprints` + 4-level profile); pending Wave 2 Steps 5–8 |
+| REQ-007 | MUST | PARTIAL | Producer: `qa-11x-lab@96806b7` (`benchmarks/agentic/{isolation,run}.mjs`) | `qa-11x-lab` `./harness/run-lab.sh benchmark-selftest` (`12/12` tasks, `"1.2.0"` 64-hex) | Wave 1 producer DONE (`R4`); pending Wave 2 Step 9 (`bench`) & Wave 3 Step 10 (`website`) |
 | REQ-008 | MUST | PENDING | `TBD` | `TBD` | Wave 2 · Steps 5, 6, 7 (`R5`: `ci_gate_result.json` `"1.0.0"` + `sbom.cyclonedx.json`/`calm.json` + OSCAL `1.1.3` zero-source) |
-| REQ-009 | MUST | PENDING | `TBD` | `TBD` | Wave 1–2 · Steps 1–9 (Rule Zero: `0` `docker.sock`, `@sha256:` pins, `shm_size: "1gb"`, `QA-GIT-MODE-01` `100755`) |
-| REQ-010 | MUST | PENDING | `TBD` | `TBD` | Wave 1–3 · Steps 1–12 (`QA-TEST-SYNC-01`: `>=95%` cov, `>=80%` MSI, `CC<=5`, WCAG AA, `<2 MiB` UI, `0` HIGH/CRIT) |
-| REQ-011 | MUST | PENDING | `TBD` | `TBD` | Wave 1–3 · Steps 2, 5–9, 11 (`6/6` embedded `tests/lab/` `<60s` + `qa-11x-lab` `E2E-01`/`E2E-02` `<90s` Zero-Footprint) |
-| REQ-012 | MUST | PENDING | `TBD` | `TBD` | Wave 1–3 · Steps 1–12 (Bilingual EN↔ES parity, Step 10 `qa-11x-website` mirroring, `QA-GIT-GATE-01` local sovereignty) |
+| REQ-009 | MUST | PARTIAL | Wave 1 (`5916963`, `4016951`, `96806b7`, `bf9f957`: `0` `docker.sock`, `@sha256:` pins, `100755` `QA-GIT-MODE-01`) | `docker-certifier` serialized Rule Zero runs across all 4 Wave 1 repos | Wave 1 `4/4` DONE; pending Wave 2 Steps 5–9 |
+| REQ-010 | MUST | PARTIAL | Wave 1 (`blueprints` `99.25%` py / `1047` Vitest; `fleet` `99.42%` / `82.04%` MSI; `website` `100%/97.01%` / `84.52%` MSI / `23/23` Axe) | `docker-certifier` full serialized QA + mutation + WCAG AA runs | Wave 1 `4/4` DONE (`QA-TEST-SYNC-01`); pending Wave 2–3 |
+| REQ-011 | MUST | PARTIAL | `qa-11x-fleet-sync@4016951` (`tests/lab/verify_lab.py`, `0.03s` offline Zero-Footprint) | `qa-11x-fleet-sync` `make qa-lab` | `1/6` satellite embedded labs DONE; remaining `5/6` in Wave 2 + `E2E-01`/`E2E-02` in Wave 3 |
+| REQ-012 | MUST | PARTIAL | Wave 1 (`4/4` repos EN↔ES parity + `10/10` community docs + `qa-11x-website` read-only `ci.yml` `QA-GIT-GATE-01`) | `verify_roadmap_consistency.py`, `lint_workflows.py`, `make lint-docs` | Wave 1 DONE; remaining Wave 2–3 docs + Step 10 website portal mirroring pending |

@@ -6,14 +6,14 @@
 > 🌐 **Idioma:** [🇺🇸 English (Canonical)](ROADMAP.md) · **Español (Espejo 1:1)**
 
 **Alcance:** Cola global de coordinación de 12 pasos para los `10` repositorios de la suite QA-11X  
-**Ola Activa:** `Ola 1` (`Hito 1`, `0/12` pasos completados)  
-**Siguiente Paso en Cola:** **Paso 1** — `qa-testing-blueprints` (`Hito 43`)  
+**Ola Activa:** `Ola 2` (`Hito 2`, `4/12` pasos completados — `Ola 1` graduada)  
+**Siguiente Paso en Cola:** **Pasos 5–9** (`qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-bench`)  
 **Registro de Contratos:** [CONTRACTS.es.md](CONTRACTS.es.md) · **Historial de Suite:** [CHANGELOG.es.md](CHANGELOG.es.md) · **Specs Cross-Repo:** [docs/specs/ecosystem/README.es.md](docs/specs/ecosystem/README.es.md)
 
 > **POLÍTICA DE HOJA DE RUTA VIVA (Patrón A — Estándar QA-11X):**
 > 1. Este archivo registra **únicamente olas activas (`🚧 En Progreso`) y planificadas (`⏳ Pendiente`) del ecosistema**. Los checklists granulares de implementación permanecen dentro del `ROADMAP.{md,es.md}` propio de cada repositorio.
 > 2. Al alcanzar `100%` en una ola, resume el lanzamiento de suite en [CHANGELOG.es.md](CHANGELOG.es.md) (y `CHANGELOG.md`) y gradúala fuera de `ROADMAP.{md,es.md}`.
-> 3. **Línea Base Entregada (`v0.1.0` satélites + `qa-11x v3.20.1`):** Preservada permanentemente en [CHANGELOG.es.md](CHANGELOG.es.md) y en el `CHANGELOG.es.md` de cada repositorio hermano.
+> 3. **Historial Entregado (línea base `v0.1.0` + `Ola 1` / `Hito 1` Pasos 1–4):** Preservado permanentemente en [CHANGELOG.es.md](CHANGELOG.es.md) y en el `CHANGELOG.es.md` de cada repositorio hermano.
 
 ---
 
@@ -21,10 +21,10 @@
 
 | Dimensión | Estado Vigente |
 | :--- | :--- |
-| **Ola Activa** | `Ola 1` (`Hito 1`) — Contratos del núcleo, aislamiento de `lab`, fix de `fleet.lock.json`, higiene de `website` y línea base de gobernanza `enterprise` |
-| **Avance Global** | `0 / 12` pasos completados (`Ola 1: 0/4` · `Ola 2: 0/5` · `Ola 3: 0/3`) |
-| **Siguiente Paso Recomendado** | **Paso 1** (`qa-testing-blueprints` `Hito 43` — desbloquea `5` satélites simultáneamente) |
-| **Paralelizable Ahora Mismo** | **Pasos 1, 2, 3 y 4** tienen cero dependencias mutuas (manteniendo Docker serializado `QA_MAX_CONCURRENT_CONTAINERS=1`) |
+| **Ola Activa** | `Ola 2` (`Hito 2`) — Paridad de satélites (`R1–R6`), labs embebidos (`< 60s`), flujos locales de publicación y empaquetado `.deb` |
+| **Avance Global** | `4 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 0/5` · `Ola 3: 0/3`) |
+| **Siguiente Paso Recomendado** | **Pasos 5, 8 y 9** (`qa-11x-ci-adapters`, `qa-11x-ui`, `qa-11x-bench` — desbloqueados de inmediato por los contratos de Ola 1; también la porción `v0.2.0` del `Paso 7` Hub) |
+| **Paralelizable Ahora Mismo** | **Pasos 5, 8 y 9** (y porción `v0.2.0` del `Paso 7`) sin bloqueadores mutuos; el `Paso 6` (`compliance-bundle`) depende de `ci_gate_result.json` del Paso 5 (`QA_MAX_CONCURRENT_CONTAINERS=1`) |
 
 ---
 
@@ -32,21 +32,8 @@
 
 | Hito | Nombre de la Ola | Prioridad y Dependencias Cross-Repo | Estado | Progreso |
 | :--- | :--- | :--- | :---: | :---: |
-| **Hito 1** | Ola 1 — Contratos del Núcleo, Aislamiento de Lab, Fleet Lock, Higiene Website y Gobernanza Enterprise | P0 · Sin bloqueadores upstream (desbloquea Ola 2) | ⏳ Pendiente | 0% |
-| **Hito 2** | Ola 2 — Paridad de Satélites (`R1–R6`), Labs Embebidos (`< 60s`), Flujos de Publicación y Empaquetado `.deb` | P0 · Depende de Hito 1 (compuerta de salida Ola 1) | ⏳ Pendiente | 0% |
+| **Hito 2** | Ola 2 — Paridad de Satélites (`R1–R6`), Labs Embebidos (`< 60s`), Flujos de Publicación y Empaquetado `.deb` | P0 · Compuerta de salida Ola 1 superada (`4/4` certificados offline) | ⏳ Pendiente | 0% |
 | **Hito 3** | Ola 3 — Portal Unificado de Suite, E2E Encadenado 9 Repos (`E2E-01`/`E2E-02`) y Congelación `v1.0.0` | P1 · Depende de Hito 2 (compuerta de salida Ola 2) | ⏳ Pendiente | 0% |
-
----
-
-## ⏳ Hito 1: Ola 1 — Contratos del Núcleo, Aislamiento de Lab, Fleet Lock, Higiene Website y Gobernanza Enterprise
-
-**Prioridad:** P0 | **Pasos:** `1–4` | **Desbloquea:** Ola 2 (`Pasos 5–9`) y Ola 3 (`Pasos 10–12`).  
-**Criterios de Salida Verificables:** Schemas `.agents/schemas/*.schema.json` del núcleo publicados (`20/20` tools y `_budgets.py` intactos); `qa-11x-fleet-sync` emite `fleet.lock.json` `"1.0"` certificado tras `rotate --apply` (`R2`) y soporta caché XDG / `--manifest` externo; `qa-11x-lab` corre con `0` `docker.sock`, pines `@sha256:` y emite `results.json` `"1.2.0"` 64-hex (`R4`); `qa-11x-website` supera `QA-GIT-MODE-01` y `QA-GIT-GATE-01`; los `4` repos de Ola 1 cuentan con specs EARS `APPROVED`, `tier: "enterprise"`, documentación bilingüe y enlaces `tecno-consultores/*`.
-
-- [ ] **Paso 1 — `qa-testing-blueprints` (`Hito 43`):** Redactar spec EARS `APPROVED`; publicar `.agents/schemas/*.schema.json` (`qa-11x-config.v3`, `qa-evidence.v1`, `pr-verdict-attestation.v1` con `manifest_sha256: string | null`, `session-diagnosis.v1`, `sarif-profile.v1`), `schema_version: "1.0.0"` aditivo en `diagnose-session`, `partialFingerprints` SARIF y enlaces del ecosistema de 10 repos (`make sync-governance lint-docs test-mcp test-py certify`).
-- [ ] **Paso 2 — `qa-11x-fleet-sync` (`Hito 1 / v0.2.0`):** Redactar spec EARS `APPROVED`; corregir `rotate --apply → export-lock` (`R2`), congelar `fleet.lock.json` `"1.0"`, endurecer redirects/SSRF en `oci_client.py`, refactorizar estado/caché a XDG + `--manifest` externo + `readlink -f` (listo para clone Git y `.deb`), subir a `tier: "enterprise"`, añadir nota destacada de uso independiente + bloque de 10 repos en `README.{md,es.md}`, y entregar `tests/lab/` (`make qa-lab < 60s`) + `mutmut >= 80%`.
-- [ ] **Paso 3 — `qa-11x-lab` (`Hito 1 / v0.2.0`):** Redactar spec EARS `APPROVED`; eliminar montaje `/var/run/docker.sock` (orquestación secuencial en host), fijar digests `@sha256:`, emitir `results.json` `"1.2.0"` (`arm_fingerprints` 64-hex, `selftest_passed`, `runs_per_task`, `runner` `claude | codex | custom` — `R4`), subir `.qa-11x.json` a `tier: "enterprise"` (`"ROADMAP.md": "enabled"`), crear docs de gobernanza en español faltantes (`README/CHANGELOG/TESTING/SECURITY.es.md`) y sincronizar enlaces de 10 repos.
-- [ ] **Paso 4 — `qa-11x-website` (`Hito 2`):** Redactar spec EARS `APPROVED`; restaurar `100755/+x` (`QA-GIT-MODE-01`) preservando `.agents/scripts/`, rotar digests `@sha256:`, sincronizar `upstream-snapshot.json` a `3.20.1`, añadir CI solo-verificación (`QA-GIT-GATE-01`), subir `.qa-11x.json` a `tier: "enterprise"`, crear docs bilingües faltantes (`README/CHANGELOG/TESTING.es.md`, `SECURITY.{md,es.md}`) y sincronizar enlaces de 10 repos.
 
 ---
 
@@ -92,6 +79,9 @@
 
 ## 📌 Prerrequisitos Manuales del Operador y Mejoras Opcionales Pospuestas
 
+- **Seguimientos Online Iniciados por el Operador de Ola 1 (`QA-GIT-GATE-01`):**
+  - `qa-11x-fleet-sync` (`Hito 1`, `90%`): ejecutar la primera rotación viva multi-repo (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) en repositorios hermanos cuando corresponda.
+  - `qa-11x-website` (`Hito 2`, `80%`): ejecutar el cutover local en Docker hacia Cloudflare Pages (`./scripts/deploy.sh`, dominio `qa-11x.tecnoconsultores.net`, redirect `301` `/qa-11x/*` y paridad `websiteUrl` tras HTTP `200`).
 - **Repositorios en Docker Hub (Antes del Paso 7):** El operador crea manualmente `sinfallas/qa-11x-hub-api` y `sinfallas/qa-11x-hub-web` en Docker Hub antes de ejecutar `make publish-docker` localmente en `qa-11x-hub` (`QA-GIT-GATE-01`).
 - **Espejo en GitLab para CI Components (Antes/Con el Paso 5):** Dado que GitLab no permite `include: component:` directo desde GitHub, mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
 - **Workspace Multi-Root en el IDE:** Añadir `<workspace-root>/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.

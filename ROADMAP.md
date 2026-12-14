@@ -6,14 +6,14 @@
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
 **Scope:** Global 12-step coordination queue across all `10` repositories of the QA-11X suite  
-**Active Wave:** `Wave 1` (`Milestone 1`, `0/12` steps completed)  
-**Next Step in Queue:** **Step 1** — `qa-testing-blueprints` (`Milestone 43`)  
+**Active Wave:** `Wave 2` (`Milestone 2`, `4/12` steps completed — `Wave 1` graduated)  
+**Next Step in Queue:** **Steps 5–9** (`qa-11x-ci-adapters`, `qa-11x-compliance-bundle`, `qa-11x-hub`, `qa-11x-ui`, `qa-11x-bench`)  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
 
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
 > 1. This file tracks **only active (`🚧 In Progress`) and planned (`⏳ Pending`) ecosystem waves**. Granular implementation tasks remain inside each repository's own `ROADMAP.{md,es.md}`.
 > 2. Once a wave reaches `100%`, summarize the suite-level release in [CHANGELOG.md](CHANGELOG.md) (and `CHANGELOG.es.md`) and graduate it out of `ROADMAP.{md,es.md}`.
-> 3. **Delivered Baseline (`v0.1.0` satellites + `qa-11x v3.20.1`):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
+> 3. **Delivered History (`v0.1.0` baseline + `Wave 1` / `Milestone 1` Steps 1–4):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
 
 ---
 
@@ -21,10 +21,10 @@
 
 | Dimension | Current State |
 | :--- | :--- |
-| **Active Wave** | `Wave 1` (`Milestone 1`) — Core contracts, lab isolation, fleet lock fix, website hygiene, and enterprise governance baseline |
-| **Overall Progress** | `0 / 12` steps completed (`Wave 1: 0/4` · `Wave 2: 0/5` · `Wave 3: 0/3`) |
-| **Next Recommended Step** | **Step 1** (`qa-testing-blueprints` `Milestone 43` — unblocks `5` satellites simultaneously) |
-| **Parallelizable Right Now** | **Steps 1, 2, 3, 4** have zero mutual dependencies (keeping Docker serialized `QA_MAX_CONCURRENT_CONTAINERS=1`) |
+| **Active Wave** | `Wave 2` (`Milestone 2`) — Satellite parity (`R1–R6`), embedded labs (`< 60s`), local publishing pipelines & `.deb` packaging |
+| **Overall Progress** | `4 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 0/5` · `Wave 3: 0/3`) |
+| **Next Recommended Step** | **Steps 5, 8, 9** (`qa-11x-ci-adapters`, `qa-11x-ui`, `qa-11x-bench` — unlocked immediately by Wave 1 contracts; `Step 7` Hub `v0.2.0` also unblocked) |
+| **Parallelizable Right Now** | **Steps 5, 8, 9** (and `Step 7` `v0.2.0` slice) have zero mutual blockers; `Step 6` (`compliance-bundle`) depends on Step 5 `ci_gate_result.json` (`QA_MAX_CONCURRENT_CONTAINERS=1`) |
 
 ---
 
@@ -32,21 +32,8 @@
 
 | Milestone | Wave Name | Priority & Cross-Repo Dependencies | Status | Progress |
 | :--- | :--- | :--- | :---: | :---: |
-| **Milestone 1** | Wave 1 — Core Contracts, Lab Isolation, Fleet Lock, Website Hygiene & Enterprise Governance | P0 · No upstream blockers (unblocks Wave 2) | ⏳ Pending | 0% |
-| **Milestone 2** | Wave 2 — Satellite Parity (`R1–R6`), Embedded Labs (`< 60s`), Publishing Pipelines & `.deb` Packaging | P0 · Depends on Milestone 1 (Wave 1 exit gate) | ⏳ Pending | 0% |
+| **Milestone 2** | Wave 2 — Satellite Parity (`R1–R6`), Embedded Labs (`< 60s`), Publishing Pipelines & `.deb` Packaging | P0 · Wave 1 exit gate satisfied (`4/4` offline certified) | ⏳ Pending | 0% |
 | **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Depends on Milestone 2 (Wave 2 exit gate) | ⏳ Pending | 0% |
-
----
-
-## ⏳ Milestone 1: Wave 1 — Core Contracts, Lab Isolation, Fleet Lock, Website Hygiene & Enterprise Governance
-
-**Priority:** P0 | **Steps:** `1–4` | **Unlocks:** Wave 2 (`Steps 5–9`) and Wave 3 (`Steps 10–12`).  
-**Verifiable Exit Criteria:** Core `.agents/schemas/*.schema.json` published (`20/20` tools and `_budgets.py` intact); `qa-11x-fleet-sync` emits certified `fleet.lock.json` `"1.0"` post-`rotate --apply` (`R2`) and supports XDG cache / external `--manifest`; `qa-11x-lab` runs with `0` `docker.sock`, `@sha256:` pins, and emits `results.json` `"1.2.0"` 64-hex (`R4`); `qa-11x-website` passes `QA-GIT-MODE-01` and `QA-GIT-GATE-01`; all `4` Wave 1 repos have `APPROVED` EARS specs, `tier: "enterprise"`, bilingual governance docs, and `tecno-consultores/*` links.
-
-- [ ] **Step 1 — `qa-testing-blueprints` (`Milestone 43`):** Author `APPROVED` EARS spec; publish `.agents/schemas/*.schema.json` (`qa-11x-config.v3`, `qa-evidence.v1`, `pr-verdict-attestation.v1` with `manifest_sha256: string | null`, `session-diagnosis.v1`, `sarif-profile.v1`), additive `diagnose-session` `schema_version: "1.0.0"`, SARIF `partialFingerprints`, and 10-repo Ecosystem links (`make sync-governance lint-docs test-mcp test-py certify`).
-- [ ] **Step 2 — `qa-11x-fleet-sync` (`Milestone 1 / v0.2.0`):** Author `APPROVED` EARS spec; fix `rotate --apply → export-lock` (`R2`), freeze `fleet.lock.json` `"1.0"`, harden `oci_client.py` redirects/SSRF, refactor state/cache to XDG + external `--manifest` + `readlink -f` (dual Git-clone / `.deb` readiness), upgrade to `tier: "enterprise"`, add standalone-usage callout + 10-repo Ecosystem block in `README.{md,es.md}`, and ship `tests/lab/` (`make qa-lab < 60s`) + `mutmut >= 80%`.
-- [ ] **Step 3 — `qa-11x-lab` (`Milestone 1 / v0.2.0`):** Author `APPROVED` EARS spec; remove `/var/run/docker.sock` mounting (sequential host orchestration), pin `@sha256:` digests, emit `results.json` `"1.2.0"` (64-hex `arm_fingerprints`, `selftest_passed`, `runs_per_task`, `runner` `claude | codex | custom` — `R4`), upgrade `.qa-11x.json` to `tier: "enterprise"` (`"ROADMAP.md": "enabled"`), create missing Spanish governance docs (`README/CHANGELOG/TESTING/SECURITY.es.md`), and sync 10-repo links.
-- [ ] **Step 4 — `qa-11x-website` (`Milestone 2`):** Author `APPROVED` EARS spec; restore `100755/+x` (`QA-GIT-MODE-01`) preserving `.agents/scripts/`, rotate `@sha256:` digests, sync `upstream-snapshot.json` to `3.20.1`, add verification-only CI (`QA-GIT-GATE-01`), upgrade `.qa-11x.json` to `tier: "enterprise"`, create missing bilingual governance docs (`README/CHANGELOG/TESTING.es.md`, `SECURITY.{md,es.md}`), and sync 10-repo links.
 
 ---
 
@@ -92,6 +79,9 @@
 
 ## 📌 Operator Manual Prerequisites & Deferred Optional Enhancements
 
+- **Wave 1 Operator-Initiated Online Follow-Ups (`QA-GIT-GATE-01`):**
+  - `qa-11x-fleet-sync` (`Milestone 1`, `90%`): execute the first live online multi-repo rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos once ready.
+  - `qa-11x-website` (`Milestone 2`, `80%`): execute local Docker Cloudflare Pages cutover (`./scripts/deploy.sh`, custom domain `qa-11x.tecnoconsultores.net`, `301` redirect `/qa-11x/*`, and upstream `websiteUrl` parity after HTTP `200`).
 - **Docker Hub Repositories (Before Step 7):** Operator manually creates `sinfallas/qa-11x-hub-api` and `sinfallas/qa-11x-hub-web` on Docker Hub before running `qa-11x-hub` local `make publish-docker` (`QA-GIT-GATE-01`).
 - **GitLab Mirror for CI Components (Before/With Step 5):** Because GitLab does not allow `include: component:` directly from GitHub, maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
