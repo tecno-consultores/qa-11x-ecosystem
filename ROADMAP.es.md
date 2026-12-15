@@ -6,8 +6,8 @@
 > 🌐 **Idioma:** [🇺🇸 English (Canonical)](ROADMAP.md) · **Español (Espejo 1:1)**
 
 **Alcance:** Cola global de coordinación de 12 pasos para los `10` repositorios de la suite QA-11X  
-**Ola Activa:** `Ola 3` (`Hito 3`, `10/12` pasos completados — `Ola 1` y `Ola 2` graduadas)  
-**Siguiente Paso en Cola:** **Paso 11** (`qa-11x-lab` `Hito 2–3 / v0.3.0`: `scenarios/23-ecosystem-e2e-golden` + `E2E-01`/`E2E-02` — spec EARS `DRAFT` pendiente de aprobación humana)  
+**Ola Activa:** `Ola 3` (`Hito 3`, `11/12` pasos completados — `Ola 1` y `Ola 2` graduadas)  
+**Siguiente Paso en Cola:** **Paso 12** (`qa-testing-blueprints` `Hito 44` + congelación `v1.0.0` de los `6` satélites + publicación Docker Hub multi-arch del Hub — spec EARS cross-repo `DRAFT` pendiente de aprobación humana)  
 **Registro de Contratos:** [CONTRACTS.es.md](CONTRACTS.es.md) · **Historial de Suite:** [CHANGELOG.es.md](CHANGELOG.es.md) · **Specs Cross-Repo:** [docs/specs/ecosystem/README.es.md](docs/specs/ecosystem/README.es.md)
 
 > **POLÍTICA DE HOJA DE RUTA VIVA (Patrón A — Estándar QA-11X):**
@@ -21,10 +21,10 @@
 
 | Dimensión | Estado Vigente |
 | :--- | :--- |
-| **Ola Activa** | `Ola 3` (`Hito 3`) — Portal Unificado de Suite (`qa-11x-website` ✅), E2E encadenado 9 repos (`E2E-01`/`E2E-02` en `qa-11x-lab`) y congelación `v1.0.0` |
-| **Avance Global** | `10 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 5/5 ✅` · `Ola 3: 1/3` · `11/11` contratos Congelados) |
-| **Siguiente Paso Recomendado** | **Paso 11** (`qa-11x-lab` `Hito 2–3` — ratificar `v030-ecosystem-e2e-chain.spec.md` `DRAFT -> APPROVED` e implementar `23-ecosystem-e2e-golden` + `E2E-01`/`E2E-02`) |
-| **Paralelizable Ahora Mismo** | **Paso 11** va a continuación (el Paso 12 certifica `v1.0.0` en `qa-testing-blueprints` Hito 44 + 6 satélites tras superar `E2E-01`/`E2E-02`) |
+| **Ola Activa** | `Ola 3` (`Hito 3`) — Portal Unificado de Suite (`qa-11x-website` ✅), E2E encadenado 9 repos (`qa-11x-lab` `E2E-01`/`E2E-02` ✅) y congelación `v1.0.0` |
+| **Avance Global** | `11 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 5/5 ✅` · `Ola 3: 2/3` · `11/11` contratos Congelados) |
+| **Siguiente Paso Recomendado** | **Paso 12** (`qa-testing-blueprints` `Hito 44` + congelación `v1.0.0` en `6` satélites + publicación Docker Hub de `qa-11x-hub` — ratificar `wave3-step12-v100-freeze.spec.md` `DRAFT -> APPROVED` y ejecutar) |
+| **Paralelizable Ahora Mismo** | **Paso 12** es el último paso de la cola de 12 pasos (todos los prerrequisitos `E2E-01`/`E2E-02` superados en el Paso 11) |
 
 ---
 
@@ -32,7 +32,7 @@
 
 | Hito | Nombre de la Ola | Prioridad y Dependencias Cross-Repo | Estado | Progreso |
 | :--- | :--- | :--- | :---: | :---: |
-| **Hito 3** | Ola 3 — Portal Unificado de Suite, E2E Encadenado 9 Repos (`E2E-01`/`E2E-02`) y Congelación `v1.0.0` | P1 · Compuertas de salida Ola 1 y Ola 2 superadas (`10/10` repos `tier: "enterprise"`, `6/6` labs embebidos, `11/11` contratos Congelados, `@sinfallas/mcp-qa-11x@3.21.0` publicado en npmjs + MCP Registry) | 🚧 En Progreso | 33% |
+| **Hito 3** | Ola 3 — Portal Unificado de Suite, E2E Encadenado 9 Repos (`E2E-01`/`E2E-02`) y Congelación `v1.0.0` | P1 · Compuertas de salida Ola 1 y Ola 2 superadas (`10/10` repos `tier: "enterprise"`, `6/6` labs embebidos, `11/11` contratos Congelados, `@sinfallas/mcp-qa-11x@3.21.0` vivo, `E2E-01`/`E2E-02` + `--with-live-hub` certificados) | 🚧 En Progreso | 67% |
 
 ---
 
@@ -42,7 +42,7 @@
 **Criterios de Salida Verificables:** `qa-11x-website` opera como portal oficial unificado de usuario final para toda la suite QA-11X (`/`, guía de instalación por perfil, `/ecosystem/`, `/benchmarks/` offline validando `index_sha256`); `qa-11x-lab` supera `E2E-01` (`< 90s`) y `E2E-02` con Huella Cero en los `9` repos funcionales (`:ro`); `qa-testing-blueprints` (`Hito 44`) y los `6` satélites congelan contratos `v1.0.0` con `certify_11x_gate` limpio (`QA-TEST-SYNC-01`).
 
 - [x] **Paso 10 — `qa-11x-website` (`b087c18`, `v1.3.0`, Hito 3 graduado, deps: Pasos 4, 9):** Ratificado ADR-001 bilingüe de IA Hub-and-Spoke Anti-Saturación (`docs/adr/001-unified-portal-anti-saturation-ia.{md,es.md}`) y aprobado `m3-unified-suite-portal.spec.md` (`REQ-001`..`REQ-007`), publicado `@sinfallas/mcp-qa-11x@3.21.0` en npmjs + Registro Oficial MCP, elevado `qa-11x-website` a Portal Oficial Unificado de la Suite (`62` rutas SSG EN/ES canónicas: `<= 7` enlaces de escritorio, franja compacta de 3 perfiles en portada, selector WAI-ARIA `/quickstart/#install-by-role`, hub `/ecosystem/` de 10 repos + `20` páginas bilingües `/ecosystem/<slug>/`, `scripts/sync-leaderboard.mjs` offline SHA-256, `/benchmarks/` y `/es/benchmarks/` con snapshot Virgen `runs: []`, `0` fetch runtime, `0 v-html`, `0 <form>`) y certificado localmente (Vitest `40/40`, `90/90`, `100%` líneas / `97.13%` ramas, Stryker `80.23%` MSI, Playwright+Axe `30/30`, LHCI `7×3` `100/100/91/100`, Karate `3/3`, BATS `9/9`, Trivy `0`, CALM `6` controles).
-- [ ] **Paso 11 — `qa-11x-lab` (`Hito 2–3 / v0.3.0–v1.0.0`, deps: Pasos 3, 5–10):** Redactar spec EARS `APPROVED`; incorporar escenario inmutable `scenarios/23-ecosystem-e2e-golden` (`:ro`, sin mutar `07-*`) y `./harness/run-lab.sh ecosystem` ejecutando `E2E-01` (`golden-chain-offline`, `< 90s`, `0` `docker.sock`) + `E2E-02` (`adversarial-chain-fail-closed`, protegiendo `R1–R6` + Huella Cero en todos los repos) + `--with-live-hub` opt-in.
+- [x] **Paso 11 — `qa-11x-lab` (`3dab860`, Hito 2 `v0.3.0` graduado; espejo portal `qa-11x-website` `fd5e269`, deps: Pasos 3, 5–10):** Aprobada `v030-ecosystem-e2e-chain.spec.md` (`REQ-001`..`REQ-006`); añadidos escenario inmutable `scenarios/23-ecosystem-e2e-golden` (`manifest.json` omitido para `R1`, CALM/EARS/SBOM/VEX/forensics/Graphify, preservando `01`..`22` intactos) y `./harness/run-lab.sh ecosystem` (`make verify-ecosystem`) orquestado desde host encadenando `8` etapas offline (`E2E-01` en `9` repos `:ro`) + mutantes fail-closed `E2E-02` (`R1`–`R6`, `SEC-06`, bit-flip compliance, manipulación UI/bench/website + `9/9` Huella Cero) en `15s` (`< 90s`, `$0`, `0` `docker.sock`, `15/15` scripts `100755`), más `--with-live-hub` opt-in (`48s`, `internal: true`, `6/6` `HTTP 201`, `dashboard/summary 200`, `SEC-06 422`), `run-lab.sh all` (`42/42` + `12/12` + `10/10`), `benchmark-selftest` (`12/12`), FINOS CALM (`6` nodos/`7` rels/`5` controles), `0` hallazgos ShellCheck/STIG y espejo bilingüe EN/ES en `qa-11x-website` (`fd5e269`).
 - [ ] **Paso 12 — `qa-testing-blueprints` (`Hito 44`) + `6` Satélites (`v1.0.0`, deps: Pasos 1, 2, 11):** Redactar spec EARS `APPROVED`; añadir `qa-11x doctor --fleet-lock <path>` opt-in (`0` tools MCP nuevas), registrar `sinfallas/qa-11x-hub-{api,web}` en `qa-11x-fleet-sync`, congelar contratos `v1.0.0` en los `6` satélites y certificar localmente toda la suite de `10` repositorios bajo `QA-GIT-GATE-01`.
 
 ---
