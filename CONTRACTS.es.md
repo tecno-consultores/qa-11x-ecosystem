@@ -26,7 +26,7 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 | `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + alineación de esquema `hub`) | ✅ Congelado (Pasos 2, 5–7 verificados) |
 | `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python (cero `printf` crudo) | ✅ Congelado (Pasos 5–8 cross-repo verificados) |
 | `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente | ✅ Congelado (Pasos 6–7 cross-repo verificados) |
-| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom`) | 🟠 Lab y Bench Congelados (Pasos 3, 9 ✅; Pendiente Paso 10 website) |
+| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom`) | ✅ Congelado (Pasos 3, 9, 10 `b087c18` — `11/11` contratos Congelados) |
 
 ---
 

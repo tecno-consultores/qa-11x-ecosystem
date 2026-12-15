@@ -6,8 +6,8 @@
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
 **Scope:** Global 12-step coordination queue across all `10` repositories of the QA-11X suite  
-**Active Wave:** `Wave 3` (`Milestone 3`, `9/12` steps completed — `Wave 1` & `Wave 2` graduated)  
-**Next Step in Queue:** **Step 10** (`qa-11x-website` `Milestone 3`: anti-saturation IA restructuring + unified suite portal)  
+**Active Wave:** `Wave 3` (`Milestone 3`, `10/12` steps completed — `Wave 1` & `Wave 2` graduated)  
+**Next Step in Queue:** **Step 11** (`qa-11x-lab` `Milestone 2–3 / v0.3.0`: `scenarios/23-ecosystem-e2e-golden` + `E2E-01`/`E2E-02` — EARS spec `DRAFT` pending human approval)  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
 
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
@@ -21,10 +21,10 @@
 
 | Dimension | Current State |
 | :--- | :--- |
-| **Active Wave** | `Wave 3` (`Milestone 3`) — Unified Suite Portal (`qa-11x-website`), 9-repo chained E2E (`E2E-01`/`E2E-02` in `qa-11x-lab`) & suite `v1.0.0` freeze |
-| **Overall Progress** | `9 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 0/3`) |
-| **Next Recommended Step** | **Step 10** (`qa-11x-website` `Milestone 3` — IA & Anti-Saturation UX Restructuring Analysis -> unified suite portal, `/ecosystem/` & `/benchmarks/`) |
-| **Parallelizable Right Now** | **Step 10** runs first (Step 11 `E2E-01` Step 8 consumes `qa-11x-website` `sync-leaderboard.mjs`, and Step 12 certifies `v1.0.0` after Step 11) |
+| **Active Wave** | `Wave 3` (`Milestone 3`) — Unified Suite Portal (`qa-11x-website` ✅), 9-repo chained E2E (`E2E-01`/`E2E-02` in `qa-11x-lab`) & suite `v1.0.0` freeze |
+| **Overall Progress** | `10 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 1/3` · `11/11` contracts Frozen) |
+| **Next Recommended Step** | **Step 11** (`qa-11x-lab` `Milestone 2–3` — ratify `v030-ecosystem-e2e-chain.spec.md` `DRAFT -> APPROVED`, then implement `23-ecosystem-e2e-golden` + `E2E-01`/`E2E-02`) |
+| **Parallelizable Right Now** | **Step 11** runs next (Step 12 certifies `v1.0.0` across `qa-testing-blueprints` M44 + 6 satellites after `E2E-01`/`E2E-02` pass) |
 
 ---
 
@@ -32,16 +32,16 @@
 
 | Milestone | Wave Name | Priority & Cross-Repo Dependencies | Status | Progress |
 | :--- | :--- | :--- | :---: | :---: |
-| **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Wave 1 & Wave 2 exit gates satisfied (`9/9` repos `tier: "enterprise"`, `6/6` embedded labs, `R1–R6` closed) | ⏳ Pending | 0% |
+| **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Wave 1 & Wave 2 exit gates satisfied (`10/10` repos `tier: "enterprise"`, `6/6` embedded labs, `11/11` contracts Frozen, `@sinfallas/mcp-qa-11x@3.21.0` live on npmjs + MCP Registry) | 🚧 In Progress | 33% |
 
 ---
 
-## ⏳ Milestone 3: Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze
+## 🚧 Milestone 3: Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze
 
 **Priority:** P1 | **Steps:** `10–12` | **Depends On:** Milestone 2 (Wave 2 exit gate).  
 **Verifiable Exit Criteria:** `qa-11x-website` serves as the unified end-user portal for the full QA-11X suite (`/`, role-based installation guide, `/ecosystem/`, `/benchmarks/` offline validating `index_sha256`); `qa-11x-lab` passes `E2E-01` (`< 90s`) and `E2E-02` with Zero-Footprint across all `9` functional repos (`:ro`); `qa-testing-blueprints` (`Milestone 44`) and all `6` satellites freeze `v1.0.0` contracts with `certify_11x_gate` clean (`QA-TEST-SYNC-01`).
 
-- [ ] **Step 10 — `qa-11x-website` (`Milestone 3`, deps: Steps 4, 9):** First perform a dedicated **Information Architecture & Anti-Saturation UX Restructuring Analysis** (using `refactoring-ui` / progressive disclosure so adding `10` repos, project docs, role-based installation guides, and benchmarks never crowds the UI), author `APPROVED` EARS spec, elevate `qa-11x-website` to the **Official Unified End-User Portal of the entire QA-11X Suite** (with mandatory EN + ES website publishing of every project's documentation), and ship bilingual SSG `/ecosystem/` (`10` repos) and `/benchmarks/` (`sync-leaderboard.mjs` offline validating `dist/leaderboard.json` `"1.0.0"` + `index_sha256`, `0` runtime fetch, `0 v-html`, `0 <form>`).
+- [x] **Step 10 — `qa-11x-website` (`b087c18`, `v1.3.0`, Milestone 3 graduated, deps: Steps 4, 9):** Ratified bilingual ADR-001 Anti-Saturation Hub-and-Spoke IA (`docs/adr/001-unified-portal-anti-saturation-ia.{md,es.md}`) and approved `m3-unified-suite-portal.spec.md` (`REQ-001`..`REQ-007`), published `@sinfallas/mcp-qa-11x@3.21.0` live on npmjs + Official MCP Registry, elevated `qa-11x-website` to the Official Unified Suite Portal (`62` canonical EN/ES SSG routes: `<= 7` desktop header links, compact 3-role Home gateway, `/quickstart/#install-by-role` WAI-ARIA switcher, `/ecosystem/` 10-repo hub + `20` `/ecosystem/<slug>/` bilingual project spokes, offline SHA-256 `scripts/sync-leaderboard.mjs`, `/benchmarks/` & `/es/benchmarks/` with Virgin snapshot `runs: []`, `0` runtime fetch, `0 v-html`, `0 <form>`), and certified locally (Vitest `40/40`, `90/90`, `100%` lines / `97.13%` branch, Stryker `80.23%` MSI, Playwright+Axe `30/30`, LHCI `7×3` `100/100/91/100`, Karate `3/3`, BATS `9/9`, Trivy `0`, CALM `6` controls).
 - [ ] **Step 11 — `qa-11x-lab` (`Milestone 2–3 / v0.3.0–v1.0.0`, deps: Steps 3, 5–10):** Author `APPROVED` EARS spec; add immutable `scenarios/23-ecosystem-e2e-golden` (`:ro`, never mutating `07-*`) and `./harness/run-lab.sh ecosystem` executing `E2E-01` (`golden-chain-offline`, `< 90s`, `0` `docker.sock`) + `E2E-02` (`adversarial-chain-fail-closed`, guarding `R1–R6` + Zero-Footprint across all repos) + opt-in `--with-live-hub`.
 - [ ] **Step 12 — `qa-testing-blueprints` (`Milestone 44`) + `6` Satellites (`v1.0.0`, deps: Steps 1, 2, 11):** Author `APPROVED` EARS spec; add opt-in `qa-11x doctor --fleet-lock <path>` (`0` new MCP tools), register `sinfallas/qa-11x-hub-{api,web}` in `qa-11x-fleet-sync`, freeze `v1.0.0` contracts across all `6` satellites, and certify the entire `10`-repo suite locally under `QA-GIT-GATE-01`.
 

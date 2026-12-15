@@ -26,7 +26,7 @@ Status legend: `🟡 Pending Wave 1` · `🟠 Pending Wave 2` · `✅ Frozen` (J
 | `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + `hub` schema alignment) | ✅ Frozen (Steps 2, 5–7 verified) |
 | `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | Escaped Python JSON (zero raw `printf`) | ✅ Frozen (Steps 5–8 cross-repo verified) |
 | `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (manifest only), auditors | `1` / `1.1.3` / in-toto v1 | Deterministic `mtime=0`, `0` source code | ✅ Frozen (Steps 6–7 cross-repo verified) |
-| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (64-hex `arm_fingerprints` + `selftest_passed` + `claude\|codex\|custom`) | 🟠 Lab & Bench Frozen (Steps 3, 9 ✅; Pending Step 10 website) |
+| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (64-hex `arm_fingerprints` + `selftest_passed` + `claude\|codex\|custom`) | ✅ Frozen (Steps 3, 9, 10 `b087c18` — `11/11` contracts Frozen) |
 
 ---
 
