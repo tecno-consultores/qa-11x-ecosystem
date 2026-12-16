@@ -17,15 +17,15 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 | Contrato / Artefacto | Dueño (Owner) | Consumidores | Versión Objetivo | Regresión Cubierta | Estado |
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | `.qa-11x.json` | `qa-testing-blueprints` | Los `9` repos hermanos | `3` (int) | Enum `enabled\|declined\|legacy_preserved`, `tier: "enterprise"` | ✅ Congelado (`10/10` repos enterprise) |
-| `manifest.json` | `qa-testing-blueprints` | `website`, `lab`, `fleet-sync`, `ci-adapters` | `"1.0.0"` | `mcp_tools_catalog_sha256` + `5` `.agents/schemas/*.schema.json` (`310` artefactos) | ✅ Congelado (Paso 1 `5916963`) |
-| `pr_verdict_attestation.json` | `qa-testing-blueprints` | `hub`, `compliance-bundle`, `ui`, `ci-adapters` | `1` (int) | `R1` (`manifest_sha256: string \| null`) | ✅ Congelado (Pasos 1, 5–8 verificados) |
+| `manifest.json` | `qa-testing-blueprints` | `website`, `lab`, `fleet-sync`, `ci-adapters` | `"1.0.0"` | `mcp_tools_catalog_sha256` + `6` `.agents/schemas/*.schema.json` (`312` artefactos) | ✅ Congelado (`7648527`) |
+| `pr_verdict_attestation.json` | `qa-testing-blueprints` | `hub`, `compliance-bundle`, `ui`, `ci-adapters` | `1` (int) | `R1` (`manifest_sha256: string \| null`) + opcionales `mutation_msi_pct`/`mutation_mode` | ✅ Congelado (`7648527`, `0c0e6e7`) |
 | `*.sarif` (`.agents/{artifacts,.cache/sarif}`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | `"2.1.0"` | `R6` (4 niveles, ignorar `rejected`, `SEC-06`, `partialFingerprints`) | ✅ Congelado (Pasos 1, 5–8 verificados) |
 | `session_checkpoint.json` / `certify_state.json` / `graph.json` | `qa-testing-blueprints` | `ui`, `ci-adapters` | `"1.0"` / `2` / n/a | Estabilidad aditiva solo-lectura | ✅ Congelado |
 | `diagnose-session` (`case.json` / `--json`) | `qa-testing-blueprints` | `ui` | `"1.0.0"` | `R3` (`.agents/.cache/forensics/` + sobre `{report}`) | ✅ Congelado (Pasos 1, 8 `6d8840d`) |
 | EARS `*.spec.md`, CALM, SBOM | `qa-testing-blueprints` | `compliance-bundle` | EARS / CALM / CDX | `R5` (`sbom.cyclonedx.json` + `*.cdx.json`, `calm.json` + `*.calm.json`) | ✅ Congelado (Paso 6 `a8bf714`) |
 | `dist/fleet.lock.json` (+ `.sha256`/`.hmac`) | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` (`doctor --fleet-lock`) | `"1.0"` (`35` imgs) | `R2` (`rotate → export-lock`, digests Hub vivos, sidecars `.sha256`/HMAC y M44 `doctor --fleet-lock`) | ✅ Congelado `v1.0.0` (`e8c80fd`, `a364157`, `988cc6e`) |
 | `ci_gate_result.json` (+ `schemas/*.v1*.schema.json`) | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python + `4` esquemas Draft 2020-12 congelados (GitLab/Bitbucket/gate) | ✅ Congelado `v1.0.0` (`72451ff`, `988cc6e`) |
-| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente, `3` `schemas/` Draft 2020-12 congelados | ✅ Congelado `v1.0.0` (`ffa8cb8`, `988cc6e`) |
+| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente, `3` `schemas/` Draft 2020-12 congelados + `--frameworks` opt-in | ✅ Congelado `v1.1.0` (`c002514`, `0c0e6e7`) |
 | `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom` + `2` `schemas/` congelados) | ✅ Congelado `v1.0.0` (`235989a`, `988cc6e`, `c8838eb`) |
 
 > **Contratos API y de Plugin Congelados en Paso 12 `v1.0.0` (Certificados en `qa-11x-lab` `988cc6e`):**
@@ -38,13 +38,13 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 
 Todas las extensiones planificadas post-`v1.0.0` son estrictamente **aditivas y retrocompatibles** con los `11/11` contratos `v1.0.0` congelados arriba:
 
-| Extensión Planificada | Dueño (Owner) | Consumidores | Ola Objetivo | Garantía de Compatibilidad |
+| Extensión Planificada | Dueño (Owner) | Consumidores | Ola Objetivo | Estado y Garantía de Compatibilidad |
 | :--- | :--- | :--- | :---: | :--- |
-| `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) | `qa-testing-blueprints` | `certify`, `qa-11x-lab`, `qa-11x-ui` | Ola 4 (`Paso 14`) | `.agents/sarif-baseline.json` opt-in; TTL `<= 90d`, purga ratchet, prohibición fail-closed de `CRITICAL`/`SEC-03`/`SEC-04`/`SEC-06`/`SEC-10`. |
-| Campos aditivos `mutation_msi_pct` y `mutation_mode` (`full\|incremental`) | `qa-testing-blueprints` / `qa-11x-ci-adapters` | `qa-11x-hub`, `qa-11x-ui` | Ola 4 (`Paso 15`) → Ola 5 (`Paso 20`) | Campos opcionales en `pr_verdict_attestation.json` (`v1`) y `ci_gate_result.json` (`"1.0.0"`); cero cambios de tipo escalar. |
-| Props OSCAL multi-framework (`--frameworks iso27001,soc2,eu-cra,dora\|all`) | `qa-11x-compliance-bundle` | Auditores, `qa-11x-website` | Ola 4 (`Paso 16`) | El valor por defecto `--frameworks stig,asvs` preserva bit-a-bit la salida `v1.0.0`; enlaza statements OpenVEX (`v0.2.0`) ya entregados. |
-| Nuevos productores SARIF `2.1.0` (`squawk-migrations.sarif`, `opengrep.sarif`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | Ola 5 (`Pasos 17–18`) | Emiten el perfil SARIF `2.1.0` congelado (`partialFingerprints`, `SEC-06`, `0` snippets); cero rupturas en consumidores. |
-| Sobre de firma asimétrica offline `Cosign` (`--tlog-upload=false`) | `qa-testing-blueprints` / `compliance-bundle` / `fleet-sync` | `qa-11x-hub`, auditores, hermano `ops-11x` | Ola 5 (`Paso 19`) | Sidecar/campo estrictamente aditivo junto a HMAC-SHA256 `v1`; `0` dependencia de SaaS/Rekor. |
+| `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) | `qa-testing-blueprints` | `certify`, `qa-11x-lab`, `qa-11x-ui` | Ola 4 (`Paso 14`) | **✅ Congelado (`7648527`, `0c0e6e7`):** `.agents/sarif-baseline.json` opt-in; TTL `<= 90d`, ratchet `--prune`, prohibición fail-closed de `CRITICAL`/`SEC-03`/`SEC-04`/`SEC-06`/`SEC-10`. |
+| Campos aditivos `mutation_msi_pct` y `mutation_mode` (`full\|incremental`) | `qa-testing-blueprints` / `qa-11x-ci-adapters` | `qa-11x-hub`, `qa-11x-ui` | Ola 4 (`Paso 15`) → Ola 5 (`Paso 20`) | **✅ Congelado en Núcleo (`7648527`, `0c0e6e7`):** Campos opcionales en `pr_verdict_attestation.json` (`v1`, omitidos si faltan manteniendo 100% compatibilidad con Hub `v1.0.0`); ingesta Hub/CI-Adapters en Ola 5 Paso 20. |
+| Props OSCAL multi-framework (`--frameworks iso27001,soc2,eu-cra,dora\|all`) | `qa-11x-compliance-bundle` | Auditores, `qa-11x-website` | Ola 4 (`Paso 16`) | **✅ Congelado `v1.1.0` (`c002514`, `7a823fe`):** El valor por defecto `--frameworks stig,asvs` preserva bit-a-bit la salida `v1.0.0`; enlaza OpenVEX (`v0.2.0`) con `EU-CRA`/`ISO 27001 A.8.8`. |
+| Nuevos productores SARIF `2.1.0` (`squawk-migrations.sarif`, `opengrep.sarif`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | Ola 5 (`Pasos 17–18`) | ⏳ En cola Ola 5: Emiten el perfil SARIF `2.1.0` congelado (`partialFingerprints`, `SEC-06`, `0` snippets); cero rupturas en consumidores. |
+| Sobre de firma asimétrica offline `Cosign` (`--tlog-upload=false`) | `qa-testing-blueprints` / `compliance-bundle` / `fleet-sync` | `qa-11x-hub`, auditores, hermano `ops-11x` | Ola 5 (`Paso 19`) | ⏳ En cola Ola 5: Sidecar/campo estrictamente aditivo junto a HMAC-SHA256 `v1`; `0` dependencia de SaaS/Rekor. |
 
 ---
 
