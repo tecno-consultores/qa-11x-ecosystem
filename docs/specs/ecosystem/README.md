@@ -9,10 +9,11 @@
 
 - **Cross-Repo Features (`2+` repositories):** Author `APPROVED` EARS specifications (`REQ-NNN`) here under `docs/specs/ecosystem/<wave>-<slug>.spec.md` before writing code (for example, `wave1-shared-contracts-r1-r6.spec.md` or `wave3-ecosystem-e2e-golden-chain.spec.md`).
 - **Single-Repo Features:** Author `APPROVED` EARS specifications inside the owning repository at `<repo>/docs/specs/features/<slug>.spec.md`.
-- **Just-In-Time Discipline:** Author specs strictly for the **active Wave** (`Wave 1` today) rather than writing speculative `v1.0.0` specs ahead of Wave 1 closure.
+- **Just-In-Time Discipline:** Author specs strictly for the **active Wave** (`Wave 1–3` complete; future post-`v1.0.0` waves author specs just-in-time before implementation).
 
 ## Active Specifications Index
 
 | Spec ID | File | Scope (Repos) | Wave | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| `SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS` | [`wave1-shared-contracts.spec.md`](wave1-shared-contracts.spec.md) | All `10` repos (`R1–R6`, Rule Zero, QA-11X pyramid, labs & docs) | Wave 1 | ✅ APPROVED |
+| `SPEC-ECOSYSTEM-WAVE1-SHARED-CONTRACTS` | [`wave1-shared-contracts.spec.md`](wave1-shared-contracts.spec.md) | All `10` repos (`R1–R6`, Rule Zero, QA-11X pyramid, labs & docs) | Wave 1 | ✅ APPROVED & CERTIFIED |
+| `SPEC-ECOSYSTEM-WAVE3-STEP12-V100-FREEZE` | [`wave3-step12-v100-freeze.spec.md`](wave3-step12-v100-freeze.spec.md) | All `10` repos (`M44 doctor --fleet-lock`, Hub `v1.0.0` Docker Hub + WORM checkpoint, `35`-image Fleet Sync, satellite `v1.0.0` schema freezes, Lab E2E & EN/ES portal mirror) | Wave 3 (Step 12) | ✅ APPROVED & CERTIFIED |

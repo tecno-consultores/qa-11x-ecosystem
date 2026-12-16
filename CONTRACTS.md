@@ -23,10 +23,14 @@ Status legend: `🟡 Pending Wave 1` · `🟠 Pending Wave 2` · `✅ Frozen` (J
 | `session_checkpoint.json` / `certify_state.json` / `graph.json` | `qa-testing-blueprints` | `ui`, `ci-adapters` | `"1.0"` / `2` / n/a | Read-only additive stability | ✅ Frozen |
 | `diagnose-session` (`case.json` / `--json`) | `qa-testing-blueprints` | `ui` | `"1.0.0"` | `R3` (`.agents/.cache/forensics/` + `{report}` wrapper) | ✅ Frozen (Steps 1, 8 `6d8840d`) |
 | EARS `*.spec.md`, CALM, SBOM | `qa-testing-blueprints` | `compliance-bundle` | EARS / CALM / CDX | `R5` (`sbom.cyclonedx.json` + `*.cdx.json`, `calm.json` + `*.calm.json`) | ✅ Frozen (Step 6 `a8bf714`) |
-| `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + `hub` schema alignment) | ✅ Frozen (Steps 2, 5–7 verified) |
-| `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | Escaped Python JSON (zero raw `printf`) | ✅ Frozen (Steps 5–8 cross-repo verified) |
-| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (manifest only), auditors | `1` / `1.1.3` / in-toto v1 | Deterministic `mtime=0`, `0` source code | ✅ Frozen (Steps 6–7 cross-repo verified) |
-| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (64-hex `arm_fingerprints` + `selftest_passed` + `claude\|codex\|custom`) | ✅ Frozen (Steps 3, 9, 10 `b087c18` — `11/11` contracts Frozen) |
+| `dist/fleet.lock.json` (+ `.sha256`/`.hmac`) | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` (`doctor --fleet-lock`) | `"1.0"` (`35` imgs) | `R2` (`rotate → export-lock`, live Hub digests, `.sha256`/HMAC sidecars & M44 `doctor --fleet-lock`) | ✅ Frozen `v1.0.0` (`e8c80fd`, `a364157`, `988cc6e`) |
+| `ci_gate_result.json` (+ `schemas/*.v1*.schema.json`) | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | Escaped Python JSON + `4` frozen Draft 2020-12 schemas (GitLab/Bitbucket/gate) | ✅ Frozen `v1.0.0` (`72451ff`, `988cc6e`) |
+| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (manifest only), auditors | `1` / `1.1.3` / in-toto v1 | Deterministic `mtime=0`, `0` source code, `3` frozen Draft 2020-12 `schemas/` | ✅ Frozen `v1.0.0` (`ffa8cb8`, `988cc6e`) |
+| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (64-hex `arm_fingerprints` + `selftest_passed` + `claude\|codex\|custom` + `2` frozen `schemas/`) | ✅ Frozen `v1.0.0` (`235989a`, `988cc6e`, `c8838eb`) |
+
+> **Step 12 `v1.0.0` Frozen Satellite API & Plugin Contracts (Certified in `qa-11x-lab` `988cc6e`):**
+> - **`qa-11x-hub` (`d9deebb`, `v1.0.0`):** Frozen `docs/schemas/openapi-v1.json` (`16` paths, `32` schemas), tenant-scoped `FORCE RLS` WORM checkpoint `GET /api/v1/audit-log/checkpoint` (`schema_version: "1.0.0"`), and live multi-arch (`linux/amd64,linux/arm64`) Docker Hub images `sinfallas/qa-11x-hub-api:1.0.0` (`sha256:771235798ae6dbb94f2740a26151ed2b8bf9d8de9eb476088453b26a68934492`) and `sinfallas/qa-11x-hub-web:1.0.0` (`sha256:6c09185cd44f1fef37a17e0a6bb0e035770649c934d69ab62f410d655340a969`).
+> - **`qa-11x-ui` (`2c67aac`, `v1.0.0`):** Frozen Draft 2020-12 `schemas/sep1865-server-contract.v1.schema.json` and `schemas/antigravity-plugin.v1.schema.json` (`589.13 kB < 2 MiB`, strictly `1` model tool `open_qa11x_studio`, `5` `app_*` loaders, empty `_meta.ui.csp`).
 
 ---
 

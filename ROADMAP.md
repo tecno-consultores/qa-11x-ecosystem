@@ -6,14 +6,14 @@
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
 **Scope:** Global 12-step coordination queue across all `10` repositories of the QA-11X suite  
-**Active Wave:** `Wave 3` (`Milestone 3`, `11/12` steps completed — `Wave 1` & `Wave 2` graduated)  
-**Next Step in Queue:** **Step 12** (`qa-testing-blueprints` `Milestone 44` + `6` Satellites `v1.0.0` freeze + Hub Docker Hub multi-arch publish — cross-repo EARS spec `DRAFT` pending human approval)  
+**Active Wave:** *None active* — `Wave 1`, `Wave 2`, and `Wave 3` (`12/12` steps, `100%`) graduated to `v1.0.0`  
+**Next Step in Queue:** Post-`v1.0.0` operator release distribution (`git tag` / `git push` / `npm publish` / Cloudflare Pages deploy under `QA-GIT-GATE-01`) and optional backlog enhancements  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
 
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
 > 1. This file tracks **only active (`🚧 In Progress`) and planned (`⏳ Pending`) ecosystem waves**. Granular implementation tasks remain inside each repository's own `ROADMAP.{md,es.md}`.
 > 2. Once a wave reaches `100%`, summarize the suite-level release in [CHANGELOG.md](CHANGELOG.md) (and `CHANGELOG.es.md`) and graduate it out of `ROADMAP.{md,es.md}`.
-> 3. **Delivered History (`v0.1.0` baseline + `Wave 1` Steps 1–4 + `Wave 2` Steps 5–9):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
+> 3. **Delivered History (`v0.1.0` baseline + `Wave 1` Steps 1–4 + `Wave 2` Steps 5–9 + `Wave 3` Steps 10–12 / Suite `v1.0.0` Freeze):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
 
 ---
 
@@ -21,10 +21,10 @@
 
 | Dimension | Current State |
 | :--- | :--- |
-| **Active Wave** | `Wave 3` (`Milestone 3`) — Unified Suite Portal (`qa-11x-website` ✅), 9-repo chained E2E (`qa-11x-lab` `E2E-01`/`E2E-02` ✅) & suite `v1.0.0` freeze |
-| **Overall Progress** | `11 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 2/3` · `11/11` contracts Frozen) |
-| **Next Recommended Step** | **Step 12** (`qa-testing-blueprints` `Milestone 44` + `6` Satellites `v1.0.0` freeze + `qa-11x-hub` Docker Hub publish — ratify `wave3-step12-v100-freeze.spec.md` `DRAFT -> APPROVED`, then execute) |
-| **Parallelizable Right Now** | **Step 12** is the final step in the 12-step queue (all `E2E-01`/`E2E-02` prerequisites passed in Step 11) |
+| **Active Wave** | *None active* — All `3` planned waves (`Wave 1`, `Wave 2`, `Wave 3`) graduated (`100%`) |
+| **Overall Progress** | `12 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 3/3 ✅` · `11/11` contracts Frozen `v1.0.0` · `10/10` repos `tier: "enterprise"`) |
+| **Next Recommended Step** | Operator-initiated manual distribution under `QA-GIT-GATE-01` (tag/push certified local commits, optional `npm publish`, optional Cloudflare Pages deploy) or opt-in Post-`v1.0.0` Backlog |
+| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.21.0` (npmjs + MCP Registry), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` on Docker Hub), `https://qa-11x.tecnoconsultores.net/` |
 
 ---
 
@@ -32,18 +32,7 @@
 
 | Milestone | Wave Name | Priority & Cross-Repo Dependencies | Status | Progress |
 | :--- | :--- | :--- | :---: | :---: |
-| **Milestone 3** | Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze | P1 · Wave 1 & Wave 2 exit gates satisfied (`10/10` repos `tier: "enterprise"`, `6/6` embedded labs, `11/11` contracts Frozen, `@sinfallas/mcp-qa-11x@3.21.0` live, `E2E-01`/`E2E-02` + `--with-live-hub` certified) | 🚧 In Progress | 67% |
-
----
-
-## 🚧 Milestone 3: Wave 3 — Unified Suite Portal, 9-Repo Chained E2E (`E2E-01`/`E2E-02`) & Suite `v1.0.0` Freeze
-
-**Priority:** P1 | **Steps:** `10–12` | **Depends On:** Milestone 2 (Wave 2 exit gate).  
-**Verifiable Exit Criteria:** `qa-11x-website` serves as the unified end-user portal for the full QA-11X suite (`/`, role-based installation guide, `/ecosystem/`, `/benchmarks/` offline validating `index_sha256`); `qa-11x-lab` passes `E2E-01` (`< 90s`) and `E2E-02` with Zero-Footprint across all `9` functional repos (`:ro`); `qa-testing-blueprints` (`Milestone 44`) and all `6` satellites freeze `v1.0.0` contracts with `certify_11x_gate` clean (`QA-TEST-SYNC-01`).
-
-- [x] **Step 10 — `qa-11x-website` (`b087c18`, `v1.3.0`, Milestone 3 graduated, deps: Steps 4, 9):** Ratified bilingual ADR-001 Anti-Saturation Hub-and-Spoke IA (`docs/adr/001-unified-portal-anti-saturation-ia.{md,es.md}`) and approved `m3-unified-suite-portal.spec.md` (`REQ-001`..`REQ-007`), published `@sinfallas/mcp-qa-11x@3.21.0` live on npmjs + Official MCP Registry, elevated `qa-11x-website` to the Official Unified Suite Portal (`62` canonical EN/ES SSG routes: `<= 7` desktop header links, compact 3-role Home gateway, `/quickstart/#install-by-role` WAI-ARIA switcher, `/ecosystem/` 10-repo hub + `20` `/ecosystem/<slug>/` bilingual project spokes, offline SHA-256 `scripts/sync-leaderboard.mjs`, `/benchmarks/` & `/es/benchmarks/` with Virgin snapshot `runs: []`, `0` runtime fetch, `0 v-html`, `0 <form>`), and certified locally (Vitest `40/40`, `90/90`, `100%` lines / `97.13%` branch, Stryker `80.23%` MSI, Playwright+Axe `30/30`, LHCI `7×3` `100/100/91/100`, Karate `3/3`, BATS `9/9`, Trivy `0`, CALM `6` controls).
-- [x] **Step 11 — `qa-11x-lab` (`3dab860`, Milestone 2 `v0.3.0` graduated; portal mirror `qa-11x-website` `fd5e269`, deps: Steps 3, 5–10):** Approved `v030-ecosystem-e2e-chain.spec.md` (`REQ-001`..`REQ-006`); added immutable `scenarios/23-ecosystem-e2e-golden` (`manifest.json` omitted for `R1`, CALM/EARS/SBOM/VEX/forensics/Graphify, preserving `01`..`22` untouched) and host-orchestrated `./harness/run-lab.sh ecosystem` (`make verify-ecosystem`) chaining all `8` offline stages (`E2E-01` across `9` `:ro` sibling repos) + `E2E-02` fail-closed mutants (`R1`–`R6`, `SEC-06`, compliance bit-flip, UI/bench/website tampering + `9/9` Zero-Footprint) in `15s` (`< 90s` budget, `$0`, `0` `docker.sock`, `15/15` scripts `100755`), plus opt-in `--with-live-hub` (`48s`, `internal: true`, `6/6` `HTTP 201`, `dashboard/summary 200`, `SEC-06 422`), `run-lab.sh all` (`42/42` + `12/12` + `10/10`), `benchmark-selftest` (`12/12`), FINOS CALM (`6` nodes/`7` rels/`5` controls), `0` ShellCheck/STIG findings, and bilingual EN/ES mirror in `qa-11x-website` (`fd5e269`).
-- [ ] **Step 12 — `qa-testing-blueprints` (`Milestone 44`) + `6` Satellites (`v1.0.0`, deps: Steps 1, 2, 11):** Author `APPROVED` EARS spec; add opt-in `qa-11x doctor --fleet-lock <path>` (`0` new MCP tools), register `sinfallas/qa-11x-hub-{api,web}` in `qa-11x-fleet-sync`, freeze `v1.0.0` contracts across all `6` satellites, and certify the entire `10`-repo suite locally under `QA-GIT-GATE-01`.
+| *None active* | All `12/12` planned steps across `Waves 1–3` (`v1.0.0` Suite Contract Freeze) have graduated to [CHANGELOG.md](CHANGELOG.md). All `10/10` repositories are certified locally under Rule Zero and `QA-GIT-GATE-01`. | Suite Maintenance & Post-`v1.0.0` Opt-In Backlog | ✅ Up to Date | 100% |
 
 ---
 
@@ -63,18 +52,19 @@
 
 ---
 
-## 📌 Operator Manual Prerequisites & Deferred Optional Enhancements
+## 📌 Operator Manual Release Actions & Deferred Optional Enhancements
 
-- **Wave 1 Operator-Initiated Online Follow-Ups (`QA-GIT-GATE-01`):**
-  - `qa-11x-fleet-sync` (`Milestone 1`, `90%`): execute the first live online multi-repo rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos once ready.
-- **Docker Hub Repositories (Before Step 7):** Operator manually creates `sinfallas/qa-11x-hub-api` and `sinfallas/qa-11x-hub-web` on Docker Hub before running `qa-11x-hub` local `make publish-docker` (`QA-GIT-GATE-01`).
-- **GitLab Mirror for CI Components (Before/With Step 5):** Because GitLab does not allow `include: component:` directly from GitHub, maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
+- **Operator-Initiated Online Distribution (`QA-GIT-GATE-01`, Manual Only):**
+  - Tag and push certified `v1.0.0` / `v1.3.0` / `v3.22.0` local commits across the `10` repositories once reviewed by the operator.
+  - Publish `@sinfallas/mcp-qa-11x` (M44 `doctor --fleet-lock`) and `@sinfallas/qa-11x-ui@1.0.0` locally via `make publish-mcp` / npmjs + Official MCP Registry, and deploy `qa-11x-website` updates via `./scripts/deploy.sh` + zone cache purge (`sinfallas/qa-11x-hub-{api,web}:1.0.0` are already live multi-arch on Docker Hub).
+  - `qa-11x-fleet-sync`: run live online multi-repo digest rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos whenever base images are rebuilt.
+- **GitLab Mirror for CI Components:** Maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
-- **Deferred Optional Enhancements (Post-Wave 2/3, Opt-In):**
+- **Deferred Optional Enhancements (Post-`v1.0.0`, Opt-In):**
   - `tecno-consultores/.github` organization profile (`profile/README.md`) pointing to `qa-11x-website` and `qa-11x-ecosystem`.
   - Optional `qa-11x-hub-ingest` client-only `.deb` (`Architecture: all`) wrapping `scripts/hub-ingest.sh` + `hub_ingest_client.py` (while the Hub server distributes via Docker Hub).
-  - Optional GPG-signed APT repository (`apt.tecnoconsultores.net`) once `.deb` packages for `qa-11x-compliance-bundle` and `qa-11x-fleet-sync` are shipping locally with `SHA256SUMS`.
-  - Optional read-only `scripts/ecosystem-status.py` (offline Docker) reading the `9` sibling `ROADMAP.md` files to report wave progress and detect drift against `qa-11x-ecosystem/ROADMAP.md`.
+  - Optional GPG-signed APT repository (`apt.tecnoconsultores.net`) once `.deb` packages for `qa-11x-compliance-bundle` (`1.0.0`) and `qa-11x-fleet-sync` (`1.0.0`) are published.
+  - Optional host-local `docker-qa/` helpers in `qa-11x-fleet-sync` (`audit-sources`, `--include-matrix`, `--offline-trivy-db`, `--report-md`) and read-only `scripts/ecosystem-status.py` (offline Docker).
 
 ---
 

@@ -23,10 +23,14 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 | `session_checkpoint.json` / `certify_state.json` / `graph.json` | `qa-testing-blueprints` | `ui`, `ci-adapters` | `"1.0"` / `2` / n/a | Estabilidad aditiva solo-lectura | ✅ Congelado |
 | `diagnose-session` (`case.json` / `--json`) | `qa-testing-blueprints` | `ui` | `"1.0.0"` | `R3` (`.agents/.cache/forensics/` + sobre `{report}`) | ✅ Congelado (Pasos 1, 8 `6d8840d`) |
 | EARS `*.spec.md`, CALM, SBOM | `qa-testing-blueprints` | `compliance-bundle` | EARS / CALM / CDX | `R5` (`sbom.cyclonedx.json` + `*.cdx.json`, `calm.json` + `*.calm.json`) | ✅ Congelado (Paso 6 `a8bf714`) |
-| `dist/fleet.lock.json` | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` | `"1.0"` | `R2` (`rotate → export-lock` + alineación de esquema `hub`) | ✅ Congelado (Pasos 2, 5–7 verificados) |
-| `ci_gate_result.json` | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python (cero `printf` crudo) | ✅ Congelado (Pasos 5–8 cross-repo verificados) |
-| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente | ✅ Congelado (Pasos 6–7 cross-repo verificados) |
-| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom`) | ✅ Congelado (Pasos 3, 9, 10 `b087c18` — `11/11` contratos Congelados) |
+| `dist/fleet.lock.json` (+ `.sha256`/`.hmac`) | `qa-11x-fleet-sync` | `hub`, `compliance-bundle`, `ci-adapters`, `core` (`doctor --fleet-lock`) | `"1.0"` (`35` imgs) | `R2` (`rotate → export-lock`, digests Hub vivos, sidecars `.sha256`/HMAC y M44 `doctor --fleet-lock`) | ✅ Congelado `v1.0.0` (`e8c80fd`, `a364157`, `988cc6e`) |
+| `ci_gate_result.json` (+ `schemas/*.v1*.schema.json`) | `qa-11x-ci-adapters` | `compliance-bundle`, `hub`, `ui` | `"1.0.0"` | JSON escapado en Python + `4` esquemas Draft 2020-12 congelados (GitLab/Bitbucket/gate) | ✅ Congelado `v1.0.0` (`72451ff`, `988cc6e`) |
+| `bundle-manifest.json` / OSCAL / `provenance.intoto.jsonl` | `qa-11x-compliance-bundle` | `hub` (solo manifest), auditores | `1` / `1.1.3` / in-toto v1 | Determinista `mtime=0`, `0` código fuente, `3` `schemas/` Draft 2020-12 congelados | ✅ Congelado `v1.0.0` (`ffa8cb8`, `988cc6e`) |
+| `results.json` → `index.json` → `dist/leaderboard.json` | `qa-11x-lab` → `qa-11x-bench` | `bench`, `website` | `"1.2.0"` → `"1.0.0"` | `R4` (`arm_fingerprints` 64-hex + `selftest_passed` + `claude\|codex\|custom` + `2` `schemas/` congelados) | ✅ Congelado `v1.0.0` (`235989a`, `988cc6e`, `c8838eb`) |
+
+> **Contratos API y de Plugin Congelados en Paso 12 `v1.0.0` (Certificados en `qa-11x-lab` `988cc6e`):**
+> - **`qa-11x-hub` (`d9deebb`, `v1.0.0`):** `docs/schemas/openapi-v1.json` congelado (`16` rutas, `32` esquemas), checkpoint WORM por tenant con `FORCE RLS` en `GET /api/v1/audit-log/checkpoint` (`schema_version: "1.0.0"`) e imágenes multi-arch vivas (`linux/amd64,linux/arm64`) en Docker Hub `sinfallas/qa-11x-hub-api:1.0.0` (`sha256:771235798ae6dbb94f2740a26151ed2b8bf9d8de9eb476088453b26a68934492`) y `sinfallas/qa-11x-hub-web:1.0.0` (`sha256:6c09185cd44f1fef37a17e0a6bb0e035770649c934d69ab62f410d655340a969`).
+> - **`qa-11x-ui` (`2c67aac`, `v1.0.0`):** Esquemas Draft 2020-12 congelados `schemas/sep1865-server-contract.v1.schema.json` y `schemas/antigravity-plugin.v1.schema.json` (`589.13 kB < 2 MiB`, estrictamente `1` tool de modelo `open_qa11x_studio`, `5` cargadores `app_*`, `_meta.ui.csp` vacío).
 
 ---
 
