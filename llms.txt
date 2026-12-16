@@ -1,0 +1,41 @@
+# qa-11x-ecosystem (AI Agent Reference)
+
+> Global Control Plane for the 10-repository QA-11X suite (`tecno-consultores/*`, `MIT`, `tier: enterprise`). Coordinates wave execution order, shared contracts, cross-repo EARS specs, and suite release history. Zero product code lives here.
+
+## Authoritative Control-Plane Files (Read First)
+- `ROADMAP.md` (`ROADMAP.es.md`) — Master execution queue (`Waves 1-3` v1.0.0 LIVE, `Wave 4` v1.1.0 Steps 13-16, `Wave 5` v1.2.0 Steps 17-20), active step, and next unlocked step.
+- `CONTRACTS.md` (`CONTRACTS.es.md`) — `11` frozen v1.0.0 cross-repo contracts, owners, consumers, regression guards (`R1-R6`), and additive Wave 4-5 extensions (`I1`, `I3`, `I4`, `I6`, `I8`).
+- `CHANGELOG.md` (`CHANGELOG.es.md`) — Global suite-level wave and governance release log.
+- `docs/specs/ecosystem/*.spec.md` — Cross-repo SDD/EARS specifications (`REQ-NNN`, `DRAFT` -> human `APPROVED`).
+- `AGENTS.md` — Mandatory 4-step multi-repo operating protocol and non-negotiable vetoes.
+
+## 10-Repository Topology (`tecno-consultores/*`)
+1. `qa-11x-ecosystem` — Control Plane (this repo)
+2. `qa-11x` (`qa-testing-blueprints`) — Core engine (`15` stacks, `13` skills, `20` MCP tools, `14` CLI cmds)
+3. `qa-11x-lab` — Ground-Truth multi-stack testbed + 8-stage `E2E-01`/`E2E-02`
+4. `qa-11x-fleet-sync` — Local OCI digest verifier, contract certifier & rotator (`36` images target)
+5. `qa-11x-ci-adapters` — Verification-only CI templates (`5` platforms)
+6. `qa-11x-compliance-bundle` — Zero-source NIST OSCAL 1.1.3 & SLSA/in-toto bundler
+7. `qa-11x-hub` — Self-hosted PG17 RLS + WORM + KeyDB + Vue 3 governance portal
+8. `qa-11x-ui` — Strictly read-only `SEP-1865` MCP App (`1` model tool, `< 2 MiB`)
+9. `qa-11x-bench` — `$0` offline statistical benchmark validator & leaderboard builder
+10. `qa-11x-website` — Unified EN/ES Vue 3 SSG portal (`62` routes, `7` header links, `ADR-001`)
+
+## Offline Validation Command (Rule Zero Docker)
+```bash
+docker run --rm --restart=no --network none --read-only \
+  --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --tmpfs /tmp:rw,nosuid,nodev -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$(pwd):/work:ro" \
+  -v "$(pwd)/../qa-testing-blueprints/.agents/scripts:/scripts:ro" \
+  sinfallas/base-python-uv:3.15 \
+  python3 /scripts/verify_roadmap_consistency.py --workspace /work --require-living-roadmap
+```
+- Exit codes: `0` PASS, `1` roadmap/parity violation, `2` CLI/path error.
+
+## 4 Universal Quality Mandates & Non-Negotiable Vetoes
+- **Dual UX (`QA-CLI-DUAL-UX-01`):** Every CLI/script MUST provide human `--help` + examples/remediation AND deterministic `--json` + standard exit codes (`0`/`1`/`2`/`20`/`42`/`75`) + 100% non-interactive execution.
+- **Offline Trimodal Labs:** Every repo (`tests/lab/`) AND every QA-11X Docker image (`run-lab.sh images`, `fleet-sync verify-contracts`) MUST pass offline (`--network none`, non-root, Trivy `0` HIGH/CRITICAL).
+- **100% Bilingual EN + ES:** All human docs (`*.md` + `*.es.md`, incl. Docker image READMEs and `qa-11x-website`) ship in EN canonical + ES 1:1 mirror.
+- **Dual Docs:** Every repo ships human docs + concise root `llms.txt` (`<= 4 KB`, EN) + `AGENTS.md`.
+- **Vetoes:** `QA-GIT-GATE-01` (local `git commit` only; NEVER auto-`git push`, `npm publish`, or `docker push`); zero `.deb` GitHub Actions / zero self-hosted APT (`Launchpad.net` manual packaging only); `QA_MAX_CONCURRENT_CONTAINERS=1`, zero `/var/run/docker.sock`; preserve `20` canonical MCP tools and `_budgets.py` caps.
