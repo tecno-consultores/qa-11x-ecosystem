@@ -34,6 +34,20 @@ Status legend: `🟡 Pending Wave 1` · `🟠 Pending Wave 2` · `✅ Frozen` (J
 
 ---
 
+## 🧩 Planned Additive Contract Extensions (`Waves 4–5`, `v1.1.0–v1.2.0`)
+
+All planned post-`v1.0.0` extensions are strictly **additive and backward-compatible** with the `11/11` Frozen `v1.0.0` contracts above:
+
+| Planned Extension | Owner | Consumers | Target Wave | Compatibility Guarantee |
+| :--- | :--- | :--- | :---: | :--- |
+| `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) | `qa-testing-blueprints` | `certify`, `qa-11x-lab`, `qa-11x-ui` | Wave 4 (`Step 14`) | Opt-in `.agents/sarif-baseline.json`; TTL `<= 90d`, ratchet pruning, fail-closed ban on `CRITICAL`/`SEC-03`/`SEC-04`/`SEC-06`/`SEC-10`. |
+| Additive `mutation_msi_pct` & `mutation_mode` (`full\|incremental`) | `qa-testing-blueprints` / `qa-11x-ci-adapters` | `qa-11x-hub`, `qa-11x-ui` | Wave 4 (`Step 15`) → Wave 5 (`Step 20`) | Optional fields on `pr_verdict_attestation.json` (`v1`) & `ci_gate_result.json` (`"1.0.0"`); zero scalar type changes. |
+| Multi-framework OSCAL props (`--frameworks iso27001,soc2,eu-cra,dora\|all`) | `qa-11x-compliance-bundle` | Auditors, `qa-11x-website` | Wave 4 (`Step 16`) | Default `--frameworks stig,asvs` preserves `v1.0.0` bit-for-bit output; links shipped OpenVEX (`v0.2.0`) statements. |
+| New SARIF `2.1.0` producers (`squawk-migrations.sarif`, `opengrep.sarif`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | Wave 5 (`Steps 17–18`) | Emits frozen SARIF `2.1.0` profile (`partialFingerprints`, `SEC-06`, `0` snippets); zero consumer breaking changes. |
+| Offline `Cosign` asymmetric signature envelope (`--tlog-upload=false`) | `qa-testing-blueprints` / `compliance-bundle` / `fleet-sync` | `qa-11x-hub`, auditors, sister `ops-11x` | Wave 5 (`Step 19`) | Strictly additive sidecar/field alongside HMAC-SHA256 `v1`; `0` SaaS/Rekor dependency. |
+
+---
+
 ## 🛡️ Compatibility & Evolution Rules
 
 - **Additive-Only Within Major/Minor:** Never rename, delete, or change scalar types of existing `schema_version` fields (`int` vs `str`) inside `v0.x`/`v1.x`. New contract fields must default to SemVer strings (`"1.0.0"`).

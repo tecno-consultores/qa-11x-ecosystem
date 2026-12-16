@@ -34,6 +34,20 @@ Leyenda de estado: `🟡 Pendiente Ola 1` · `🟠 Pendiente Ola 2` · `✅ Cong
 
 ---
 
+## 🧩 Extensiones Aditivas Planificadas (`Olas 4–5`, `v1.1.0–v1.2.0`)
+
+Todas las extensiones planificadas post-`v1.0.0` son estrictamente **aditivas y retrocompatibles** con los `11/11` contratos `v1.0.0` congelados arriba:
+
+| Extensión Planificada | Dueño (Owner) | Consumidores | Ola Objetivo | Garantía de Compatibilidad |
+| :--- | :--- | :--- | :---: | :--- |
+| `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) | `qa-testing-blueprints` | `certify`, `qa-11x-lab`, `qa-11x-ui` | Ola 4 (`Paso 14`) | `.agents/sarif-baseline.json` opt-in; TTL `<= 90d`, purga ratchet, prohibición fail-closed de `CRITICAL`/`SEC-03`/`SEC-04`/`SEC-06`/`SEC-10`. |
+| Campos aditivos `mutation_msi_pct` y `mutation_mode` (`full\|incremental`) | `qa-testing-blueprints` / `qa-11x-ci-adapters` | `qa-11x-hub`, `qa-11x-ui` | Ola 4 (`Paso 15`) → Ola 5 (`Paso 20`) | Campos opcionales en `pr_verdict_attestation.json` (`v1`) y `ci_gate_result.json` (`"1.0.0"`); cero cambios de tipo escalar. |
+| Props OSCAL multi-framework (`--frameworks iso27001,soc2,eu-cra,dora\|all`) | `qa-11x-compliance-bundle` | Auditores, `qa-11x-website` | Ola 4 (`Paso 16`) | El valor por defecto `--frameworks stig,asvs` preserva bit-a-bit la salida `v1.0.0`; enlaza statements OpenVEX (`v0.2.0`) ya entregados. |
+| Nuevos productores SARIF `2.1.0` (`squawk-migrations.sarif`, `opengrep.sarif`) | `qa-testing-blueprints` | `ci-adapters`, `compliance-bundle`, `hub`, `ui` | Ola 5 (`Pasos 17–18`) | Emiten el perfil SARIF `2.1.0` congelado (`partialFingerprints`, `SEC-06`, `0` snippets); cero rupturas en consumidores. |
+| Sobre de firma asimétrica offline `Cosign` (`--tlog-upload=false`) | `qa-testing-blueprints` / `compliance-bundle` / `fleet-sync` | `qa-11x-hub`, auditores, hermano `ops-11x` | Ola 5 (`Paso 19`) | Sidecar/campo estrictamente aditivo junto a HMAC-SHA256 `v1`; `0` dependencia de SaaS/Rekor. |
+
+---
+
 ## 🛡️ Reglas de Compatibilidad y Evolución
 
 - **Solo Aditivo Dentro de Mayor/Menor:** Nunca renombrar, eliminar ni cambiar el tipo escalar de campos `schema_version` existentes (`int` vs `str`) dentro de `v0.x`/`v1.x`. Todo campo nuevo usa cadenas SemVer (`"1.0.0"`).

@@ -11,6 +11,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- **Registered Post-`v1.0.0` Expansion Waves (`Wave 4 / v1.1.0` Steps `13–16` and `Wave 5 / v1.2.0` Steps `17–20`) in `ROADMAP.{md,es.md}` and Planned Additive Extensions in `CONTRACTS.{md,es.md}`:**
+  - **Wave 4 (`Milestone 4 / v1.1.0`, `Steps 13–16` parallelizable):** First publishable `qa-11x-bench` study (`--suite extended`, `N=12`, `runs=5`) onto `/benchmarks/`, Day-1 Brownfield SARIF Baseline (`.agents/sarif-baseline.json`, TTL `<= 90d`, ratchet, fail-closed `CRITICAL`/secret ban), Graphify AST-scoped incremental mutation with auto-`--full` escalation, and additive multi-framework OSCAL mappings (`iso27001`, `soc2`, `eu-cra`, `dora`) in `qa-11x-compliance-bundle` linking shipped OpenVEX (`v0.2.0`) statements.
+  - **Wave 5 (`Milestone 5 / v1.2.0`, `Steps 17–20`):** PostgreSQL 17 zero-downtime migration guard (`Squawk` in `sinfallas/base-python-uv:3.15`, Gate 7), dedicated non-root `sinfallas/base-sast-opengrep` (Docker Hub repo provisioned) for offline semantic SAST, pure-offline `Cosign` asymmetric signing (`--tlog-upload=false`) alongside HMAC-SHA256 `v1`, and `qa-11x-hub` time-series trend analytics (SARIF MTTR, coverage/MSI curves, `fleet_drift_count` history, pure SVG Vue 3 charts, Cosign badge).
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

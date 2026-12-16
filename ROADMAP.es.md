@@ -5,9 +5,9 @@
 
 > 🌐 **Idioma:** [🇺🇸 English (Canonical)](ROADMAP.md) · **Español (Espejo 1:1)**
 
-**Alcance:** Cola global de coordinación de 12 pasos para los `10` repositorios de la suite QA-11X  
-**Ola Activa:** *Ninguna activa* — `Ola 1`, `Ola 2` y `Ola 3` (`12/12` pasos, `100%`) graduadas a `v1.0.0`  
-**Siguiente Paso en Cola:** Distribución manual post-`v1.0.0` por el operador (`git tag` / `git push` / `npm publish` / despliegue Cloudflare Pages bajo `QA-GIT-GATE-01`) y mejoras opcionales de backlog  
+**Alcance:** Cola global de coordinación de 20 pasos para los `10` repositorios de la suite QA-11X (`Olas 1–3` / `12` pasos entregados en `v1.0.0`; `Olas 4–5` / `8` pasos planificados para `v1.1.0–v1.2.0`)  
+**Ola Activa:** `Ola 4` (`Hito 4 / v1.1.0`, `0/4` pasos — lista para iniciar; `Ola 5 / v1.2.0` en cola tras Ola 4)  
+**Siguiente Paso en Cola:** **Ola 4 (`Pasos 13–16` — los `4` paralelizables):** `Paso 13` primer estudio público `qa-11x-bench` (`--suite extended`, `N=12`, `runs=5`), `Paso 14` Baseline Brownfield SARIF, `Paso 15` mutación incremental por Graphify AST, `Paso 16` mapeos OSCAL multi-framework (`ISO 27001`, `SOC 2`, `EU CRA`, `DORA`)  
 **Registro de Contratos:** [CONTRACTS.es.md](CONTRACTS.es.md) · **Historial de Suite:** [CHANGELOG.es.md](CHANGELOG.es.md) · **Specs Cross-Repo:** [docs/specs/ecosystem/README.es.md](docs/specs/ecosystem/README.es.md)
 
 > **POLÍTICA DE HOJA DE RUTA VIVA (Patrón A — Estándar QA-11X):**
@@ -21,10 +21,10 @@
 
 | Dimensión | Estado Vigente |
 | :--- | :--- |
-| **Ola Activa** | *Ninguna activa* — Las `3` olas planificadas (`Ola 1`, `Ola 2`, `Ola 3`) fueron graduadas (`100%`) |
-| **Avance Global** | `12 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 5/5 ✅` · `Ola 3: 3/3 ✅` · `11/11` contratos Congelados `v1.0.0` · `10/10` repos `tier: "enterprise"`) |
-| **Siguiente Paso Recomendado** | Mantenimiento de suite y mejoras opt-in del Backlog Post-`v1.0.0` (`10/10` repos etiquetados y subidos; npmjs + Registro Oficial MCP + Docker Hub + Cloudflare Pages `100%` EN VIVO) |
-| **Artefactos Publicados en Vivo** | `@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0` (EN VIVO en npmjs + Registro Oficial MCP), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` EN VIVO en Docker Hub), `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` rutas EN/ES + `/ecosystem/` + `/benchmarks/` EN VIVO) |
+| **Ola Activa** | `Ola 4` (`Hito 4 / v1.1.0`) — Benchmarks Públicos, DX Brownfield y OSCAL Multi-Framework (en cola: `Ola 5 / v1.2.0`) |
+| **Avance Global** | `12 / 20` pasos totales completados (`Olas 1–3 v1.0.0: 12/12 ✅` · `Ola 4: 0/4 ⏳` · `Ola 5: 0/4 ⏳` · `11/11` contratos v1.0.0 Congelados · `10/10` repos `tier: "enterprise"`) |
+| **Siguiente Paso Recomendado** | Iniciar cualquier paso paralelizable de `Ola 4` (`Pasos 13–16`) redactando primero su spec EARS `APPROVED` (o ejecutando la corrida opt-in del `Paso 13` en `qa-11x-lab` → `qa-11x-bench` → `qa-11x-website`) |
+| **Artefactos Publicados en Vivo** | `@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0` (EN VIVO en npmjs + Registro Oficial MCP), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` EN VIVO en Docker Hub), `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` rutas EN/ES + `/ecosystem/` + `/benchmarks/` EN VIVO), repo Docker Hub `sinfallas/base-sast-opengrep` aprovisionado para `Paso 18` |
 
 ---
 
@@ -32,7 +32,32 @@
 
 | Hito | Nombre de la Ola | Prioridad y Dependencias Cross-Repo | Estado | Progreso |
 | :--- | :--- | :--- | :---: | :---: |
-| *Ninguno activo* | Los `12/12` pasos planificados de las `Olas 1–3` (Congelación de Contratos `v1.0.0` de la Suite) se graduaron a [CHANGELOG.es.md](CHANGELOG.es.md). Los `10/10` repositorios están certificados localmente bajo Rule Zero y `QA-GIT-GATE-01`. | Mantenimiento de Suite y Backlog Post-`v1.0.0` Opt-In | ✅ Al Día | 100% |
+| **Hito 4** | Ola 4 (`v1.1.0`) — Primer Benchmark Público, Baseline Brownfield SARIF, Mutación Incremental por Graphify AST y OSCAL Multi-Framework | P1 · Depende de Suite `v1.0.0` (entregada); `Pasos 13–16` paralelizables | ⏳ Pendiente | 0% |
+| **Hito 5** | Ola 5 (`v1.2.0`) — Migraciones PG17 Zero-Downtime (`Squawk`), SAST Semántico Offline (`OpenGrep`), Firma Asimétrica Offline (`Cosign`) y Tendencias en Hub | P1 · Depende de Ola 4 (`Paso 14` protege repos legacy para `Pasos 17–18`; `Paso 15` emite MSI para `Paso 20`; `Paso 16` alimenta OSCAL hacia `Paso 19`) | ⏳ Pendiente | 0% |
+
+---
+
+## ⏳ Hito 4: Ola 4 (`v1.1.0`) — Benchmarks Públicos, DX Brownfield y OSCAL Multi-Framework
+
+**Prioridad:** P1 | **Pasos:** `13–16` (los `4` paralelizables) | **Depende De:** Suite `v1.0.0` (`Olas 1–3`, entregada).  
+**Criterios de Salida Verificables:** `qa-11x-website` `/benchmarks/` y `/es/benchmarks/` publican el primer estudio estadísticamente válido `N=12, runs=5` verificado offline vía `index_sha256`; `.agents/sarif-baseline.json` exige TTL (`<= 90d`), ratchet automático y bloqueo fail-closed de `CRITICAL`/secretos; la mutación incremental por Graphify AST corre en los stacks con mutadores con escalado fail-closed a `--full`; `qa-11x-compliance-bundle` soporta `--frameworks iso27001,soc2,eu-cra,dora|all` preservando determinismo bit-a-bit `v1.0.0` por defecto (`stig,asvs`); `20/20` tools MCP canónicos y `_budgets.py` permanecen intactos.
+
+- [ ] **Paso 13 (`4.1`) — Primer Estudio Agéntico Público de Benchmarks (`qa-11x-lab` → `qa-11x-bench` → `qa-11x-website`):** Ejecutar corrida A/B opt-in publicable (`--suite extended`, `N=12` tareas, `runs=5`, orden balanceado `AB`/`BA`) con `1` harness/modelo frontier principal, ingestar criptográficamente vía `./scripts/bench.sh ingest` y sincronizar offline (`index_sha256`, `0` `fetch()` en runtime) en `/benchmarks/` y `/es/benchmarks/` reemplazando el snapshot Virgen `runs: []` sin advertencias de muestra baja.
+- [ ] **Paso 14 (`4.2`) — Baseline Brownfield SARIF Día-1 (`qa-testing-blueprints` M45 + `qa-11x-lab`):** Aprobar spec EARS; publicar esquema aditivo `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) y soporte `.agents/sarif-baseline.json` mediante `partialFingerprints` SARIF `2.1.0` con TTL obligatorio (`<= 90` días + `owner`/`reason`), purga automática tipo ratchet al resolverse hallazgos y prohibición fail-closed de congelar `CRITICAL` o secretos (`SEC-03`, `SEC-04`, `SEC-06`, `SEC-10`), certificado en `qa-11x-lab` con `0` tools MCP nuevos.
+- [ ] **Paso 15 (`4.3`) — Mutación Incremental Guiada por Graphify AST (`qa-testing-blueprints` M46 + `qa-11x-lab`):** Aprobar spec EARS; extender `select_tests_by_blast_radius.py` (`--emit-mutation-targets`) para acotar mutación local/PR (`MSI >= 80%`) a `git diff` + llamadores directos a 1 salto en `graphify-out/graph.json` en stacks con mutadores (`Stryker`, `Mutmut`, `PITest`, `cargo-mutants`, `gremlins`, `Stryker.NET`), escalando fail-closed a `--full` cuando `callers >= 5`, cambien rutas de seguridad/auth/RLS, falte `graph.json` o corra en `main`/`release/*`, emitiendo los campos aditivos `mutation_msi_pct` y `mutation_mode`.
+- [ ] **Paso 16 (`4.4`) — Mapeos de Controles OSCAL Multi-Framework (`qa-11x-compliance-bundle` `v1.1.0` + `qa-11x-website`):** Aprobar spec EARS; extender `control_catalog.py` (Python 3.15 stdlib puro, `0` deps runtime) con flag opt-in `--frameworks` (default `stig,asvs` preservando determinismo bit-a-bit `v1.0.0`; soportando `iso27001`, `soc2`, `eu-cra`, `dora`, `all`) en OSCAL `props` y `traceability-matrix.{json,csv}`, enlazando los statements OpenVEX (`v0.2.0`) ya entregados con controles `EU-CRA` e `ISO-27001`, y reflejar docs EN/ES en `qa-11x-website`.
+
+---
+
+## ⏳ Hito 5: Ola 5 (`v1.2.0`) — Migraciones PG17 (`Squawk`), SAST Offline (`OpenGrep`), `Cosign` y Tendencias Hub
+
+**Prioridad:** P1 | **Pasos:** `17–20` | **Depende De:** Hito 4 (`Ola 4`).  
+**Criterios de Salida Verificables:** `sinfallas/base-python-uv:3.15` (con `squawk` y `cosign`) y la imagen dedicada non-root `sinfallas/base-sast-opengrep` quedan certificadas en `qa-11x-fleet-sync`; Gate 7 bloquea bloqueos/reescrituras inseguras en PG17; `make qa-sast` corre offline (`--network none`) con `0` falsos positivos en escenarios Gold-Standard; la verificación offline `Cosign` (`--tlog-upload=false`) convive con HMAC-SHA256 `v1`; `qa-11x-hub` expone tendencias temporales e insignia Cosign con `0` código fuente subido y docs EN/ES sincronizados en `qa-11x-website`.
+
+- [ ] **Paso 17 (`5.1`) — Guardia de Migraciones PostgreSQL 17 Zero-Downtime (`Squawk`, `sinfallas/base-python-uv:3.15` + `qa-11x-fleet-sync` + `qa-testing-blueprints` M47 + `qa-11x-lab`):** Incluir binario estático Rust `squawk` verificado por SHA-256 (MIT/Apache-2.0) en `sinfallas/base-python-uv:3.15` rotado por `qa-11x-fleet-sync`; aprobar spec EARS; añadir `.agents/scripts/verify_pg_migration_safety.py` stdlib puro encadenado en Gate 7 (`git diff` por defecto + `--all`, `exit 20` N/A) cubriendo `.sql` puros (`--pg-version 17`) + Alembic offline (`upgrade prev:curr --sql` en `fastapi/` + respaldo AST ligero), emitiendo `.agents/.cache/sarif/squawk-migrations.sarif` (`2.1.0`, `SEC-06`, `0` snippets, `0` tools MCP nuevos).
+- [ ] **Paso 18 (`5.2`) — SAST Semántico Multi-Lenguaje Offline (`OpenGrep`, `sinfallas/base-sast-opengrep` + `qa-11x-fleet-sync` + `qa-testing-blueprints` M48 + `qa-11x-lab`):** Construir y certificar la imagen dedicada non-root `sinfallas/base-sast-opengrep` (repo Docker Hub aprovisionado; binario nativo Linux LGPL-2.1 + ruleset curado OWASP/ASVS offline en `/opt/opengrep-rules` para `--network none`, rastreada en `qa-11x-fleet-sync`); aprobar spec EARS; cablear `make qa-sast` / `run_ephemeral_qa` emitiendo `.agents/.cache/sarif/opengrep.sarif` redactado `SEC-06` (bloqueante en `tier: enterprise` con soporte Baseline del Paso 14; opt-in en `standard`; `0` falsos positivos en benchmarks Gold-Standard).
+- [ ] **Paso 19 (`5.3`) — Firma Criptográfica Asimétrica Offline (`Cosign`, `sinfallas/base-python-uv:3.15` + `qa-testing-blueprints` M49 + `qa-11x-compliance-bundle` + `qa-11x-fleet-sync`):** Aprobar spec EARS; empaquetar `cosign` offline (`--key` local + `--tlog-upload=false --offline=true`, `0` SaaS/Rekor obligatorio) añadiendo firma/verificación asimétrica opt-in para artefactos DSSE/`in-toto` (`pr_verdict_attestation.json`, `provenance.intoto.jsonl`, `bundle-manifest.json`, `fleet.lock.json`) y firma OCI opcional de imágenes junto a compatibilidad total con HMAC-SHA256 `v1`.
+- [ ] **Paso 20 (`5.4`) — Analítica de Tendencias e Insignia Cosign en `qa-11x-hub` (`v1.2.0`, `qa-11x-hub` + `qa-11x-ci-adapters` + `qa-11x-website`):** Aprobar spec EARS; añadir ingesta aditiva opcional de `mutation_msi_pct` + `mutation_mode` (`full|incremental`), migración Alembic PG17 RLS, APIs read-only de tendencias (MTTR SARIF por `partialFingerprints`, curvas de cobertura/MSI e historial de `fleet_drift_count`), gráficas SVG puras sin CDN en Vue 3 (`0` `v-html`, WCAG 2.1 AA Oscuro/Claro, `0` código fuente subido), insignia de verificación Cosign y docs bilingües EN/ES en `qa-11x-website`.
 
 ---
 

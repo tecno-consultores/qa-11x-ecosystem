@@ -11,6 +11,11 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Añadido
+- **Registradas las Olas de Expansión Post-`v1.0.0` (`Ola 4 / v1.1.0` Pasos `13–16` y `Ola 5 / v1.2.0` Pasos `17–20`) en `ROADMAP.{md,es.md}` y Extensiones Aditivas Planificadas en `CONTRACTS.{md,es.md}`:**
+  - **Ola 4 (`Hito 4 / v1.1.0`, `Pasos 13–16` paralelizables):** Primer estudio publicable `qa-11x-bench` (`--suite extended`, `N=12`, `runs=5`) hacia `/benchmarks/`, Baseline Brownfield SARIF Día-1 (`.agents/sarif-baseline.json`, TTL `<= 90d`, ratchet, prohibición fail-closed de `CRITICAL`/secretos), mutación incremental guiada por Graphify AST con auto-escalado `--full`, y mapeos OSCAL multi-framework aditivos (`iso27001`, `soc2`, `eu-cra`, `dora`) en `qa-11x-compliance-bundle` enlazando los statements OpenVEX (`v0.2.0`) ya entregados.
+  - **Ola 5 (`Hito 5 / v1.2.0`, `Pasos 17–20`):** Guardia de migraciones PostgreSQL 17 zero-downtime (`Squawk` en `sinfallas/base-python-uv:3.15`, Gate 7), imagen dedicada non-root `sinfallas/base-sast-opengrep` (repo Docker Hub aprovisionado) para SAST semántico offline, firma asimétrica offline `Cosign` (`--tlog-upload=false`) junto a HMAC-SHA256 `v1`, y analítica de tendencias en `qa-11x-hub` (MTTR SARIF, curvas cobertura/MSI, historial `fleet_drift_count`, gráficas SVG puras en Vue 3, insignia Cosign).
+
 ## [1.0.0] - 2026-12-15
 
 ### Añadido

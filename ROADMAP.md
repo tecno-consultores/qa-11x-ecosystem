@@ -5,9 +5,9 @@
 
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
-**Scope:** Global 12-step coordination queue across all `10` repositories of the QA-11X suite  
-**Active Wave:** *None active* — `Wave 1`, `Wave 2`, and `Wave 3` (`12/12` steps, `100%`) graduated to `v1.0.0`  
-**Next Step in Queue:** Post-`v1.0.0` operator release distribution (`git tag` / `git push` / `npm publish` / Cloudflare Pages deploy under `QA-GIT-GATE-01`) and optional backlog enhancements  
+**Scope:** Global 20-step coordination queue across all `10` repositories of the QA-11X suite (`Waves 1–3` / `12` steps delivered in `v1.0.0`; `Waves 4–5` / `8` steps planned for `v1.1.0–v1.2.0`)  
+**Active Wave:** `Wave 4` (`Milestone 4 / v1.1.0`, `0/4` steps — ready to start; `Wave 5 / v1.2.0` queued after Wave 4)  
+**Next Step in Queue:** **Wave 4 (`Steps 13–16` — all `4` parallelizable):** `Step 13` first public `qa-11x-bench` run (`--suite extended`, `N=12`, `runs=5`), `Step 14` Brownfield SARIF Baseline, `Step 15` Graphify AST incremental mutation, `Step 16` multi-framework OSCAL mappings (`ISO 27001`, `SOC 2`, `EU CRA`, `DORA`)  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
 
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
@@ -21,10 +21,10 @@
 
 | Dimension | Current State |
 | :--- | :--- |
-| **Active Wave** | *None active* — All `3` planned waves (`Wave 1`, `Wave 2`, `Wave 3`) graduated (`100%`) |
-| **Overall Progress** | `12 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 3/3 ✅` · `11/11` contracts Frozen `v1.0.0` · `10/10` repos `tier: "enterprise"`) |
-| **Next Recommended Step** | Suite maintenance and opt-in Post-`v1.0.0` Backlog enhancements (all `10/10` repos tagged & pushed, npmjs + Official MCP Registry + Docker Hub + Cloudflare Pages `100%` LIVE) |
-| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.22.0` & `@sinfallas/qa-11x-ui@1.0.0` (LIVE on npmjs + Official MCP Registry), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` LIVE on Docker Hub), `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` EN/ES routes + `/ecosystem/` + `/benchmarks/` LIVE) |
+| **Active Wave** | `Wave 4` (`Milestone 4 / v1.1.0`) — Public Benchmarks, Brownfield DX & Multi-Framework OSCAL (queued: `Wave 5 / v1.2.0`) |
+| **Overall Progress** | `12 / 20` total steps completed (`Waves 1–3 v1.0.0: 12/12 ✅` · `Wave 4: 0/4 ⏳` · `Wave 5: 0/4 ⏳` · `11/11` v1.0.0 contracts Frozen · `10/10` repos `tier: "enterprise"`) |
+| **Next Recommended Step** | Start any parallelizable `Wave 4` step (`Steps 13–16`) by authoring its `APPROVED` EARS spec first (or executing `Step 13` live opt-in benchmark run in `qa-11x-lab` → `qa-11x-bench` → `qa-11x-website`) |
+| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.22.0` & `@sinfallas/qa-11x-ui@1.0.0` (LIVE on npmjs + Official MCP Registry), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` LIVE on Docker Hub), `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` EN/ES routes + `/ecosystem/` + `/benchmarks/` LIVE), Docker Hub repo `sinfallas/base-sast-opengrep` provisioned for `Step 18` |
 
 ---
 
@@ -32,7 +32,32 @@
 
 | Milestone | Wave Name | Priority & Cross-Repo Dependencies | Status | Progress |
 | :--- | :--- | :--- | :---: | :---: |
-| *None active* | All `12/12` planned steps across `Waves 1–3` (`v1.0.0` Suite Contract Freeze) have graduated to [CHANGELOG.md](CHANGELOG.md). All `10/10` repositories are certified locally under Rule Zero and `QA-GIT-GATE-01`. | Suite Maintenance & Post-`v1.0.0` Opt-In Backlog | ✅ Up to Date | 100% |
+| **Milestone 4** | Wave 4 (`v1.1.0`) — Public Benchmark Study, Brownfield SARIF Baseline, Graphify AST Incremental Mutation & Multi-Framework OSCAL | P1 · Depends on Suite `v1.0.0` (delivered); `Steps 13–16` parallelizable | ⏳ Pending | 0% |
+| **Milestone 5** | Wave 5 (`v1.2.0`) — PG17 Zero-Downtime Migrations (`Squawk`), Offline Semantic SAST (`OpenGrep`), Offline Asymmetric Signing (`Cosign`) & Hub Trend Analytics | P1 · Depends on Wave 4 (`Step 14` protects legacy repos for `Steps 17–18`; `Step 15` emits MSI for `Step 20`; `Step 16` feeds OSCAL to `Step 19`) | ⏳ Pending | 0% |
+
+---
+
+## ⏳ Milestone 4: Wave 4 (`v1.1.0`) — Public Benchmarks, Brownfield DX & Multi-Framework OSCAL
+
+**Priority:** P1 | **Steps:** `13–16` (all `4` parallelizable) | **Depends On:** Suite `v1.0.0` (`Waves 1–3`, delivered).  
+**Verifiable Exit Criteria:** `qa-11x-website` `/benchmarks/` and `/es/benchmarks/` publish the first statistically valid `N=12, runs=5` study verified offline via `index_sha256`; `.agents/sarif-baseline.json` enforces TTL (`<= 90d`), automatic ratchet, and fail-closed `CRITICAL`/secret bans; Graphify AST incremental mutation runs across mutator stacks with fail-closed `--full` escalation; `qa-11x-compliance-bundle` supports `--frameworks iso27001,soc2,eu-cra,dora|all` preserving `v1.0.0` bit-for-bit default determinism (`stig,asvs`); `20/20` canonical MCP tools and `_budgets.py` remain untouched.
+
+- [ ] **Step 13 (`4.1`) — First Public Agentic Benchmark Study (`qa-11x-lab` → `qa-11x-bench` → `qa-11x-website`):** Execute opt-in publishable live A/B study (`--suite extended`, `N=12` tasks, `runs=5`, `AB`/`BA` counterbalanced) with `1` primary frontier harness/model, ingest cryptographically via `./scripts/bench.sh ingest`, and sync offline (`index_sha256`, `0` runtime `fetch()`) onto `/benchmarks/` and `/es/benchmarks/` replacing the Virgin `runs: []` snapshot with zero low-sample warnings.
+- [ ] **Step 14 (`4.2`) — Day-1 Brownfield SARIF Baseline (`qa-testing-blueprints` M45 + `qa-11x-lab`):** Author `APPROVED` EARS spec; publish additive `.agents/schemas/sarif-baseline.schema.json` (`"1.0"`) and `.agents/sarif-baseline.json` filtering via SARIF `2.1.0` `partialFingerprints` with mandatory TTL (`<= 90` days + `owner`/`reason`), automatic ratchet pruning when resolved, and fail-closed prohibition on baselining `CRITICAL` or secrets (`SEC-03`, `SEC-04`, `SEC-06`, `SEC-10`), certified in `qa-11x-lab` with `0` new MCP tools.
+- [ ] **Step 15 (`4.3`) — Graphify AST-Scoped Incremental Mutation (`qa-testing-blueprints` M46 + `qa-11x-lab`):** Author `APPROVED` EARS spec; extend `select_tests_by_blast_radius.py` (`--emit-mutation-targets`) to scope local/PR mutation (`MSI >= 80%`) to `git diff` + 1-hop direct callers in `graphify-out/graph.json` across mutator stacks (`Stryker`, `Mutmut`, `PITest`, `cargo-mutants`, `gremlins`, `Stryker.NET`), auto-escalating fail-closed to `--full` when `callers >= 5`, security/auth/RLS paths change, `graph.json` is missing, or on `main`/`release/*`, emitting additive `mutation_msi_pct` and `mutation_mode`.
+- [ ] **Step 16 (`4.4`) — Multi-Framework OSCAL Control Mappings (`qa-11x-compliance-bundle` `v1.1.0` + `qa-11x-website`):** Author `APPROVED` EARS spec; extend `control_catalog.py` (pure Python 3.15 stdlib, `0` runtime deps) with opt-in `--frameworks` (default `stig,asvs` preserving `v1.0.0` bit-for-bit determinism; supporting `iso27001`, `soc2`, `eu-cra`, `dora`, `all`) across OSCAL `props` and `traceability-matrix.{json,csv}`, linking already-shipped OpenVEX (`v0.2.0`) statements to `EU-CRA` and `ISO-27001` controls, and mirror EN/ES docs on `qa-11x-website`.
+
+---
+
+## ⏳ Milestone 5: Wave 5 (`v1.2.0`) — PG17 Migrations (`Squawk`), Offline SAST (`OpenGrep`), `Cosign` & Hub Trends
+
+**Priority:** P1 | **Steps:** `17–20` | **Depends On:** Milestone 4 (`Wave 4`).  
+**Verifiable Exit Criteria:** `sinfallas/base-python-uv:3.15` (with `squawk` & `cosign`) and dedicated non-root `sinfallas/base-sast-opengrep` are certified in `qa-11x-fleet-sync`; Gate 7 blocks unsafe PG17 locks/rewrites; `make qa-sast` runs offline (`--network none`) with `0` false positives on Gold-Standard scenarios; offline `Cosign` verification (`--tlog-upload=false`) passes alongside HMAC-SHA256 `v1`; `qa-11x-hub` serves time-series trends and Cosign badges with `0` source code uploaded and EN/ES docs synced on `qa-11x-website`.
+
+- [ ] **Step 17 (`5.1`) — PostgreSQL 17 Zero-Downtime Migration Guard (`Squawk`, `sinfallas/base-python-uv:3.15` + `qa-11x-fleet-sync` + `qa-testing-blueprints` M47 + `qa-11x-lab`):** Bundle SHA-256-verified static Rust `squawk` (MIT/Apache-2.0) in `sinfallas/base-python-uv:3.15` rotated via `qa-11x-fleet-sync`; author `APPROVED` EARS spec; add pure-stdlib `.agents/scripts/verify_pg_migration_safety.py` chained into Gate 7 (`git diff` default + `--all`, `exit 20` N/A) covering raw `.sql` (`--pg-version 17`) + offline Alembic (`upgrade prev:curr --sql` in `fastapi/` + lightweight AST fallback), emitting `.agents/.cache/sarif/squawk-migrations.sarif` (`2.1.0`, `SEC-06`, `0` snippets, `0` new MCP tools).
+- [ ] **Step 18 (`5.2`) — Offline Multi-Language Semantic SAST (`OpenGrep`, `sinfallas/base-sast-opengrep` + `qa-11x-fleet-sync` + `qa-testing-blueprints` M48 + `qa-11x-lab`):** Build and certify dedicated non-root `sinfallas/base-sast-opengrep` (Docker Hub repo provisioned; native Linux LGPL-2.1 binary + curated offline OWASP/ASVS ruleset under `/opt/opengrep-rules` for `--network none`, tracked in `qa-11x-fleet-sync`); author `APPROVED` EARS spec; wire `make qa-sast` / `run_ephemeral_qa` emitting `SEC-06`-redacted `.agents/.cache/sarif/opengrep.sarif` (blocking in `tier: enterprise` with Step 14 baseline support; opt-in in `standard`; `0` false positives on Gold-Standard benchmarks).
+- [ ] **Step 19 (`5.3`) — Offline Asymmetric Cryptographic Signing (`Cosign`, `sinfallas/base-python-uv:3.15` + `qa-testing-blueprints` M49 + `qa-11x-compliance-bundle` + `qa-11x-fleet-sync`):** Author `APPROVED` EARS spec; bundle offline `cosign` (`--key` local + `--tlog-upload=false --offline=true`, `0` SaaS/Rekor required) adding opt-in asymmetric signing/verification for DSSE/`in-toto` artifacts (`pr_verdict_attestation.json`, `provenance.intoto.jsonl`, `bundle-manifest.json`, `fleet.lock.json`) and optional OCI image signing alongside backward-compatible HMAC-SHA256 `v1`.
+- [ ] **Step 20 (`5.4`) — Time-Series Trend Analytics & Cosign Badge in `qa-11x-hub` (`v1.2.0`, `qa-11x-hub` + `qa-11x-ci-adapters` + `qa-11x-website`):** Author `APPROVED` EARS spec; add optional additive `mutation_msi_pct` + `mutation_mode` (`full|incremental`) ingestion, PG17 RLS Alembic migration, read-only trend APIs (SARIF MTTR via `partialFingerprints`, coverage/MSI curves, `fleet_drift_count` history), pure SVG zero-CDN Vue 3 charts (`0` `v-html`, WCAG 2.1 AA Dark/Light, `0` source code uploaded), Cosign verification badge, and bilingual EN/ES docs on `qa-11x-website`.
 
 ---
 
