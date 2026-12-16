@@ -81,13 +81,13 @@
 
 - **Operator-Initiated Online Distribution (`QA-GIT-GATE-01`, Manual Only):**
   - All primary suite channels are **LIVE** (`@sinfallas/mcp-qa-11x@3.22.0` and `@sinfallas/qa-11x-ui@1.0.0` on npmjs + Official MCP Registry, `sinfallas/qa-11x-hub-{api,web}:1.0.0` multi-arch on Docker Hub, `qa-11x-website` `v1.3.0` on Cloudflare Pages, and `10/10` SemVer tags on GitHub).
+  - **Manual Debian/Ubuntu Packaging (`Launchpad.net` PPA Only):** The operator builds and publishes all Debian/Ubuntu `.deb` packages manually on **Launchpad.net** (`0` `.deb` GitHub Actions, `0` AI-built `.deb` artifacts, `0` self-hosted APT repo — `apt.tecnoconsultores.net` permanently discarded). Repositories targeting Debian (`qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, etc.) deliver strictly **verified clean payloads** (passing `ShellCheck`/`BATS`/`Pytest`) plus a **clear packaging manifest** (files, exact target paths `/usr/bin/...` & `/usr/share/...`, octal permissions `0755`/`0644`, and `Depends`/`Recommends`/`Conflicts`).
   - `qa-11x-fleet-sync`: run live online multi-repo digest rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos whenever base images are rebuilt.
 - **GitLab Mirror for CI Components:** Maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
 - **Deferred Optional Enhancements (Post-`v1.0.0`, Opt-In):**
   - `tecno-consultores/.github` organization profile (`profile/README.md`) pointing to `qa-11x-website` and `qa-11x-ecosystem`.
-  - Optional `qa-11x-hub-ingest` client-only `.deb` (`Architecture: all`) wrapping `scripts/hub-ingest.sh` + `hub_ingest_client.py` (while the Hub server distributes via Docker Hub).
-  - Optional GPG-signed APT repository (`apt.tecnoconsultores.net`) once `.deb` packages for `qa-11x-compliance-bundle` (`1.0.0`) and `qa-11x-fleet-sync` (`1.0.0`) are published.
+  - Optional `qa-11x-hub-ingest` client-only verified payload + Launchpad.net manifest (`scripts/hub-ingest.sh` + `hub_ingest_client.py`, while the Hub server distributes via Docker Hub).
   - Optional host-local `docker-qa/` helpers in `qa-11x-fleet-sync` (`audit-sources`, `--include-matrix`, `--offline-trivy-db`, `--report-md`) and read-only `scripts/ecosystem-status.py` (offline Docker).
 
 ---
@@ -95,5 +95,5 @@
 ## 🚫 Out of Scope / Non-Goals
 
 - **No Product Code or Duplicated Checklists in `qa-11x-ecosystem`:** Granular implementation tasks live inside each repository's own `ROADMAP.{md,es.md}`; end-user tutorials and installation guides live in `qa-11x-website`.
-- **No Global `curl | bash` Remote Installer:** Conflicts with QA-11X supply-chain security; distribution uses verified native channels (`npmjs` + MCP Registry, Docker Hub multi-arch, Git SHA-40 templates, and `Architecture: all` `.deb` + `SHA256SUMS`).
-- **No Automated Deploy/Publish CI (`QA-GIT-GATE-01`), No New OCI Image for `ci-adapters`, No PyPI Packaging for `fleet-sync`/`compliance-bundle`, No `.deb` for `qa-11x-bench`, and No New MCP Tools Beyond `20`.**
+- **No Global `curl | bash` Remote Installer:** Conflicts with QA-11X supply-chain security; distribution uses verified native channels (`npmjs` + MCP Registry, Docker Hub multi-arch, Git SHA-40 templates, and operator-built **Launchpad.net PPA** `.deb` packages from verified payloads/manifests).
+- **No Automated Deploy/Publish CI (`QA-GIT-GATE-01`), No `.deb` GitHub Actions, No AI-Built `.deb` Packages, No Self-Hosted APT Repository (`apt.tecnoconsultores.net`), No New OCI Image for `ci-adapters`, No PyPI Packaging for `fleet-sync`/`compliance-bundle`, No `.deb` for `qa-11x-bench`, and No New MCP Tools Beyond `20`.**

@@ -46,8 +46,8 @@
 
 ## 🛡️ Invariantes Innegociables del Ecosistema
 
-- **Soberanía Local (`QA-GIT-GATE-01`):** Cero `git push` automático y cero workflows CI de despliegue o publicación; todas las publicaciones (`npmjs`, MCP Registry, Docker Hub, `.deb`) se ejecutan localmente bajo aprobación explícita del operador.
-- **Regla Cero y Cero `docker.sock`:** Todo build, linter, prueba y empaquetado corre en contenedores Docker efímeros no-root fijados por `@sha256:` serializados `1` contenedor a la vez (`QA_MAX_CONCURRENT_CONTAINERS=1`, `--network none` offline).
+- **Soberanía Local (`QA-GIT-GATE-01`) y Empaquetado Manual en Launchpad.net:** Cero `git push` automático, cero workflows CI de despliegue o publicación (incluyendo cero GitHub Actions para `.deb`) y cero repositorios APT propios; las publicaciones (`npmjs`, MCP Registry, Docker Hub) se ejecutan localmente bajo aprobación explícita del operador, y los paquetes `.deb` de Debian/Ubuntu los construye y publica manualmente el operador en **Launchpad.net** a partir de payloads y manifiestos verificados de rutas/permisos/dependencias.
+- **Regla Cero y Cero `docker.sock`:** Todo build, linter y prueba corre en contenedores Docker efímeros no-root fijados por `@sha256:` serializados `1` contenedor a la vez (`QA_MAX_CONCURRENT_CONTAINERS=1`, `--network none` offline).
 - **Paridad Bilingüe Enterprise y Publicación Web:** Los `10` repositorios aplican `tier: "enterprise"`, documentación canónica en inglés (`*.md`) + espejo 1:1 en español (`*.es.md`), Living Roadmaps Patrón A, specs EARS Just-In-Time, laboratorios embebidos offline y publicación sincronizada en inglés (`/` canónico) + español (`/es/` espejo) de la documentación de cada proyecto en `qa-11x-website`.
 - **Integración en Workspace:** Mantener `qa-11x-ecosystem` añadido al workspace multi-root del IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.
 

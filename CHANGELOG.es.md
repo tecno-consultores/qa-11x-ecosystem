@@ -11,6 +11,9 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Cambiado
+- **Política Obligatoria de Empaquetado Debian/Ubuntu Manual en Launchpad.net (`AGENTS.md`, `ROADMAP.{md,es.md}`, `README.{md,es.md}`):** Descartados definitivamente el repositorio APT propio (`apt.tecnoconsultores.net`), las GitHub Actions para `.deb` (`QA-GIT-GATE-01`) y la construcción de `.deb` por agentes IA en los `10` repositorios `qa-11x`; los repositorios destinados a Debian entregan únicamente payloads limpios verificados y manifiestos explícitos de rutas destino, permisos octales y dependencias para empaquetado manual del operador en **Launchpad.net**.
+
 ### Añadido
 - **Pasos Offline `14–16` de la Ola 4 (`v1.1.0`) Entregados y Certificados Localmente (`3/4` pasos de Ola 4 completados; `Paso 13` en vivo esperando confirmación de runner/modelo del operador; `SPEC-ECOSYSTEM-WAVE4-V110`):**
   - **Paso 16 (`4.4`) — `qa-11x-compliance-bundle` (`v1.1.0`, `c002514`):** Aprobada `v110-multi-framework-oscal.spec.md`; añadido `--frameworks` en Python 3.15 stdlib puro (`stig,asvs` bit-idéntico a `v1.0.0` por defecto; opt-in `iso27001`, `soc2`, `eu-cra`, `dora`, `all`) proyectando `props` OSCAL `1.1.3`, `traceability-matrix.{json,csv}`, reportes bilingües y enlace OpenVEX `v0.2.0` -> `EU-CRA`/`ISO 27001 A.8.8` (`59/59` Pytest `98.34%`, `7/7` BATS `100%` kcov, `mutmut` `87.44%` MSI, `qa-lab` `0.11s`, `.deb v1.1.0`).

@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+- **Mandatory Manual Launchpad.net Debian/Ubuntu Packaging Policy (`AGENTS.md`, `ROADMAP.{md,es.md}`, `README.{md,es.md}`):** Permanently discarded self-hosted APT (`apt.tecnoconsultores.net`), `.deb` GitHub Actions (`QA-GIT-GATE-01`), and AI-built `.deb` packages across all `10` `qa-11x` repositories; Debian-targeted repositories deliver strictly verified clean payloads plus explicit target-path/octal-permission/dependency manifests for manual packaging by the operator on **Launchpad.net**.
+
 ### Added
 - **Wave 4 (`v1.1.0`) Offline Steps `14–16` Delivered & Certified Locally (`3/4` Wave 4 steps complete; `Step 13` live benchmark awaiting operator runner/model sign-off; `SPEC-ECOSYSTEM-WAVE4-V110`):**
   - **Step 16 (`4.4`) — `qa-11x-compliance-bundle` (`v1.1.0`, `c002514`):** Approved `v110-multi-framework-oscal.spec.md`; added pure Python 3.15 stdlib `--frameworks` (`stig,asvs` bit-identical `v1.0.0` default; opt-in `iso27001`, `soc2`, `eu-cra`, `dora`, `all`) projecting OSCAL `1.1.3` `props`, `traceability-matrix.{json,csv}`, bilingual reports, and OpenVEX `v0.2.0` -> `EU-CRA`/`ISO 27001 A.8.8` links (`59/59` Pytest `98.34%`, `7/7` BATS `100%` kcov, `mutmut` `87.44%` MSI, `qa-lab` `0.11s`, `.deb v1.1.0`).

@@ -81,13 +81,13 @@
 
 - **Distribución Online Iniciada por el Operador (`QA-GIT-GATE-01`, Solo Manual):**
   - Todos los canales principales de la suite están **EN VIVO** (`@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0` en npmjs + Registro Oficial MCP, `sinfallas/qa-11x-hub-{api,web}:1.0.0` multi-arch en Docker Hub, `qa-11x-website` `v1.3.0` en Cloudflare Pages y `10/10` tags SemVer en GitHub).
+  - **Empaquetado Debian/Ubuntu Manual (Solo PPA en `Launchpad.net`):** El operador construye y publica manualmente todos los paquetes `.deb` en su PPA de **Launchpad.net** (`0` GitHub Actions para `.deb`, `0` `.deb` construidos por agentes IA, `0` repositorio APT propio — `apt.tecnoconsultores.net` descartado definitivamente). Los repositorios destinados a Debian (`qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, etc.) entregan únicamente **payloads limpios verificados** (pasando `ShellCheck`/`BATS`/`Pytest`) y un **manifiesto claro de empaquetado** (archivos, rutas destino exactas `/usr/bin/...` y `/usr/share/...`, permisos octales `0755`/`0644` y `Depends`/`Recommends`/`Conflicts`).
   - `qa-11x-fleet-sync`: ejecutar rotación viva multi-repo (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) cuando se reconstruyan imágenes base.
 - **Espejo en GitLab para CI Components:** Mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
 - **Workspace Multi-Root en el IDE:** Añadir `<workspace-root>/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.
 - **Mejoras Opcionales Pospuestas (Post-`v1.0.0`, Opt-In):**
   - Perfil de organización `tecno-consultores/.github` (`profile/README.md`) apuntando a `qa-11x-website` y `qa-11x-ecosystem`.
-  - Paquete `.deb` opcional solo para el cliente `qa-11x-hub-ingest` (`Architecture: all`) envolviendo `scripts/hub-ingest.sh` + `hub_ingest_client.py` (mientras el servidor Hub se distribuye por Docker Hub).
-  - Repositorio APT firmado con GPG (`apt.tecnoconsultores.net`) una vez publicados los paquetes `.deb` de `qa-11x-compliance-bundle` (`1.0.0`) y `qa-11x-fleet-sync` (`1.0.0`).
+  - Payload verificado + manifiesto Launchpad.net opcional solo para el cliente `qa-11x-hub-ingest` (`scripts/hub-ingest.sh` + `hub_ingest_client.py`, mientras el servidor Hub se distribuye por Docker Hub).
   - Utilidades opcionales locales `docker-qa/` en `qa-11x-fleet-sync` (`audit-sources`, `--include-matrix`, `--offline-trivy-db`, `--report-md`) y script opcional solo lectura `scripts/ecosystem-status.py` (Docker offline).
 
 ---
@@ -95,5 +95,5 @@
 ## 🚫 Fuera de Alcance / Decisiones de No-Hacer
 
 - **Sin Código de Producto ni Checklists Duplicados en `qa-11x-ecosystem`:** Las tareas granulares viven en el `ROADMAP.{md,es.md}` propio de cada repositorio; los tutoriales y guías de instalación de usuario final viven en `qa-11x-website`.
-- **Sin Instalador Remoto Global `curl | bash`:** Contradice la seguridad de cadena de suministro de QA-11X; la distribución usa canales nativos verificados (`npmjs` + MCP Registry, Docker Hub multi-arch, plantillas Git SHA-40 y paquetes `.deb` `Architecture: all` + `SHA256SUMS`).
-- **Sin CI de Despliegue/Publicación Automática (`QA-GIT-GATE-01`), Sin Nueva Imagen OCI para `ci-adapters`, Sin Empaquetado PyPI para `fleet-sync`/`compliance-bundle`, Sin `.deb` para `qa-11x-bench` y Sin Nuevas Tools MCP Más Allá de `20`.**
+- **Sin Instalador Remoto Global `curl | bash`:** Contradice la seguridad de cadena de suministro de QA-11X; la distribución usa canales nativos verificados (`npmjs` + MCP Registry, Docker Hub multi-arch, plantillas Git SHA-40 y paquetes `.deb` empaquetados manualmente por el operador en **Launchpad.net PPA** a partir de payloads/manifiestos verificados).
+- **Sin CI de Despliegue/Publicación Automática (`QA-GIT-GATE-01`), Sin GitHub Actions para `.deb`, Sin `.deb` Construidos por IA, Sin Repositorio APT Propio (`apt.tecnoconsultores.net`), Sin Nueva Imagen OCI para `ci-adapters`, Sin Empaquetado PyPI para `fleet-sync`/`compliance-bundle`, Sin `.deb` para `qa-11x-bench` y Sin Nuevas Tools MCP Más Allá de `20`.**
