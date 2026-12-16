@@ -23,8 +23,8 @@
 | :--- | :--- |
 | **Ola Activa** | *Ninguna activa* — Las `3` olas planificadas (`Ola 1`, `Ola 2`, `Ola 3`) fueron graduadas (`100%`) |
 | **Avance Global** | `12 / 12` pasos completados (`Ola 1: 4/4 ✅` · `Ola 2: 5/5 ✅` · `Ola 3: 3/3 ✅` · `11/11` contratos Congelados `v1.0.0` · `10/10` repos `tier: "enterprise"`) |
-| **Siguiente Paso Recomendado** | Distribución manual iniciada por el operador bajo `QA-GIT-GATE-01` (etiquetar/subir commits locales certificados, `npm publish` opcional, despliegue Cloudflare Pages opcional) o Backlog Post-`v1.0.0` opt-in |
-| **Artefactos Publicados en Vivo** | `@sinfallas/mcp-qa-11x@3.21.0` (npmjs + Registro MCP), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` en Docker Hub), `https://qa-11x.tecnoconsultores.net/` |
+| **Siguiente Paso Recomendado** | Aprobar con 2FA en npmjs.com los `2` paquetes en cola de *Staged Publishing* (`@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0`) y ejecutar `--registry-only` para registrar ambos en el Registro Oficial MCP |
+| **Artefactos Publicados en Vivo** | `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` rutas EN/ES + `/ecosystem/` + `/benchmarks/` EN VIVO), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` EN VIVO en Docker Hub), `@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0` (enviados a npmjs Staged Publishing) |
 
 ---
 
@@ -55,8 +55,7 @@
 ## 📌 Acciones Manuales de Liberación del Operador y Mejoras Opcionales Pospuestas
 
 - **Distribución Online Iniciada por el Operador (`QA-GIT-GATE-01`, Solo Manual):**
-  - Etiquetar y subir los commits locales certificados `v1.0.0` / `v1.3.0` / `v3.22.0` en los `10` repositorios cuando el operador lo indique.
-  - Publicar localmente `@sinfallas/mcp-qa-11x` (M44 `doctor --fleet-lock`) y `@sinfallas/qa-11x-ui@1.0.0` en npmjs + Registro Oficial MCP (`make publish-mcp`), y desplegar `qa-11x-website` vía `./scripts/deploy.sh` + purga de caché (`sinfallas/qa-11x-hub-{api,web}:1.0.0` ya se encuentran vivas multi-arch en Docker Hub).
+  - Aprobar con 2FA en npmjs.com las versiones en *Staged Publishing* (`@sinfallas/mcp-qa-11x@3.22.0` y `@sinfallas/qa-11x-ui@1.0.0`) y luego ejecutar `./scripts/publicar-mcp.sh --registry-only` en ambos repos para registrar sus `server.json` en el Registro Oficial MCP (`qa-11x-website` `v1.3.0` ya está en vivo en Cloudflare Pages y `sinfallas/qa-11x-hub-{api,web}:1.0.0` ya están en vivo multi-arch en Docker Hub).
   - `qa-11x-fleet-sync`: ejecutar rotación viva multi-repo (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) cuando se reconstruyan imágenes base.
 - **Espejo en GitLab para CI Components:** Mantener un espejo de solo lectura de `tecno-consultores/qa-11x-ci-adapters` en GitLab (p. ej. `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) para el catálogo público de GitLab CI/CD.
 - **Workspace Multi-Root en el IDE:** Añadir `<workspace-root>/qa-11x-ecosystem` como carpeta del workspace en el IDE para que toda nueva sesión IA cargue `AGENTS.md` automáticamente.

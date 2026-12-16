@@ -23,8 +23,8 @@
 | :--- | :--- |
 | **Active Wave** | *None active* — All `3` planned waves (`Wave 1`, `Wave 2`, `Wave 3`) graduated (`100%`) |
 | **Overall Progress** | `12 / 12` steps completed (`Wave 1: 4/4 ✅` · `Wave 2: 5/5 ✅` · `Wave 3: 3/3 ✅` · `11/11` contracts Frozen `v1.0.0` · `10/10` repos `tier: "enterprise"`) |
-| **Next Recommended Step** | Operator-initiated manual distribution under `QA-GIT-GATE-01` (tag/push certified local commits, optional `npm publish`, optional Cloudflare Pages deploy) or opt-in Post-`v1.0.0` Backlog |
-| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.21.0` (npmjs + MCP Registry), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` on Docker Hub), `https://qa-11x.tecnoconsultores.net/` |
+| **Next Recommended Step** | Approve the `2` staged npmjs releases (`@sinfallas/mcp-qa-11x@3.22.0` & `@sinfallas/qa-11x-ui@1.0.0`) with 2FA on npmjs.com, then run `--registry-only` to publish both to the Official MCP Registry |
+| **Live Artifacts Published** | `https://qa-11x.tecnoconsultores.net/` (`v1.3.0`, `62` EN/ES routes + `/ecosystem/` + `/benchmarks/` LIVE), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`linux/amd64,linux/arm64` LIVE on Docker Hub), `@sinfallas/mcp-qa-11x@3.22.0` & `@sinfallas/qa-11x-ui@1.0.0` (submitted to npmjs Staged Publishing) |
 
 ---
 
@@ -55,8 +55,7 @@
 ## 📌 Operator Manual Release Actions & Deferred Optional Enhancements
 
 - **Operator-Initiated Online Distribution (`QA-GIT-GATE-01`, Manual Only):**
-  - Tag and push certified `v1.0.0` / `v1.3.0` / `v3.22.0` local commits across the `10` repositories once reviewed by the operator.
-  - Publish `@sinfallas/mcp-qa-11x` (M44 `doctor --fleet-lock`) and `@sinfallas/qa-11x-ui@1.0.0` locally via `make publish-mcp` / npmjs + Official MCP Registry, and deploy `qa-11x-website` updates via `./scripts/deploy.sh` + zone cache purge (`sinfallas/qa-11x-hub-{api,web}:1.0.0` are already live multi-arch on Docker Hub).
+  - Approve staged npmjs releases (`@sinfallas/mcp-qa-11x@3.22.0` and `@sinfallas/qa-11x-ui@1.0.0`) via 2FA on npmjs.com, then run `./scripts/publicar-mcp.sh --registry-only` in both repos to register both `server.json` files in the Official MCP Registry (`qa-11x-website` `v1.3.0` is already live on Cloudflare Pages and `sinfallas/qa-11x-hub-{api,web}:1.0.0` are already live multi-arch on Docker Hub).
   - `qa-11x-fleet-sync`: run live online multi-repo digest rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos whenever base images are rebuilt.
 - **GitLab Mirror for CI Components:** Maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
