@@ -29,7 +29,7 @@
 - Wave 5 (`v1.2.0`, Steps `17–20`: `Squawk` PG17 Gate 7, `OpenGrep` `sinfallas/base-sast-opengrep`, offline `Cosign` signing, and `qa-11x-hub` trend analytics / Alembic migration) — queued strictly after Wave 4 exit gates pass.
 - Re-implementing OpenVEX `v0.2.0` (`scripts/auditar-infra.sh` and `qa-11x-compliance-bundle/_collect_vex_ci.py` already shipped in `v1.0.0`).
 - Adding any canonical MCP tool beyond `20` or modifying any constant inside `.agents/scripts/_budgets.py`.
-- Touching `/home/sinfallas/Dropbox/git/tecno-consultores/ops-11x`.
+- Touching sibling repository `../ops-11x`.
 - Automated `git push`, `npm publish`, `docker push`, or Cloudflare Pages deployment (`QA-GIT-GATE-01`).
 
 ---
