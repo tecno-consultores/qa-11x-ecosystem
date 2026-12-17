@@ -24,7 +24,7 @@
 | **Active Wave** | `Wave 4` (`Milestone 4 / v1.1.0`) — Public Benchmarks (`Step 13` live-API run pending operator runner/model sign-off; `Wave 5 / v1.2.0` `4/4` graduated) |
 | **Overall Progress** | `19 / 20` total steps completed (`Waves 1–3 v1.0.0: 12/12 ✅` · `Wave 4: 3/4 🚧` · `Wave 5 v1.2.0: 4/4 ✅ Graduated` · `11/11` v1.0.0 + `5/5` Wave 4–5 additive contracts Frozen · `10/10` repos `tier: "enterprise"` + `llms.txt <= 4 KB`) |
 | **Next Recommended Step** | Confirm frontier runner/model (`claude`, `codex`, or `--runner custom`) to execute **Step 13 (`4.1`)** live opt-in benchmark study (`--suite extended`, `N=12`, `runs=5`) and graduate `Wave 4` (`4/4`) |
-| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.22.0` & `@sinfallas/qa-11x-ui@1.0.0` (`1.1.0` certified locally), `sinfallas/qa-11x-hub-{api,web}:1.0.0` (`1.2.0` certified locally), `sinfallas/base-python-uv:3.15@sha256:b7b2fe03...` (`squawk`+`cosign`+`zizmor` LIVE), `sinfallas/base-sast-opengrep:2.2.0@sha256:25f086e7...` (`39` rules LIVE), `https://qa-11x.tecnoconsultores.net/` (`v1.3.0` LIVE; Wave 5 EN/ES mirror certified locally) |
+| **Live Artifacts Published** | `@sinfallas/mcp-qa-11x@3.23.0` & `@sinfallas/qa-11x-ui@1.1.0` (npmjs + Official MCP Registry LIVE), `sinfallas/qa-11x-hub-api:1.2.0@sha256:57ad64f6...` & `sinfallas/qa-11x-hub-web:1.2.0@sha256:785a94d9...` (Docker Hub multi-arch `amd64`/`arm64` LIVE), `sinfallas/base-python-uv:3.15@sha256:b7b2fe03...` (`squawk`+`cosign`+`zizmor` LIVE), `sinfallas/base-sast-opengrep:2.2.0@sha256:25f086e7...` (`39` rules LIVE), `https://qa-11x.tecnoconsultores.net/` (`v1.4.0` synced to `QA-11X v3.23` LIVE) |
 
 ---
 
@@ -67,7 +67,7 @@
 ## 📌 Operator Manual Release Actions & Deferred Optional Enhancements
 
 - **Operator-Initiated Online Distribution (`QA-GIT-GATE-01`, Manual Only):**
-  - All primary suite channels are **LIVE** (`@sinfallas/mcp-qa-11x@3.22.0` and `@sinfallas/qa-11x-ui@1.0.0` on npmjs + Official MCP Registry, `sinfallas/qa-11x-hub-{api,web}:1.0.0` multi-arch on Docker Hub, `qa-11x-website` `v1.3.0` on Cloudflare Pages, and `10/10` SemVer tags on GitHub).
+  - All primary suite channels are **LIVE** (`@sinfallas/mcp-qa-11x@3.23.0` and `@sinfallas/qa-11x-ui@1.1.0` on npmjs + Official MCP Registry, `sinfallas/qa-11x-hub-{api,web}:1.2.0` multi-arch on Docker Hub, `qa-11x-website` `v1.4.0` on Cloudflare Pages, and `10/10` SemVer tags on GitHub).
   - **Manual Debian/Ubuntu Packaging (`Launchpad.net` PPA Only):** The operator builds and publishes all Debian/Ubuntu `.deb` packages manually on **Launchpad.net** (`0` `.deb` GitHub Actions, `0` AI-built `.deb` artifacts, `0` self-hosted APT repo — `apt.tecnoconsultores.net` permanently discarded). Repositories targeting Debian (`qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, etc.) deliver strictly **verified clean payloads** (passing `ShellCheck`/`BATS`/`Pytest`) plus a **clear packaging manifest** (files, exact target paths `/usr/bin/...` & `/usr/share/...`, octal permissions `0755`/`0644`, and `Depends`/`Recommends`/`Conflicts`).
   - `qa-11x-fleet-sync`: run live online multi-repo digest rotation (`./scripts/fleet-sync.sh verify-contracts --group qa-11x` → `rotate --apply`) across sibling repos whenever base images are rebuilt.
 - **GitLab Mirror for CI Components:** Maintain a read-only mirror of `tecno-consultores/qa-11x-ci-adapters` on GitLab (e.g., `gitlab.com/tecno-consultores/qa-11x-ci-adapters`) for public GitLab CI/CD Catalog consumers.
