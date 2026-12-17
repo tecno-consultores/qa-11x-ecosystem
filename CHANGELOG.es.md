@@ -11,6 +11,12 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Añadido
+- **Mandato #5 — Economía Estricta de Tokens para Agentes IA (`QA-AI-TOKEN-ECON-01`, `SPEC-ECOSYSTEM-AI-TOKEN-ECONOMY` `5/5 PASS`, Certificado en los `10/10` Repositorios bajo Rule Zero y `QA-GIT-GATE-01`):**
+  - **Motor Core y MCP (`qa-testing-blueprints` `525abd8`):** Recortadas las `20/20` descripciones canónicas de tools MCP (`<= 160c`) y `~155` parámetros (`<= 80c`), reduciendo `tools/list` (`full`) en **`38.7%`** (`35,973 B -> 22,050 B <= 22,528 B`) y `core` en **`38.2%`** (`20,963 B -> 12,965 B <= 14,336 B`) con `mcp_tools_catalog_sha256` recalculado (`318` artefactos SHA-256 en `manifest.json`); dividido `llms.txt` (`22,665 B -> 3,553 B <= 4 KB`, `-84.3%`) + `llms-full.txt`; añadida `18-ai-token-economy.md` (`_budgets.py` intacto); endurecidos `formatCliJson`, `quickstart.ts` y `.agents/scripts/{_common,sarif_baseline,verify_pg_migration_safety,cosign_sidecar,select_tests_by_blast_radius}.py` con `--json` compacto libre de ANSI (`PASS <= 2 KB`, `FAIL` acotado `<= 8 KB` con `--limit`/`truncated`/`remaining`, `485/485` Pytest `99.27%`, `1061/1061` Vitest).
+  - **Los `6/6` Satélites Certificados (`compliance-bundle 2aafb83`, `fleet-sync 94cc58b`, `ci-adapters 314dd9b`, `hub bfb71ee`, `bench 56420ea`, `ui 7de9015`):** Aplicado `--json` compacto acotado libre de ANSI (`PASS <= 2 KB`, `FAIL` masivo `<= 8 KB` con `truncated: true`, opt-in `--full`) preservando intactos los esquemas en disco y el determinismo `v1.0.0`, y añadidas compuertas offline `QA-AI-TOKEN-ECON-01` en `tests/lab/` de cada satélite (`qa-11x-ui` blindado en `3,303 B <= 4,096 B`).
+  - **Lab Cross-Repo y Portal Bilingüe (`qa-11x-lab d09471f`, `qa-11x-website 8e56903`, `qa-11x-ecosystem`):** Añadidas las compuertas `m5:ai-token-economy-budgets` (`44/44` MCP) y `cli:mandate5-ai-token-economy` (`16/16` CLI) junto a `E2E-01`/`E2E-02` (`18s` offline, `9/9` Huella Cero); espejo EN/ES en `qa-11x-website` (`40/40` / `90/90` Vitest, `62` rutas SSG exactas, `318` artefactos upstream, `edge:check` PASS) y codificado `QA-AI-TOKEN-ECON-01` en `qa-11x-ecosystem/AGENTS.md` (`<= 8,192 B`).
+
 ## [1.2.0] - 2026-12-16
 
 ### Añadido

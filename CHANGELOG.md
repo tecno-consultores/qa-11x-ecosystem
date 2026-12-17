@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- **Mandate #5 — Strict AI Token Economy (`QA-AI-TOKEN-ECON-01`, `SPEC-ECOSYSTEM-AI-TOKEN-ECONOMY` `5/5 PASS`, Certified Across All `10/10` Repositories under Rule Zero & `QA-GIT-GATE-01`):**
+  - **Core Engine & MCP (`qa-testing-blueprints` `525abd8`):** Tightened all `20/20` canonical MCP tool descriptions (`<= 160c`) and `~155` parameter schemas (`<= 80c`), cutting `tools/list` (`full`) by **`38.7%`** (`35,973 B -> 22,050 B <= 22,528 B`) and `core` by **`38.2%`** (`20,963 B -> 12,965 B <= 14,336 B`) with recomputed `mcp_tools_catalog_sha256` (`318` SHA-256 artifacts in `manifest.json`); split `llms.txt` (`22,665 B -> 3,553 B <= 4 KB`, `-84.3%`) + `llms-full.txt`; added `18-ai-token-economy.md` (`_budgets.py` untouched); hardened `formatCliJson`, `quickstart.ts`, and `.agents/scripts/{_common,sarif_baseline,verify_pg_migration_safety,cosign_sidecar,select_tests_by_blast_radius}.py` with compact ANSI-free `--json` (`PASS <= 2 KB`, bounded `FAIL <= 8 KB` with `--limit`/`truncated`/`remaining`, `485/485` Pytest `99.27%`, `1061/1061` Vitest).
+  - **All `6/6` Satellites Certified (`compliance-bundle 2aafb83`, `fleet-sync 94cc58b`, `ci-adapters 314dd9b`, `hub bfb71ee`, `bench 56420ea`, `ui 7de9015`):** Enforced compact ANSI-free bounded `--json` (`PASS <= 2 KB`, massive `FAIL <= 8 KB` with `truncated: true`, `--full` opt-in) without mutating on-disk schemas or `v1.0.0` determinism, and added offline `QA-AI-TOKEN-ECON-01` verification gates to `tests/lab/` in every satellite (`qa-11x-ui` locked at `3,303 B <= 4,096 B`).
+  - **Cross-Repo Lab & Bilingual Portal (`qa-11x-lab d09471f`, `qa-11x-website 8e56903`, `qa-11x-ecosystem`):** Added `m5:ai-token-economy-budgets` (`44/44` MCP) and `cli:mandate5-ai-token-economy` (`16/16` CLI) alongside `E2E-01`/`E2E-02` (`18s` offline, `9/9` Zero-Footprint); mirrored EN/ES on `qa-11x-website` (`40/40` / `90/90` Vitest, `62` exact SSG routes, `318` upstream artifacts, `edge:check` PASS) and codified `QA-AI-TOKEN-ECON-01` in `qa-11x-ecosystem/AGENTS.md` (`<= 8,192 B`).
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
