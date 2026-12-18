@@ -11,6 +11,9 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Cambiado
+- **Sincronización de Lanzamiento Patch en Vivo (`@sinfallas/mcp-qa-11x@3.23.1`, `qa-11x-website@1.4.1`, `qa-11x-lab` `1d064ba`):** Publicado `@sinfallas/mcp-qa-11x@3.23.1` en npmjs y el Registro Oficial MCP (guardia offline CALM `UNBUNDLED_REQUIREMENT_URL`, exención `*.env.example` prefijados, indexación `kcov` de scripts Bash sin extensión y documentación `QA-DIALOG-ASYNC-CLOSE-01`), desplegado `qa-11x-website@1.4.1` en Cloudflare Pages con purga total de caché (`HTTP 200`) y smoke test `22/22` en vivo, y actualizado el snapshot de artefactos en `ROADMAP.{md,es.md}`.
+
 ### Añadido
 - **Mandato #5 — Economía Estricta de Tokens para Agentes IA (`QA-AI-TOKEN-ECON-01`, `SPEC-ECOSYSTEM-AI-TOKEN-ECONOMY` `5/5 PASS`, Certificado en los `10/10` Repositorios bajo Rule Zero y `QA-GIT-GATE-01`):**
   - **Motor Core y MCP (`qa-testing-blueprints` `525abd8`):** Recortadas las `20/20` descripciones canónicas de tools MCP (`<= 160c`) y `~155` parámetros (`<= 80c`), reduciendo `tools/list` (`full`) en **`38.7%`** (`35,973 B -> 22,050 B <= 22,528 B`) y `core` en **`38.2%`** (`20,963 B -> 12,965 B <= 14,336 B`) con `mcp_tools_catalog_sha256` recalculado (`318` artefactos SHA-256 en `manifest.json`); dividido `llms.txt` (`22,665 B -> 3,553 B <= 4 KB`, `-84.3%`) + `llms-full.txt`; añadida `18-ai-token-economy.md` (`_budgets.py` intacto); endurecidos `formatCliJson`, `quickstart.ts` y `.agents/scripts/{_common,sarif_baseline,verify_pg_migration_safety,cosign_sidecar,select_tests_by_blast_radius}.py` con `--json` compacto libre de ANSI (`PASS <= 2 KB`, `FAIL` acotado `<= 8 KB` con `--limit`/`truncated`/`remaining`, `485/485` Pytest `99.27%`, `1061/1061` Vitest).

@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+- **Live Patch Release Sync (`@sinfallas/mcp-qa-11x@3.23.1`, `qa-11x-website@1.4.1`, `qa-11x-lab` `1d064ba`):** Published `@sinfallas/mcp-qa-11x@3.23.1` to npmjs and the Official MCP Registry (`UNBUNDLED_REQUIREMENT_URL` offline CALM guard, prefixed `*.env.example` exemption, extensionless Bash `kcov` indexing, `QA-DIALOG-ASYNC-CLOSE-01` docs), deployed `qa-11x-website@1.4.1` to Cloudflare Pages with full zone cache purge (`HTTP 200`) and `22/22` live smoke checks, and synced `ROADMAP.{md,es.md}` live artifact snapshots.
+
 ### Added
 - **Mandate #5 — Strict AI Token Economy (`QA-AI-TOKEN-ECON-01`, `SPEC-ECOSYSTEM-AI-TOKEN-ECONOMY` `5/5 PASS`, Certified Across All `10/10` Repositories under Rule Zero & `QA-GIT-GATE-01`):**
   - **Core Engine & MCP (`qa-testing-blueprints` `525abd8`):** Tightened all `20/20` canonical MCP tool descriptions (`<= 160c`) and `~155` parameter schemas (`<= 80c`), cutting `tools/list` (`full`) by **`38.7%`** (`35,973 B -> 22,050 B <= 22,528 B`) and `core` by **`38.2%`** (`20,963 B -> 12,965 B <= 14,336 B`) with recomputed `mcp_tools_catalog_sha256` (`318` SHA-256 artifacts in `manifest.json`); split `llms.txt` (`22,665 B -> 3,553 B <= 4 KB`, `-84.3%`) + `llms-full.txt`; added `18-ai-token-economy.md` (`_budgets.py` untouched); hardened `formatCliJson`, `quickstart.ts`, and `.agents/scripts/{_common,sarif_baseline,verify_pg_migration_safety,cosign_sidecar,select_tests_by_blast_radius}.py` with compact ANSI-free `--json` (`PASS <= 2 KB`, bounded `FAIL <= 8 KB` with `--limit`/`truncated`/`remaining`, `485/485` Pytest `99.27%`, `1061/1061` Vitest).
