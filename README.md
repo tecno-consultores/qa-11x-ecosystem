@@ -11,7 +11,7 @@
 
 **Global coordination control plane, acyclic wave roadmap, shared contracts registry, cross-repo EARS specs index, and suite-level changelog for all `10` repositories of the QA-11X DevSecOps ecosystem.**
 
-> **Looking for end-user documentation and installation guides?** Visit the official unified suite portal at **[`qa-11x.tecnoconsultores.net`](https://qa-11x.tecnoconsultores.net/)** (`tecno-consultores/qa-11x-website`). This repository is the **governance & execution control plane** for maintainers and AI coding agents — it contains zero application code and never duplicates per-repository task checklists.
+> **Looking for end-user documentation and installation guides?** Visit the **Unified 11X Technical Docs** at **[`docs-11x.tecnoconsultores.net`](https://docs-11x.tecnoconsultores.net/qa-11x/repos/qa-11x-ecosystem/)** (`tecno-consultores/docs-11x`) and the QA-11X Product Portal at **[`qa-11x.tecnoconsultores.net`](https://qa-11x.tecnoconsultores.net/)** (`tecno-consultores/qa-11x-website`). This repository is the **governance & execution control plane** for maintainers and AI coding agents — it contains zero application code and never duplicates per-repository task checklists.
 
 ---
 

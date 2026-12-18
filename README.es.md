@@ -11,7 +11,7 @@
 
 **Plano de control global de coordinación, hoja de ruta acíclica por olas, registro de contratos compartidos, índice de especificaciones EARS cross-repo y changelog global de suite para los `10` repositorios del ecosistema QA-11X.**
 
-> **¿Buscas documentación para usuarios finales y guías de instalación?** Visita el portal oficial unificado de la suite en **[`qa-11x.tecnoconsultores.net`](https://qa-11x.tecnoconsultores.net/)** (`tecno-consultores/qa-11x-website`). Este repositorio es el **plano de control de gobernanza y ejecución** para mantenedores y agentes IA — contiene cero código de aplicación y nunca duplica los checklists internos de cada repositorio.
+> **¿Buscas documentación técnica y guías de instalación?** Visita el **Portal Unificado de Documentación 11X** en **[`docs-11x.tecnoconsultores.net/es/`](https://docs-11x.tecnoconsultores.net/es/qa-11x/repos/qa-11x-ecosystem/)** (`tecno-consultores/docs-11x`) y el Portal de Producto QA-11X en **[`qa-11x.tecnoconsultores.net/es/`](https://qa-11x.tecnoconsultores.net/es/)** (`tecno-consultores/qa-11x-website`). Este repositorio es el **plano de control de gobernanza y ejecución** para mantenedores y agentes IA — contiene cero código de aplicación y nunca duplica los checklists internos de cada repositorio.
 
 ---
 

@@ -11,6 +11,12 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Añadido
+- **Portal Unificado de Documentación de la Familia 11X (`tecno-consultores/docs-11x` EN VIVO en `https://docs-11x.tecnoconsultores.net/`) y Simplificación `ADR-002` de `qa-11x-website`:**
+  - Publicado el portal bilingüe Zensical EN (`/`) + ES (`/es/`) que centraliza los `10` repositorios de QA-11X, `Ops-11X`, contratos congelados `QA↔Ops`, `20+8` tools MCP y `13` skills (`llms.txt` + `llms-full.txt`).
+  - Simplificado `qa-11x-website` bajo `ADR-002` (`SPEC-WEBSITE-M5-ADR002-DOCS11X-HANDOFF`) de `64` rutas mixtas a `10` rutas canónicas de producto (`/` · `/ecosystem/` · `/benchmarks/` · `/updates/` · `/faq/` + espejos `/es/`) con `5` enlaces de cabecera (`Documentación ↗`) y redirecciones HTTP `301` por lista blanca en `_worker.js`, `public/_redirects` y Nginx para las `56` rutas técnicas retiradas (`404` estricto en slugs desconocidos).
+  - Añadidos enlaces canónicos bilingües hacia `docs-11x.tecnoconsultores.net` en `README.{md,es.md}` de los `10` repositorios QA-11X y el ecosistema hermano `ops-11x`.
+
 ## [1.2.1] - 2026-12-18
 
 ### Añadido

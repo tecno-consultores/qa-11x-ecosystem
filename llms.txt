@@ -19,7 +19,8 @@
 7. `qa-11x-hub` — Self-hosted PG17 RLS + WORM + KeyDB + Vue 3 governance portal
 8. `qa-11x-ui` — Strictly read-only `SEP-1865` MCP App (`1` model tool, `< 2 MiB`)
 9. `qa-11x-bench` — `$0` offline statistical benchmark validator & leaderboard builder
-10. `qa-11x-website` — Unified EN/ES Vue 3 SSG portal (`62` routes, `7` header links, `ADR-001`)
+10. `qa-11x-website` — EN/ES Vue 3 SSG product portal (`10` routes, `5` header links, `ADR-002` + `301` handoff to `docs-11x.tecnoconsultores.net`)
+- Cross-Ecosystem Technical Docs (`QA-11X` + `Ops-11X`): `tecno-consultores/docs-11x` (`https://docs-11x.tecnoconsultores.net/` · `https://docs-11x.tecnoconsultores.net/llms.txt`)
 
 ## Offline Validation Command (Rule Zero Docker)
 ```bash
