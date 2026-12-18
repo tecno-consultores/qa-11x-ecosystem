@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)
+# Read-only control-plane governance CI (QA-GIT-GATE-01: zero deploy, zero push, zero write-back).
+
+name: QA-11X Ecosystem Read-Only Governance CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-control-plane:
+    name: Control Plane Bilingual Parity, Roadmap & Token Budgets (Rule Zero)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Validate governance invariants in ephemeral non-root Docker (Rule Zero)
+        run: |
+          docker run --rm --restart=no --network none \
+            --cap-drop=ALL --security-opt=no-new-privileges:true \
+            -u "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "${PWD}:/repo:ro" -w /repo \
+            sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7 \
+            python3 - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path("/repo")
+
+          def no_dups(pairs):
+              out = {}
+              for k, v in pairs:
+                  if k in out:
+                      raise ValueError(f"Duplicate JSON key: {k}")
+                  out[k] = v
+              return out
+
+          cfg = json.loads((root / ".qa-11x.json").read_text(encoding="utf-8"), object_pairs_hook=no_dups)
+          assert cfg.get("schemaVersion") == 3
+          assert cfg.get("tier") == "enterprise"
+          assert cfg.get("roadmapPolicy") == "living"
+          assert cfg.get("governanceDocs", {}).get("architecture/calm.json") == "declined"
+
+          agents_bytes = (root / "AGENTS.md").stat().st_size
+          llms_bytes = (root / "llms.txt").stat().st_size
+          assert agents_bytes <= 8192, f"AGENTS.md exceeds 8192 B ({agents_bytes} B)"
+          assert llms_bytes <= 4096, f"llms.txt exceeds 4096 B ({llms_bytes} B)"
+
+          for base in ("README", "ROADMAP", "CONTRACTS", "CHANGELOG", "TESTING", "SECURITY", "CONTRIBUTING", "CODE_OF_CONDUCT"):
+              assert (root / f"{base}.md").is_file(), f"Missing {base}.md"
+              assert (root / f"{base}.es.md").is_file(), f"Missing {base}.es.md"
+
+          for rm in ("ROADMAP.md", "ROADMAP.es.md"):
+              text = (root / rm).read_text(encoding="utf-8")
+              assert not re.search(r"^##\s+✅", text, re.M), f"Completed milestone (## ✅) must graduate out of living {rm}"
+              assert not re.search(r"\|\s*100%\s*\|", text), f"100% completed wave must graduate out of living {rm}"
+
+          print(f"OK: qa-11x-ecosystem control plane verified (AGENTS={agents_bytes}B, llms={llms_bytes}B, 8/8 bilingual pairs)")
+          PY

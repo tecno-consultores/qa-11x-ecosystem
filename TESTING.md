@@ -10,7 +10,7 @@
 Because `qa-11x-ecosystem` is a pure governance Control Plane (`DOCS_ONLY`), verification focuses on **Pattern A living roadmap integrity, bilingual EN↔ES parity, and cross-repo contract consistency** inside pinned non-root ephemeral Docker (`--rm --restart=no --network none --cap-drop=ALL`, `QA_MAX_CONCURRENT_CONTAINERS=1`):
 
 ```bash
-PY_IMG="sinfallas/base-python-uv:3.15@sha256:af07117bff4fe45e86f38e474ad16b45c8fd7e20b07952d1ec6d9d8a85b78653"
+PY_IMG="sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7"
 docker run --rm --restart=no --network none --cap-drop=ALL --security-opt=no-new-privileges:true \
   -u "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$(pwd)/..:/ws:ro" "$PY_IMG" \

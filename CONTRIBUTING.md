@@ -26,7 +26,7 @@ Thank you for contributing to the **QA-11X Ecosystem Control Plane** (`tecno-con
 Before opening a Pull Request or finalizing a local commit, run the pinned offline non-root Docker validation documented in [TESTING.md](TESTING.md) (`--rm --restart=no --network none --cap-drop=ALL`, `QA_MAX_CONCURRENT_CONTAINERS=1`):
 
 ```bash
-PY_IMG="sinfallas/base-python-uv:3.15@sha256:af07117bff4fe45e86f38e474ad16b45c8fd7e20b07952d1ec6d9d8a85b78653"
+PY_IMG="sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7"
 docker run --rm --restart=no --network none --cap-drop=ALL --security-opt=no-new-privileges:true \
   -u "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$(pwd)/..:/ws:ro" "$PY_IMG" \
