@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- **Official Launchpad.net PPA (`ppa:sinfallas/stuff`) LIVE & Portal Metadata Sync:**
+  - Verified live signed `.deb` packages (`Architecture: all`) for Ubuntu 24.04 LTS (`noble`) and Ubuntu 26.04 LTS (`resolute`) at `https://launchpad.net/~sinfallas/+archive/ubuntu/stuff`: `qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, `ops-11x-target-host`, and `ops-11x-runner-host` (keeping GPG signing and uploads strictly operator-manual under `QA-GIT-GATE-01`).
+  - Synchronized live PPA install commands and `ubuntu-26.04` payload targets across `qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, `qa-11x-website` (`2.0.0`), `docs-11x` (`v1.0.0`), and `qa-11x-ecosystem` `ROADMAP.{md,es.md}`.
 - **Unified Family Documentation Portal (`tecno-consultores/docs-11x` LIVE at `https://docs-11x.tecnoconsultores.net/`) & `qa-11x-website` `ADR-002` Simplification:**
   - Launched bilingual EN (`/`) + ES (`/es/`) Zensical documentation portal covering all `10` QA-11X repositories, `Ops-11X`, frozen `QA↔Ops` contracts, `20+8` MCP tools, and `13` skills (`llms.txt` + `llms-full.txt`).
   - Simplified `qa-11x-website` under `ADR-002` (`SPEC-WEBSITE-M5-ADR002-DOCS11X-HANDOFF`) from `64` mixed routes to `10` canonical product routes (`/` · `/ecosystem/` · `/benchmarks/` · `/updates/` · `/faq/` + `/es/` mirrors) with `5` desktop header links (`Docs ↗`) and allowlisted HTTP `301` redirects across `_worker.js`, `public/_redirects`, and Nginx for all `56` retired technical paths (strict `404` on unknown slugs).
