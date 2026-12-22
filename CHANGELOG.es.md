@@ -11,9 +11,11 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-22
+
 ### Pruebas del Plano de Control y Congelación `QA-LAB-11X-STD` (Remediación Auditoría 2026-12-22)
 - **Pruebas Rule Zero y Gobernanza (`CON-06`):** Añadidos `Makefile`, `docker-compose.qa.yml`, `lefthook.yml`, `tests/test_control_plane.unit.py` (integrado en `.github/workflows/ci.yml`) y endurecido `.gitignore`.
-- **Contrato Híbrido de Laboratorios (`QA-LAB-11X-STD`):** Registrado `QA-LAB-11X-STD` (`schema_version: "1.0.0"`, `43` escenarios en los `9` repos) como extensión aditiva en `CONTRACTS.{md,es.md}` y añadido laboratorio offline de 4 escenarios (`tests/lab/run-lab.py --json`).
+- **Contrato Híbrido de Laboratorios (`QA-LAB-11X-STD`):** Registrado `QA-LAB-11X-STD` (`schema_version: "1.0.0"`, `44` escenarios en los `9` repos) como extensión aditiva en `CONTRACTS.{md,es.md}` y añadido laboratorio offline de 4 escenarios (`tests/lab/run-lab.py --json`).
 
 ### Añadido
 - **PPA Oficial en Launchpad.net (`ppa:sinfallas/stuff`) EN VIVO y Sincronización de Portales:**
