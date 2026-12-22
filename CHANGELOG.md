@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Control-Plane Testing & `QA-LAB-11X-STD` Contract Freeze (2026-12-22 Audit Remediation)
+- **Rule Zero Testing & Governance (`CON-06`):** Added `Makefile`, `docker-compose.qa.yml`, `lefthook.yml`, `tests/test_control_plane.unit.py` (wired into `.github/workflows/ci.yml`), and hardened `.gitignore`.
+- **Hybrid Laboratory Contract (`QA-LAB-11X-STD`):** Registered `QA-LAB-11X-STD` (`schema_version: "1.0.0"`, `43` scenarios across all `9` repos) as an additive extension in `CONTRACTS.{md,es.md}` and added 4-scenario control-plane offline lab (`tests/lab/run-lab.py --json`).
+
 ### Added
 - **Official Launchpad.net PPA (`ppa:sinfallas/stuff`) LIVE & Portal Metadata Sync:**
   - Verified live signed `.deb` packages (`Architecture: all`) for Ubuntu 24.04 LTS (`noble`) and Ubuntu 26.04 LTS (`resolute`) at `https://launchpad.net/~sinfallas/+archive/ubuntu/stuff`: `qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, `ops-11x-target-host`, and `ops-11x-runner-host` (keeping GPG signing and uploads strictly operator-manual under `QA-GIT-GATE-01`).

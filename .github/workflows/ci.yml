@@ -70,3 +70,12 @@ jobs:
 
           print(f"OK: qa-11x-ecosystem control plane verified (AGENTS={agents_bytes}B, llms={llms_bytes}B, 8/8 bilingual pairs)")
           PY
+
+      - name: Run control-plane unit test suite in ephemeral non-root Docker (Rule Zero)
+        run: |
+          docker run --rm --restart=no --network none \
+            --cap-drop=ALL --security-opt=no-new-privileges:true \
+            -u "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+            -v "${PWD}:/repo:ro" -w /repo \
+            sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7 \
+            pytest -q --import-mode=importlib -o cache_dir=/tmp/.pytest_cache tests/test_control_plane.unit.py

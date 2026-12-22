@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)
+"""Control-plane unit tests for qa-11x-ecosystem (CON-06, SEC-17, QA-JSON-DUP-01)."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+_BILINGUAL_DOCS: tuple[str, ...] = (
+    "README",
+    "ROADMAP",
+    "CONTRACTS",
+    "CHANGELOG",
+    "TESTING",
+    "SECURITY",
+    "CONTRIBUTING",
+    "CODE_OF_CONDUCT",
+)
+
+_CANONICAL_GITIGNORE_ENTRIES: tuple[str, ...] = (
+    ".agents/ACTIVE_TASK.md",
+    ".agents/.qa-evidence.json",
+    ".agents/.qa-11x-version",
+    ".agents/.cache/",
+    ".agents/backups/",
+    ".agents/proposals/",
+    ".agents/artifacts/",
+    ".agents/tmp/",
+    ".agents/mcp_config.json",
+    "graphify-out/",
+    "*.11x-backup",
+    "*.11x-incoming",
+    ".agents/**/*.bak",
+    ".env",
+)
+
+_BIDI_OR_TAG_RE = re.compile(r"[\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]")
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, val in pairs:
+        if key in out:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        out[key] = val
+    return out
+
+
+def load_strict_json(path: Path) -> Any:
+    """Parse JSON file failing closed on duplicate object keys."""
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_keys)
+
+
+def test_qa11x_config_v3_enterprise_contract() -> None:
+    """Verify .qa-11x.json schema v3, enterprise tier, living roadmap, and declined CALM."""
+    cfg = load_strict_json(REPO_ROOT / ".qa-11x.json")
+    assert isinstance(cfg, dict)
+    assert cfg.get("schemaVersion") == 3
+    assert cfg.get("tier") == "enterprise"
+    assert cfg.get("roadmapPolicy") == "living"
+    assert cfg.get("ruleZeroEphemeralDocker") is True
+    gov = cfg.get("governanceDocs", {})
+    assert isinstance(gov, dict)
+    assert gov.get("architecture/calm.json") == "declined"
+
+
+def test_ai_token_budgets_agents_and_llms() -> None:
+    """Verify AGENTS.md (<=8192 B) and llms.txt (<=4096 B) cognitive budgets."""
+    agents_bytes = (REPO_ROOT / "AGENTS.md").stat().st_size
+    llms_bytes = (REPO_ROOT / "llms.txt").stat().st_size
+    assert 0 < agents_bytes <= 8192
+    assert 0 < llms_bytes <= 4096
+
+
+def test_bilingual_parity_and_living_roadmap_invariants() -> None:
+    """Verify 8/8 EN/ES documentation pairs and zero graduated milestones in living ROADMAPs."""
+    for base in _BILINGUAL_DOCS:
+        assert (REPO_ROOT / f"{base}.md").is_file(), f"Missing {base}.md"
+        assert (REPO_ROOT / f"{base}.es.md").is_file(), f"Missing {base}.es.md"
+
+    for roadmap_name in ("ROADMAP.md", "ROADMAP.es.md"):
+        text = (REPO_ROOT / roadmap_name).read_text(encoding="utf-8")
+        assert not re.search(r"^##\s+✅", text, re.MULTILINE), (
+            f"Completed milestone (## ✅) must graduate out of living {roadmap_name}"
+        )
+        assert not re.search(r"\|\s*100%\s*\|", text), (
+            f"100% completed wave must graduate out of living {roadmap_name}"
+        )
+
+
+def test_contracts_catalog_and_sec17_unicode_hygiene() -> None:
+    """Verify core ecosystem contracts are documented and zero SEC-17 bidi/tag chars exist."""
+    for contract_doc in ("CONTRACTS.md", "CONTRACTS.es.md"):
+        content = (REPO_ROOT / contract_doc).read_text(encoding="utf-8")
+        for marker in ("qa-11x-hub", "qa-11x-ui", "qa-11x-bench", "qa-11x-fleet-sync"):
+            assert marker in content, f"{marker} missing from {contract_doc}"
+
+    for md_or_json in (*REPO_ROOT.glob("*.md"), *REPO_ROOT.glob("*.json")):
+        raw = md_or_json.read_text(encoding="utf-8")
+        assert not _BIDI_OR_TAG_RE.search(raw), f"SEC-17 forbidden char in {md_or_json.name}"
+
+
+def test_canonical_gitignore_and_docker_qa_compose_hygiene() -> None:
+    """Verify .gitignore includes all canonical 11X entries and docker-compose.qa.yml is pinned."""
+    gi_lines = {
+        ln.strip()
+        for ln in (REPO_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    }
+    for required in _CANONICAL_GITIGNORE_ENTRIES:
+        assert required in gi_lines, f"Missing canonical .gitignore entry: {required}"
+
+    compose_text = (REPO_ROOT / "docker-compose.qa.yml").read_text(encoding="utf-8")
+    assert "@sha256:" in compose_text
+    assert "network_mode: none" in compose_text
+    assert "read_only: true" in compose_text
+    assert "no-new-privileges:true" in compose_text
