@@ -5,7 +5,7 @@
 
 > 🌐 **Language:** **English (Canonical)** · [🇪🇸 Leer en Español](ROADMAP.es.md)
 
-**Scope:** Global 24-step coordination queue across all `10` repositories of the QA-11X suite + sister interoperability with `ops-11x` (`Waves 1–3` / `12` steps delivered in `v1.0.0`; `Wave 4` / `3/4` offline steps certified in `v1.1.0`; `Wave 5` / `4/4` steps graduated in `v1.2.0`; `Wave 5.5` / `4/4` stabilization steps graduated in `v1.2.1` + `ops-11x v1.0.1`; `v1.2.2–v1.2.3` Audit Remediation, `QA-LAB-11X-STD`, live `qa-11x 3.24.2`, `qa-11x-ui 1.2.0` & `qa-11x-hub 1.2.2` Docker Hub sync)  
+**Scope:** Global 24-step coordination queue across all `10` repositories of the QA-11X suite + sister interoperability with `ops-11x` (`Waves 1–3` / `12` steps delivered in `v1.0.0`; `Wave 4` / `3/4` offline steps certified in `v1.1.0`; `Wave 5` / `4/4` steps graduated in `v1.2.0`; `Wave 5.5` / `4/4` stabilization steps graduated in `v1.2.1` + `ops-11x v1.0.1`; `v1.2.2–v1.3.0` Audit Remediation, `QA-LAB-11X-STD`, Post-Wave-6 Backlog Wave & `scripts/ecosystem-status.py`)  
 **Active Wave:** `Wave 4` (`Milestone 4 / v1.1.0`, `3/4` offline steps PASS; Step `13` deferred awaiting live runner/model confirmation)  
 **Next Step in Queue:** **Step 13 (`4.1`) — First Public Agentic Benchmark Study (`qa-11x-lab` → `qa-11x-bench` → `qa-11x-website`)** *(opt-in live `N=12, runs=5` frontier benchmark; pending operator runner/model sign-off)*  
 **Contracts Registry:** [CONTRACTS.md](CONTRACTS.md) · **Suite History:** [CHANGELOG.md](CHANGELOG.md) · **Cross-Repo Specs:** [docs/specs/ecosystem/README.md](docs/specs/ecosystem/README.md)
@@ -13,7 +13,7 @@
 > **LIVING ROADMAP POLICY (Pattern A — Standard QA-11X):**
 > 1. This file tracks **only active (`🚧 In Progress`) and planned (`⏳ Pending`) ecosystem waves**. Granular implementation tasks remain inside each repository's own `ROADMAP.{md,es.md}`.
 > 2. Once a wave reaches `100%`, summarize the suite-level release in [CHANGELOG.md](CHANGELOG.md) (and `CHANGELOG.es.md`) and graduate it out of `ROADMAP.{md,es.md}`.
-> 3. **Delivered History (`v0.1.0` baseline + `Waves 1–3` Steps 1–12 / Suite `v1.0.0` + `Wave 5` Steps 17–20 / Suite `v1.2.0` + `Wave 5.5` Steps 21–24 / Suite `v1.2.1` + `ops-11x v1.0.1` + `v1.2.2–v1.2.3` Audit Hardening, `QA-LAB-11X-STD`, `qa-11x 3.24.2`, `qa-11x-ui 1.2.0` & `qa-11x-hub 1.2.2`):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
+> 3. **Delivered History (`v0.1.0` baseline + `Waves 1–3` Steps 1–12 / Suite `v1.0.0` + `Wave 5` Steps 17–20 / Suite `v1.2.0` + `Wave 5.5` Steps 21–24 / Suite `v1.2.1` + `ops-11x v1.0.1` + `v1.2.2–v1.3.0` Audit Hardening, `QA-LAB-11X-STD`, Backlog Wave & `ecosystem-status.py`):** Permanently preserved in [CHANGELOG.md](CHANGELOG.md) and each sibling repository's `CHANGELOG.md`.
 
 ---
 
@@ -24,7 +24,7 @@
 | **Active Wave** | `Wave 4` (`Milestone 4 / v1.1.0`) — `3/4` offline steps certified locally; **only `Step 13` live benchmark remains pending operator runner/model sign-off**. `Wave 5.5` (`v1.2.1` + `ops-11x v1.0.1`, all `23/23` consensus blocks) is **`100%` Certified & Graduated** to [CHANGELOG.md](CHANGELOG.md). |
 | **Overall Progress** | `23 / 24` total steps completed (`Waves 1–3 v1.0.0: 12/12 ✅` · `Wave 4: 3/4 🚧` · `Wave 5 v1.2.0: 4/4 ✅ Graduated` · `Wave 5.5 v1.2.1 + ops-11x v1.0.1: 4/4 ✅ Graduated` · `11/11` v1.0.0 + `5/5` Wave 4–5 + `ops-11x` contracts Frozen · `10/10` consumer repos Pure Thin-Repo + `tier: "enterprise"` + `llms.txt <= 4 KB`) |
 | **Next Recommended Step** | Execute **Step 13 (`4.1`)** opt-in live A/B benchmark study (`--suite extended`, `N=12`, `runs=5`) once the operator selects the target frontier harness/model. |
-| **Live Artifacts & Git Release Tags** | **Live Registries:** `@sinfallas/mcp-qa-11x@3.24.2` & `@sinfallas/qa-11x-ui@1.2.0` (npmjs + Official MCP Registry LIVE), `sinfallas/qa-11x-hub-api:1.2.2@sha256:9d521aa1...` & `sinfallas/qa-11x-hub-web:1.2.2@sha256:6cd349fa...` (Docker Hub multi-arch `amd64`/`arm64` LIVE), `sinfallas/base-python-uv:3.15@sha256:b7b2fe03...` (`squawk`+`cosign`+`zizmor` LIVE), `sinfallas/base-sast-opengrep:2.2.0@sha256:25f086e7...` (`39` rules LIVE), Ubuntu Launchpad PPA [`ppa:sinfallas/stuff`](https://launchpad.net/~sinfallas/+archive/ubuntu/stuff) (`qa-11x-compliance-bundle`, `qa-11x-fleet-sync`, `ops-11x-target-host`, `ops-11x-runner-host` for Ubuntu `24.04` `noble` & `26.04` `resolute` LIVE), `https://qa-11x.tecnoconsultores.net/` (`2.0.0`, `ADR-002` `10` product routes + `56` `301` redirects + `/updates/` RSS 2.0 & JSON Feed 1.1 LIVE), `https://docs-11x.tecnoconsultores.net/` (`v1.0.1`, unified EN/ES technical docs portal LIVE). **Latest Git Tags (`origin`):** `qa-11x` `3.24.2`, `qa-11x-ui` `v1.2.0`, `qa-11x-hub` `v1.2.2`, `qa-11x-compliance-bundle` `v1.2.3`, `qa-11x-fleet-sync` `v1.1.3`, `qa-11x-ci-adapters` `v1.1.3`, `qa-11x-bench` `v1.0.3`, `qa-11x-lab` `1.3.3`, `qa-11x-ecosystem` `v1.2.3`. |
+| **Live Artifacts & Git Release Tags** | **Live Registries:** `@sinfallas/mcp-qa-11x@3.24.2` & `@sinfallas/qa-11x-ui@1.2.0` (npmjs + Official MCP Registry LIVE; `3.25.0` & `1.3.0` tagged & dry-run certified awaiting `NPM_TOKEN` publish), `sinfallas/qa-11x-hub-api:1.2.2@sha256:9d521aa1...` & `sinfallas/qa-11x-hub-web:1.2.2@sha256:6cd349fa...` (Docker Hub multi-arch `amd64`/`arm64` LIVE, unchanged in `v1.2.3`), `sinfallas/base-python-uv:3.15@sha256:b7b2fe03...` (`squawk`+`cosign`+`zizmor` LIVE), `sinfallas/base-sast-opengrep:2.2.0@sha256:25f086e7...` (`39` rules LIVE), Ubuntu Launchpad PPA [`ppa:sinfallas/stuff`](https://launchpad.net/~sinfallas/+archive/ubuntu/stuff) (`qa-11x-compliance-bundle`, `qa-11x-fleet-sync` `1.2.0-1` pushed `6ed2fb8`, `qa-11x-hub-ingest` `1.2.3-1` pushed `d97cf48`, `ops-11x-target-host`, `ops-11x-runner-host`), `https://qa-11x.tecnoconsultores.net/` (`2.0.0`), `https://docs-11x.tecnoconsultores.net/` (`v1.0.1`). **Latest Git Tags (`origin`):** `qa-11x` `3.25.0`, `qa-11x-ui` `v1.3.0`, `qa-11x-hub` `v1.2.3`, `qa-11x-compliance-bundle` `v1.2.3`, `qa-11x-fleet-sync` `v1.2.0`, `qa-11x-ci-adapters` `v1.2.0`, `qa-11x-bench` `v1.1.0`, `qa-11x-lab` `1.4.0`, `qa-11x-ecosystem` `v1.3.0`. |
 
 ---
 
@@ -74,7 +74,7 @@
 - **IDE Multi-Root Workspace:** Attach `<workspace-root>/qa-11x-ecosystem` to the IDE workspace so every fresh AI chat automatically loads `AGENTS.md`.
 - **Deferred Optional Enhancements (Post-`v1.0.0`, Opt-In):**
   - `tecno-consultores/.github` organization profile (`profile/README.md`) pointing to `qa-11x-website` and `qa-11x-ecosystem`.
-  - *(Delivered under `[Unreleased]` in `CHANGELOG.md`: verified `qa-11x-hub-ingest` Launchpad payload, `qa-11x-fleet-sync` air-gap Trivy / `audit-sources` / `--strict` / `--report-md`, and read-only offline `scripts/ecosystem-status.py`.)*
+  - *(Delivered in `v1.3.0` (`CHANGELOG.md`): verified `qa-11x-hub-ingest` Launchpad payload `1.2.3-1`, `qa-11x-fleet-sync` `v1.2.0` air-gap Trivy / `audit-sources` / `--strict` / `--report-md`, and read-only offline `scripts/ecosystem-status.py`.)*
 
 ---
 
