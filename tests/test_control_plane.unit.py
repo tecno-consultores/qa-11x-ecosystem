@@ -53,7 +53,9 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def load_strict_json(path: Path) -> Any:
     """Parse JSON file failing closed on duplicate object keys."""
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_keys)
+    return json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_keys
+    )
 
 
 def test_qa11x_config_v3_enterprise_contract() -> None:
@@ -102,7 +104,9 @@ def test_contracts_catalog_and_sec17_unicode_hygiene() -> None:
 
     for md_or_json in (*REPO_ROOT.glob("*.md"), *REPO_ROOT.glob("*.json")):
         raw = md_or_json.read_text(encoding="utf-8")
-        assert not _BIDI_OR_TAG_RE.search(raw), f"SEC-17 forbidden char in {md_or_json.name}"
+        assert not _BIDI_OR_TAG_RE.search(raw), (
+            f"SEC-17 forbidden char in {md_or_json.name}"
+        )
 
 
 def test_canonical_gitignore_and_docker_qa_compose_hygiene() -> None:

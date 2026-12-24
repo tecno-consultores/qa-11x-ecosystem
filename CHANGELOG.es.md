@@ -11,6 +11,17 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-24
+
+### Corregido
+- **Lint y Formato en CI (`tests/lab/run-lab.py`, `tests/test_control_plane.unit.py`):** Reemplazados `except Exception` (`BLE001`) y `re.M` (`FURB167`) en `tests/lab/run-lab.py` y formateado `tests/` con `ruff format` para que `make qa-lint` pase limpio (`0` hallazgos Ruff / `mypy --strict`).
+
+### Cambiado
+- **Paridad de Registros en Vivo, Publicación Multi-Arch Hub `1.2.2` y Parches Coordinados (`v1.x.3`):**
+  - Publicadas en Docker Hub las imágenes multi-arch (`linux/amd64`, `linux/arm64`) `sinfallas/qa-11x-hub-api:1.2.2@sha256:9d521aa1...` y `sinfallas/qa-11x-hub-web:1.2.2@sha256:6cd349fa...` y rotados sus digests en `qa-11x-hub`, `qa-11x-fleet-sync`, `qa-11x-lab` y `qa-testing-blueprints`.
+  - Registrada la paridad en vivo en npmjs y Registro Oficial MCP de `@sinfallas/mcp-qa-11x@3.24.2` (endurecimiento `3.24.0–3.24.2` y Regla #46 `QA-IGNORE-FORBIDDEN`) y `@sinfallas/qa-11x-ui@1.2.0` (`doctor --live` anti-SSRF y CLI segura `upgrade` sobre `_npx`), y cortados los tags parche coordinados en los `6` repositorios actualizados (`bench v1.0.3`, `ci-adapters v1.1.3`, `compliance-bundle v1.2.3`, `fleet-sync v1.1.3`, `lab 1.3.3`, `ecosystem v1.2.3`).
+  - Actualizado el estado de `SPEC-ECOSYSTEM-WAVE55-V121` a `✅ APPROVED & CERTIFIED` en `docs/specs/ecosystem/README.{md,es.md}`, alineado `CONTRACTS.{md,es.md}` (`44` escenarios `QA-LAB-11X-STD`, `45` imágenes de flota `21 qa-11x + 16 third-party + 8 ops-11x`, Hub `1.2.2`) y sincronizados el historial entregado e invariantes de `ROADMAP.{md,es.md}` en los `9/9` repositorios.
+
 ## [1.2.2] - 2026-12-22
 
 ### Pruebas del Plano de Control y Congelación `QA-LAB-11X-STD` (Remediación Auditoría 2026-12-22)
