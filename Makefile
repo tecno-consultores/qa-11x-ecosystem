@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Jesus Palencia <sinfallas@gmail.com> (Creado en Tecno Consultores)
 # Canonical Rule Zero Makefile for qa-11x-ecosystem (Control Plane Governance & Contracts).
 
-.PHONY: help qa-lint qa-unit qa-lab qa-all qa-clean clean
+.PHONY: help qa-lint qa-unit qa-lab qa-status qa-all qa-clean clean
 
 COMPOSE_FILE ?= docker-compose.qa.yml
 PROJECT_DIR ?= $(CURDIR)
@@ -15,22 +15,24 @@ help:
 	@echo "qa-11x-ecosystem — Rule Zero Ephemeral Docker Targets:"
 	@echo "  make qa-lint  - Run ruff check/format and mypy --strict on control-plane tests & lab"
 	@echo "  make qa-unit  - Run Pytest control-plane contract & bilingual parity suite"
-	@echo "  make qa-lab   - Run QA-LAB-11X-STD embedded offline laboratory (scenarios 01..04)"
-	@echo "  make qa-all   - Run qa-lint + qa-unit + qa-lab serially"
-	@echo "  make qa-clean - Purge Level-1 technical caches"
+	@echo "  make qa-lab    - Run QA-LAB-11X-STD embedded offline laboratory (scenarios 01..04)"
+	@echo "  make qa-status - Run read-only ecosystem status monitor across sibling repos (offline Docker)"
+	@echo "  make qa-all    - Run qa-lint + qa-unit + qa-lab serially"
+	@echo "  make qa-clean  - Purge Level-1 technical caches"
 
 qa-lint:
 	@echo "🔍 [qa-lint] Control-plane Python lint (ruff + mypy --strict)..."
 	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-python bash -euo pipefail -c '\
-		ruff check tests/ && \
-		ruff format --check tests/ && \
-		mypy --strict --cache-dir=/tmp/mypy-cache tests/test_control_plane.unit.py'
+		test -x scripts/ecosystem-status.py && \
+		ruff check scripts/ tests/ && \
+		ruff format --check scripts/ tests/ && \
+		mypy --strict --cache-dir=/tmp/mypy-cache scripts/ecosystem-status.py tests/'
 	@echo "✅ [qa-lint] 0 errors."
 
 qa-unit:
 	@echo "🧪 [qa-unit] Control-plane Pytest suite..."
 	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-python \
-		pytest -q --import-mode=importlib --tb=short -o cache_dir=/tmp/pytest-cache tests/test_control_plane.unit.py
+		pytest -q --import-mode=importlib --tb=short -o cache_dir=/tmp/pytest-cache tests/test_control_plane.unit.py tests/test_ecosystem_status.unit.py
 	@echo "✅ [qa-unit] Control-plane contracts verified."
 
 qa-lab:
@@ -38,6 +40,12 @@ qa-lab:
 	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-lab \
 		python3 tests/lab/run-lab.py --json
 	@echo "✅ [qa-lab] Embedded control-plane lab certified."
+
+qa-status:
+	@echo "📊 [qa-status] Read-only sibling workspace status monitor..."
+	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-status \
+		python3 scripts/ecosystem-status.py --workspace /workspace --json
+	@echo "✅ [qa-status] Workspace governance status reported."
 
 qa-all: qa-lint qa-unit qa-lab
 	@echo "✅ [qa-11x-ecosystem] All control-plane checks PASSED."

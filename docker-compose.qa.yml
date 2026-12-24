@@ -51,3 +51,26 @@ services:
     volumes:
       - .:/repo:ro
     working_dir: /repo
+
+  qa-status:
+    image: sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7
+    pull_policy: if_not_present
+    mem_limit: 512m
+    restart: "no"
+    cpus: "${QA_CPU_LIMIT:-1.0}"
+    pids_limit: 128
+    network_mode: none
+    user: "${QA_UID:-1000}:${QA_GID:-1000}"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64M,noexec,nosuid,nodev
+    environment:
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ..:/workspace:ro
+    working_dir: /workspace/qa-11x-ecosystem
