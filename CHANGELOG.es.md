@@ -11,6 +11,9 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+### Añadido
+- **Stack Unificado IaC #16 (`iac/` — Doble Motor OpenTofu 1.13 y HashiCorp Terraform 1.17):** Ampliado el catálogo núcleo de blueprints QA-11X de `15` a `16` stacks hidratables respaldados por las imágenes multi-arch no-root `sinfallas/base-opentofu:1.13` y `sinfallas/base-terraform:1.17` (`47` imágenes totales en `qa-11x-fleet-sync`: `23 qa-11x + 16 third-party + 8 ops-11x`), reglas HCL offline en `base-sast-opengrep` (`42` reglas / `11` paquetes / `12` lenguajes) y cobertura positiva/negativa ground-truth en `qa-11x-lab`, preservando estrictamente `20` herramientas MCP, `13` skills y `13` recursos.
+
 ## [1.3.0] - 2026-12-24
 
 ### Añadido

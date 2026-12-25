@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- **Unified IaC Stack #16 (`iac/` — Dual-Engine OpenTofu 1.13 & HashiCorp Terraform 1.17):** Expanded the QA-11X core blueprint catalog from `15` to `16` hydratable stacks backed by multi-arch non-root `sinfallas/base-opentofu:1.13` and `sinfallas/base-terraform:1.17` (`47` total fleet images in `qa-11x-fleet-sync`: `23 qa-11x + 16 third-party + 8 ops-11x`), offline OpenGrep HCL rules in `base-sast-opengrep` (`42` rules / `11` packs / `12` languages), and ground-truth positive/negative lab coverage in `qa-11x-lab` while preserving strictly `20` MCP tools, `13` skills, and `13` resources.
+
 ## [1.3.0] - 2026-12-24
 
 ### Added
