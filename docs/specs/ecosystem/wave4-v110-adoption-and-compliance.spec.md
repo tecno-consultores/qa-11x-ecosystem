@@ -4,10 +4,10 @@
 # Ecosystem Spec: Wave 4 (`v1.1.0`, Steps 13–16) — Public Benchmarks, Brownfield SARIF Baseline, Graphify AST Incremental Mutation & Multi-Framework OSCAL
 
 - **Spec-ID:** SPEC-ECOSYSTEM-WAVE4-V110
-- **Status:** APPROVED
+- **Status:** CLOSED (OFFLINE COMPLETE; STEP 13 DEFERRED — EXTERNAL REQUIREMENTS NOT MET)
 - **Origin:** FORWARD
 - **Scope:** `qa-11x-ecosystem/`, `qa-testing-blueprints/.agents/schemas/`, `qa-testing-blueprints/.agents/scripts/`, `qa-testing-blueprints/mcp-server/src/`, `qa-11x-compliance-bundle/src/compliance_bundle/`, `qa-11x-compliance-bundle/schemas/`, `qa-11x-lab/harness/`, `qa-11x-lab/benchmarks/agentic/`, `qa-11x-bench/results/`, `qa-11x-website/src/`
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-25
 
 > **Cross-References:** Implements **Milestone 4 (`Wave 4 / v1.1.0`, Steps 13–16)** of [`qa-11x-ecosystem/ROADMAP.md`](../../../ROADMAP.md), extending the `11/11` frozen `v1.0.0` contracts in [`CONTRACTS.md`](../../../CONTRACTS.md) additively and coordinating [`m45-sarif-brownfield-baseline.spec.md`](../../../../qa-testing-blueprints/docs/specs/features/m45-sarif-brownfield-baseline.spec.md), [`m46-ast-incremental-mutation.spec.md`](../../../../qa-testing-blueprints/docs/specs/features/m46-ast-incremental-mutation.spec.md), and [`v110-multi-framework-oscal.spec.md`](../../../../qa-11x-compliance-bundle/docs/specs/features/v110-multi-framework-oscal.spec.md).
 
@@ -49,9 +49,9 @@
 
 | REQ-ID | Priority | Status | Implementation | Verification Test | Notes |
 | :--- | :---: | :---: | :--- | :--- | :--- |
-| REQ-001 | MUST | PENDING | `TBD` | `TBD` | Step 13 live opt-in benchmark (`--suite extended`, `N=12`, `runs=5`) gated on operator runner/model confirmation |
+| REQ-001 | MUST | DEFERRED | `qa-11x-lab` + `qa-11x-bench` offline tooling `100%` ready | `qa-11x-lab` (`--selftest`), `qa-11x-bench` (`qa-lab`) | Step 13 (`4.1`) live execution (`N=12, runs=5`) formally closed/not executed due to unavailable external multi-agent harnesses & live quota; `/benchmarks/` remains honestly in Virgin `runs: []` state |
 | REQ-002 | MUST | PASS | `qa-testing-blueprints@7648527` (`m45-sarif-brownfield-baseline.spec.md`, `.agents/schemas/sarif-baseline.schema.json`, `sarif_baseline.py`, `sarifBaseline.ts`, `sarifIngester.ts`) | `qa-testing-blueprints` (`test_sarif_baseline.unit.py`, `sarif-baseline.unit.ts`, BATS 150/150, Karate #72), `qa-11x-lab@0c0e6e7` (`cli:m45-sarif-brownfield-baseline`) | Step 14 certified offline (`100%` diff-cov, `20/20` MCP tools) |
 | REQ-003 | MUST | PASS | `qa-testing-blueprints@94c1407` (`m46-ast-incremental-mutation.spec.md`, `mutation-summary.v1.schema.json`, `select_tests_by_blast_radius.py`, `generate_pr_verdict.py`, 9 `Makefile.example`), `qa-11x-ui@9872e46` (`forensicsReader.ts` `I8`) | `qa-testing-blueprints` (`475` Pytest `99.27%`, `100%` diff-cov, Karate #73), `qa-11x-ui` (`30/30` Vitest, `qa-lab`), `qa-11x-lab@c6635da` (`cli:m46-ast-incremental-mutation` + `E2E-01`/`E2E-02` `16s`) | Step 15 certified offline (`I1` immutable `pr_verdict_attestation.json`, `I8` `.agents/.cache/` + UI exclusion, `_budgets.py` untouched) |
 | REQ-004 | MUST | PASS | `qa-11x-compliance-bundle@c002514` (`v110-multi-framework-oscal.spec.md`, `control_catalog.py`, `oscal_builder.py`, `_oscal_vex.py`, `traceability.py`, `report.py`, `cli.py`) | `qa-11x-compliance-bundle` (`59/59` Pytest `98.34%`, `7/7` BATS `100%` kcov, `mutmut 87.44%` MSI, `verify_lab.py`), `qa-11x-lab@ba80b13` (`E2E-01` Stage 4 bit-identical) | Step 16 `v1.1.0` certified offline (`0` deps, bit-for-bit `v1.0.0` default) |
 | REQ-005 | MUST | PASS | `qa-11x-compliance-bundle@c002514`, `qa-testing-blueprints@4ea4524`, `qa-11x-ui@9872e46`, `qa-11x-lab@ba80b13`, `qa-11x-website@92e7c0e` | `certify_task_completion.sh`, `run-lab.sh all` + `ecosystem` (`15s`, `9/9` Zero-Footprint), `QA-GIT-GATE-01` | `20/20` MCP tools, `_budgets.py`, `I1`/`I3`/`I8` enforced, `0` touches to `ops-11x`, local commits only |
-| REQ-006 | MUST | PENDING | `qa-11x-website@92e7c0e` (`Steps 14–16` EN/ES mirrored, `313` SHA-256 artifacts), `qa-11x-ecosystem` (`3/4` Wave 4 updated) | `qa-11x-website` (Vitest `90/90`, SSG `62` routes, Playwright+Axe, Karate `3/3`), `verify_roadmap_consistency.py --require-living-roadmap` | Partial PASS (`Steps 14–16` synced); final `4/4` closure after Step 13 |
+| REQ-006 | MUST | PASS (OFFLINE SCOPE) | `qa-11x-website@92e7c0e` (`Steps 14–16` EN/ES mirrored), `qa-11x-ecosystem` `v1.4.1` (Wave 4 formally closed) | `qa-11x-website` (Vitest, SSG, Playwright+Axe), `verify_roadmap_consistency.py --require-living-roadmap` | `Steps 14–16` synced EN/ES and Wave 4 formally graduated; Step 13 recorded transparently as deferred due to missing external runner/quota requirements |

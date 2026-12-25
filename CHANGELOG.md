@@ -9,6 +9,11 @@ This file tracks **ecosystem-wide milestones, wave completions, cross-repo contr
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this repository adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-25
+
+### Changed
+- **Formal Closure of Wave 4 (`v1.1.0`) & Deferred Status for Step 13 (`4.1`):** Graduated Wave 4 (`Steps 14–16`: Day-1 Brownfield SARIF Baseline `M45`, Graphify AST Incremental Mutation `M46`, and Multi-Framework OSCAL `v1.1.0` — `3/3` offline steps certified) out of `ROADMAP.{md,es.md}` and formally closed **Step 13 (`4.1`)** as **Not Executed / Deferred (External Requirements Not Met)** because external multi-agent harnesses and live frontier API quota (`N=12, runs=5`) are not available in this environment. All offline benchmark tooling (`qa-11x-lab`, `qa-11x-bench`, and the honest Virgin `runs: []` snapshot on `/benchmarks/`) remains `100%` implemented and ready for future opt-in execution, leaving `qa-11x-ecosystem` cleanly in maintenance mode (`0` open waves).
+
 ## [1.4.0] - 2026-12-25
 
 ### Added

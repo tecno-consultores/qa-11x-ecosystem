@@ -9,6 +9,11 @@ Este archivo registra **hitos globales del ecosistema, cierres de olas, congelac
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este repositorio se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.4.1] - 2026-12-25
+
+### Cambiado
+- **Cierre Formal de la Ola 4 (`v1.1.0`) y Estado Diferido del Paso 13 (`4.1`):** Graduada la Ola 4 (`Pasos 14–16`: Baseline Brownfield SARIF Día-1 `M45`, Mutación Incremental por Graphify AST `M46` y OSCAL Multi-Framework `v1.1.0` — `3/3` pasos offline certificados) fuera de `ROADMAP.{md,es.md}` y cerrado formalmente el **Paso 13 (`4.1`)** como **No Ejecutado / Diferido (Requerimientos Externos No Disponibles)** por no contar en este entorno con otros agentes/runners externos ni cuota de API en vivo (`N=12, runs=5`). Toda la infraestructura offline de benchmarks (`qa-11x-lab`, `qa-11x-bench` y el snapshot Virgen honesto `runs: []` en `/benchmarks/`) permanece `100%` implementada y lista para futura ejecución opt-in, dejando `qa-11x-ecosystem` limpio en modo mantenimiento (`0` olas abiertas).
+
 ## [1.4.0] - 2026-12-25
 
 ### Añadido

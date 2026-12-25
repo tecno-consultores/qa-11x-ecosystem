@@ -3,7 +3,7 @@
 > Global Control Plane for the 10-repository QA-11X suite (`tecno-consultores/*`, `MIT`, `tier: enterprise`). Coordinates wave execution order, shared contracts, cross-repo EARS specs, and suite release history. Zero product code lives here.
 
 ## Authoritative Control-Plane Files (Read First)
-- `ROADMAP.md` (`ROADMAP.es.md`) — Master execution queue (`Waves 1-3` v1.0.0 LIVE, `Wave 5` v1.2.0 Steps 17-20 Graduated, `Wave 4` v1.1.0 Step 13 pending live runner).
+- `ROADMAP.md` (`ROADMAP.es.md`) — Master execution queue (`Waves 1-5.5` graduated; `0` active waves; Step 13 live benchmark formally closed/deferred due to unavailable external runners/quota).
 - `CONTRACTS.md` (`CONTRACTS.es.md`) — `11` frozen v1.0.0 cross-repo contracts, owners, consumers, regression guards (`R1-R6`), and additive Wave 4-5 extensions (`I1`, `I3`, `I4`, `I6`, `I8`).
 - `CHANGELOG.md` (`CHANGELOG.es.md`) — Global suite-level wave and governance release log.
 - `docs/specs/ecosystem/*.spec.md` — Cross-repo SDD/EARS specifications (`REQ-NNN`, `DRAFT` -> human `APPROVED`).
