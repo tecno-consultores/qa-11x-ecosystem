@@ -9,6 +9,13 @@ This file tracks **ecosystem-wide milestones, wave completions, cross-repo contr
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this repository adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.2] - 2026-12-27
+
+### Added
+- **Core `v3.27.0`–`v3.28.0` Suite Maintenance Sync (Skills #14–#15, Engram Companion MCP & Rule #47 — `0` New MCP Tools, `0` New Docker Images):**
+  - **`qa-testing-blueprints` (`3.27.0` & `3.28.0`, `QA-11X v3.28`, LIVE on npmjs & Official MCP Registry `io.github.tecno-consultores/mcp-qa-11x@3.28.0`):** Added static rule #47 `SEC-FAIL-CLOSED-HTTP` and extended `QA-MOCK-PARITY-01` (`v3.27.0`), plus Skill #14 `qa-11x-convergence-loop` (`convergence_loop_ctl.py` + `convergence-state.v1` & `curia-decision.v1` schemas, 4-layer anti-ping-pong `rc=42`), 6th Companion MCP category `persistent_memory` (`engram` lean 8-tool recommendation + `SEC-06`-redacted `memory_handoff_hint` on `session_flight_recorder(action="clear")`, Milestone 50), and Skill #15 `qa-11x-curia` (`curia_tally.py` + `curia-verdict.v1.schema.json`, isolated read-only `3`/`5` panels, IRV + single anonymized `curia-arbiter` `rc=10`, Spec `DRAFT`-Only fail-closed guard, Milestone 51). Synced `manifest.json` to `341` SHA-256 artifacts while preserving `20` canonical MCP tools, `13` resources, `14` CLI commands, and `16` stacks (`13 -> 15` modular skills).
+  - **`qa-11x-lab` (`1.5.1`):** Synchronized `harness/verify-cli.mjs` and `harness/verify-resources-and-toolsets.mjs` to `15/15` modular skills and convergence/curia schema verification (`25/25` scenarios, `17/17` CLI checks, `10/10` reverse-specs mutants PASS).
+
 ## [1.4.1] - 2026-12-25
 
 ### Changed

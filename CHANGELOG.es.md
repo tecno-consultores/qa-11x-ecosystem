@@ -9,6 +9,13 @@ Este archivo registra **hitos globales del ecosistema, cierres de olas, congelac
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este repositorio se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.4.2] - 2026-12-27
+
+### Añadido
+- **Sincronización de Mantenimiento del Núcleo `v3.27.0`–`v3.28.0` (Skills #14–#15, Companion MCP Engram y Regla #47 — `0` Tools MCP Nuevas, `0` Imágenes Docker Nuevas):**
+  - **`qa-testing-blueprints` (`3.27.0` y `3.28.0`, `QA-11X v3.28`, EN VIVO en npmjs y Registro Oficial MCP `io.github.tecno-consultores/mcp-qa-11x@3.28.0`):** Añadida la regla estática #47 `SEC-FAIL-CLOSED-HTTP` y ampliada `QA-MOCK-PARITY-01` (`v3.27.0`), más la Skill #14 `qa-11x-convergence-loop` (`convergence_loop_ctl.py` + esquemas `convergence-state.v1` y `curia-decision.v1`, anti-ping-pong en 4 capas `rc=42`), la 6.ª categoría Companion MCP `persistent_memory` (`engram` con perfil compacto recomendado de 8 herramientas y `memory_handoff_hint` redactado `SEC-06` en `session_flight_recorder(action="clear")`, Hito 50) y la Skill #15 `qa-11x-curia` (`curia_tally.py` + `curia-verdict.v1.schema.json`, paneles aislados de solo lectura `3`/`5`, IRV + árbitro único anonimizado `curia-arbiter` `rc=10`, invariante fail-closed `DRAFT`-Only de specs, Hito 51). Sincronizado `manifest.json` a `341` artefactos SHA-256 preservando `20` tools MCP canónicas, `13` recursos, `14` comandos CLI y `16` stacks (`13 -> 15` skills modulares).
+  - **`qa-11x-lab` (`1.5.1`):** Sincronizados `harness/verify-cli.mjs` y `harness/verify-resources-and-toolsets.mjs` a `15/15` skills modulares y validación de esquemas de convergencia/curia (`25/25` escenarios, `17/17` comprobaciones CLI y `10/10` mutantes `reverse-specs` en PASS).
+
 ## [1.4.1] - 2026-12-25
 
 ### Cambiado
