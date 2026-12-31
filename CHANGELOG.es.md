@@ -11,8 +11,20 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-31
+
+### Añadido
+- **Sincronización de Mantenimiento del Núcleo `v3.29.0`–`v3.32.1`, Laboratorio `v1.6.0`–`v1.6.1` y Flota `v1.3.1` (`0` Tools MCP Nuevas, `0` Imágenes Docker Nuevas):**
+  - **`qa-testing-blueprints` (`3.29.0`–`3.32.1`, `QA-11X v3.32`, EN VIVO en npmjs y Registro Oficial MCP `io.github.tecno-consultores/mcp-qa-11x@3.32.1`):**
+    - `v3.29.0`: Añadidas Capa 14 Enterprise (`L14_PROPERTY_STATEFUL_METAMORPHIC`), Meta-Compuertas `MG-05`/`MG-06`, Regla #48 `QA-UI-I18N-01`, endurecimiento P0 de seguridad/integridad (`mcp_tools_schema_sha256`, `outputSanitizer.ts`, `promptGuard.ts`) y sincronización de `manifest.json` (`347` artefactos SHA-256).
+    - `v3.30.0`–`v3.30.1`: Añadido fallback fail-closed `./scripts/qa.sh` Regla Cero en hosts sin GNU `make`, endurecimiento de puntos ciegos de auditoría adversarial (`SEC-03`/`SEC-04`/`SEC-12`) y filtrado inicial de re-indentación/sintaxis trivial en `HUNK_REVERSAL`.
+    - `v3.31.0`: Añadida Disciplina de Handoff de Rama (`SPEC-CORE-BRANCH-HANDOFF-CHANGELOG-DISCIPLINE`), contrato híbrido de `CHANGELOG.md`, commits estructurados Conventional Commits de 4 campos, `--write-handoff` opt-in (`docs/QA_11X_HANDOFF.md`), `initial_commit_sha` aditivo en `convergence-state.v1.schema.json` y paridad de advertencia no bloqueante `[CHANGELOG-DETAIL-01]` en MCP y CLI (`81/81` Karate BDD).
+    - `v3.32.0`–`v3.32.1`: Añadido Remote Workspace Runner agnóstico sobre OpenSSH (`SPEC-CORE-REMOTE-SSH-WORKSPACE-RUNNER`, `mode: "off" | "ssh" | "auto"`, `.qa-11x.json#remoteRunner` aditivo preservando `RunEphemeralQaInputSchema` congelado y sonda remota Regla Cero en `doctor`), rotado el pin de auditoría `base-ops-11x` a multi-arch `2.1.1`, y endurecido `HUNK_REVERSAL` en `convergence_loop_ctl.py` con localidad por hunk/símbolo `@@` (`hunks[]` aditivo), filtro de identificador aislado (`TRIVIAL_BARE_IDENT_RE`) y guardia de preservación en el archivo resultante (`547/547` pruebas Python, `90/90` suites Vitest).
+  - **`qa-11x-lab` (`1.6.0` y `1.6.1`):** Entregados motor anti-trampas de benchmarks (`ALL_TASKS=16` incl. 2 frontend + 2 honeypots, Docker Perfil A, nonce CSPRNG), escenarios consolidados `26..28` (`28/28` totales), promoción de `dual-consumer` y `smoke-runtime` en `run-lab.sh all`, `4` perfiles opt-in Regla Cero (`property-audit`, `frontend-e2e` CDP nativo Chromium, `runtime-stacks`, `endurance`), fixtures de compatibilidad `N-1` + DR drill de Hub (`v1.6.0`), y alineación de Etapa 2 / sondas runtime con `base-ops-11x:2.1.1` multi-arch + `llms.txt` (`v1.6.1`).
+  - **`qa-11x-fleet-sync` (`v1.3.1`, Launchpad PPA `1.3.1-1`):** Rotada `sinfallas/base-ops-11x` a multi-arch `2.1.1` (`linux/amd64` + `linux/arm64`, CLI `ops-11x==2.1.1` embebido, sin Ansible) en el catálogo de `47` imágenes.
+
 ### Cambiado
-- **Sincronización de Referencia del Puente Ops-11X (`CONTRACTS.{md,es.md}`):** Actualizada la referencia documental viva de `dist/fleet.lock.json` (`--group ops-11x`) de `sinfallas/base-ops-11x:1.0.1` a `sinfallas/base-ops-11x:2.1.1` multi-arch (`linux/amd64` + `linux/arm64`, CLI `ops-11x==2.1.1` embebido, sin Ansible), preservando intactas las especificaciones históricas congeladas de Ola 5.5.
+- **Sincronización del Puente Ops-11X y del Plano de Control (`CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `README.{md,es.md}`, `llms.txt`):** Actualizada la referencia documental viva de `dist/fleet.lock.json` (`--group ops-11x`) de `sinfallas/base-ops-11x:1.0.1` a `sinfallas/base-ops-11x:2.1.1` multi-arch (preservando intactas las specs históricas de Ola 5.5) y sincronizadas las versiones vigentes, tags Git y métricas de `28` escenarios del laboratorio en todo el Plano de Control.
 
 ## [1.4.2] - 2026-12-27
 

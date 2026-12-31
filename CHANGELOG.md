@@ -11,8 +11,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-31
+
+### Added
+- **Core `v3.29.0`–`v3.32.1`, Lab `v1.6.0`–`v1.6.1` & Fleet `v1.3.1` Suite Maintenance Sync (`0` New MCP Tools, `0` New Docker Images):**
+  - **`qa-testing-blueprints` (`3.29.0`–`3.32.1`, `QA-11X v3.32`, LIVE on npmjs & Official MCP Registry `io.github.tecno-consultores/mcp-qa-11x@3.32.1`):**
+    - `v3.29.0`: Added Enterprise Layer 14 (`L14_PROPERTY_STATEFUL_METAMORPHIC`), Meta-Gates `MG-05`/`MG-06`, Rule #48 `QA-UI-I18N-01`, P0 security/integrity hardening (`mcp_tools_schema_sha256`, `outputSanitizer.ts`, `promptGuard.ts`), and `manifest.json` sync (`347` SHA-256 artifacts).
+    - `v3.30.0`–`v3.30.1`: Added fail-closed `./scripts/qa.sh` Rule Zero fallback on hosts without GNU `make`, adversarial audit blind-spot hardening (`SEC-03`/`SEC-04`/`SEC-12`), and initial `HUNK_REVERSAL` re-indentation/trivial-syntax filtering.
+    - `v3.31.0`: Added Branch Handoff Discipline (`SPEC-CORE-BRANCH-HANDOFF-CHANGELOG-DISCIPLINE`), Hybrid `CHANGELOG.md` contract, structured 4-field Conventional Commits, opt-in `--write-handoff` (`docs/QA_11X_HANDOFF.md`), additive `initial_commit_sha` in `convergence-state.v1.schema.json`, and non-blocking `[CHANGELOG-DETAIL-01]` warning parity across MCP & CLI (`81/81` Karate BDD).
+    - `v3.32.0`–`v3.32.1`: Added provider-agnostic OpenSSH Remote Workspace Runner (`SPEC-CORE-REMOTE-SSH-WORKSPACE-RUNNER`, `mode: "off" | "ssh" | "auto"`, additive `.qa-11x.json#remoteRunner` preserving frozen `RunEphemeralQaInputSchema`, `doctor` remote Rule Zero probe), rotated `base-ops-11x` audit pin to multi-arch `2.1.1`, and hardened `HUNK_REVERSAL` in `convergence_loop_ctl.py` with per-hunk `@@` symbol locality (additive `hunks[]`), bare-identifier filtering (`TRIVIAL_BARE_IDENT_RE`), and resulting-file branch-preservation checks (`547/547` Python tests, `90/90` Vitest suites).
+  - **`qa-11x-lab` (`1.6.0` & `1.6.1`):** Shipped anti-cheat benchmark engine (`ALL_TASKS=16` incl. 2 frontend + 2 honeypots, Profile A Docker, CSPRNG nonce), consolidated scenarios `26..28` (`28/28` total), promoted `dual-consumer` & `smoke-runtime` into `run-lab.sh all`, added `4` opt-in Rule Zero profiles (`property-audit`, native Chromium CDP `frontend-e2e`, `runtime-stacks`, `endurance`), `N-1` compatibility fixtures + Hub DR drill checks (`v1.6.0`), and aligned Stage 2 / runtime probes with multi-arch `base-ops-11x:2.1.1` + `llms.txt` (`v1.6.1`).
+  - **`qa-11x-fleet-sync` (`v1.3.1`, Launchpad PPA `1.3.1-1`):** Rotated `sinfallas/base-ops-11x` to multi-arch `2.1.1` (`linux/amd64` + `linux/arm64`, embedded `ops-11x==2.1.1`, zero Ansible) across the `47`-image catalog.
+
 ### Changed
-- **Ops-11X Bridge Reference Sync (`CONTRACTS.{md,es.md}`):** Updated living contract reference for `dist/fleet.lock.json` (`--group ops-11x`) from `sinfallas/base-ops-11x:1.0.1` to multi-arch `sinfallas/base-ops-11x:2.1.1` (`linux/amd64` + `linux/arm64`, embedded `ops-11x==2.1.1`, zero Ansible) while preserving historical Wave 5.5 specs untouched.
+- **Ops-11X Bridge & Control Plane Sync (`CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `README.{md,es.md}`, `llms.txt`):** Updated living contract reference for `dist/fleet.lock.json` (`--group ops-11x`) from `sinfallas/base-ops-11x:1.0.1` to multi-arch `sinfallas/base-ops-11x:2.1.1` (preserving historical Wave 5.5 specs untouched) and synchronized live artifact versions, Git tags, and `28`-scenario lab metrics across the Control Plane.
 
 ## [1.4.2] - 2026-12-27
 
