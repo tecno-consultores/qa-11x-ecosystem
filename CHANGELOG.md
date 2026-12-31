@@ -9,6 +9,11 @@ This file tracks **ecosystem-wide milestones, wave completions, cross-repo contr
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this repository adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Ops-11X Bridge Reference Sync (`CONTRACTS.{md,es.md}`):** Updated living contract reference for `dist/fleet.lock.json` (`--group ops-11x`) from `sinfallas/base-ops-11x:1.0.1` to multi-arch `sinfallas/base-ops-11x:2.1.1` (`linux/amd64` + `linux/arm64`, embedded `ops-11x==2.1.1`, zero Ansible) while preserving historical Wave 5.5 specs untouched.
+
 ## [1.4.2] - 2026-12-27
 
 ### Added

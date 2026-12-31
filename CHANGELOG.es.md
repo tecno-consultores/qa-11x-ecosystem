@@ -9,6 +9,11 @@ Este archivo registra **hitos globales del ecosistema, cierres de olas, congelac
 
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este repositorio se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Cambiado
+- **Sincronización de Referencia del Puente Ops-11X (`CONTRACTS.{md,es.md}`):** Actualizada la referencia documental viva de `dist/fleet.lock.json` (`--group ops-11x`) de `sinfallas/base-ops-11x:1.0.1` a `sinfallas/base-ops-11x:2.1.1` multi-arch (`linux/amd64` + `linux/arm64`, CLI `ops-11x==2.1.1` embebido, sin Ansible), preservando intactas las especificaciones históricas congeladas de Ola 5.5.
+
 ## [1.4.2] - 2026-12-27
 
 ### Añadido
